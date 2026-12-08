@@ -1,0 +1,322 @@
+// Database schema. Synced data (game_*), account data (profile-scoped) and app state live together
+// in one SQLite file under DATA_DIR. Every synced table has a provenance column.
+
+import type { Provenance } from '@gp/core';
+import { blob, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+
+const prov = () => text('provenance', { mode: 'json' }).$type<Provenance>().notNull();
+const now = () =>
+	text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString());
+
+// ── Synced game data ──
+export const characters = sqliteTable(
+	'characters',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(),
+		name: text('name').notNull(),
+		rarity: text('rarity').notNull(),
+		role: text('role').notNull(),
+		attribute: text('attribute').notNull(),
+		attributeVariant: text('attribute_variant'),
+		faction: text('faction'),
+		iconUrl: text('icon_url'),
+		released: integer('released', { mode: 'boolean' }).notNull(),
+		kit: text('kit', { mode: 'json' }).$type<{
+			additionalAbility?: string;
+			skills?: unknown;
+			tags?: string[];
+		}>(),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+export const weapons = sqliteTable(
+	'weapons',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(),
+		name: text('name').notNull(),
+		rarity: text('rarity').notNull(),
+		role: text('role').notNull(),
+		signatureFor: text('signature_for'),
+		iconUrl: text('icon_url'),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+export const banners = sqliteTable(
+	'banners',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(),
+		channelName: text('channel_name').notNull(),
+		kind: text('kind').notNull(),
+		featuredIds: text('featured_ids', { mode: 'json' }).$type<string[]>().notNull(),
+		featuredA: text('featured_a', { mode: 'json' }).$type<string[]>().notNull(),
+		startAt: text('start_at'),
+		endAt: text('end_at').notNull(),
+		isRerun: integer('is_rerun', { mode: 'boolean' }).notNull(),
+		version: text('version').notNull(),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+export const announcements = sqliteTable(
+	'announcements',
+	{
+		game: text('game').notNull(),
+		postId: text('post_id').notNull(),
+		kind: text('kind').notNull(),
+		subject: text('subject').notNull(),
+		characterName: text('character_name'),
+		postedAt: text('posted_at').notNull(),
+		provenance: prov(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.postId] })],
+);
+
+export const events = sqliteTable(
+	'events',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(),
+		name: text('name').notNull(),
+		startAt: text('start_at'),
+		endAt: text('end_at').notNull(),
+		requirements: text('requirements'),
+		rewardTypes: text('reward_types', { mode: 'json' }).$type<string[]>().notNull(),
+		currencyAmount: integer('currency_amount'),
+		currencyConfidence: text('currency_confidence'),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+export const tiers = sqliteTable(
+	'tiers',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		tier: text('tier').notNull(),
+		role: text('role').notNull(),
+		asOf: text('as_of').notNull(),
+		provenance: prov(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId, t.asOf] })],
+);
+
+export const teamUsage = sqliteTable('team_usage', {
+	game: text('game').notNull(),
+	mode: text('mode').notNull(),
+	stage: text('stage').notNull(),
+	members: text('members', { mode: 'json' }).$type<string[]>().notNull(), // sorted character ids
+	appearance: real('appearance').notNull(),
+	avgScore: integer('avg_score'),
+	asOf: text('as_of').notNull(),
+	provenance: prov(),
+});
+
+export const codes = sqliteTable(
+	'codes',
+	{
+		game: text('game').notNull(),
+		code: text('code').notNull(),
+		rewards: text('rewards').notNull(),
+		firstSeen: text('first_seen').notNull(),
+		expiredAt: text('expired_at'),
+		provenance: prov(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.code] })],
+);
+
+export const rules = sqliteTable('rules', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	game: text('game').notNull(),
+	kind: text('kind').notNull(),
+	a: text('a').notNull(),
+	b: text('b'),
+	points: integer('points').notNull(),
+	why: text('why').notNull(),
+	status: text('status').notNull(),
+	origin: text('origin').notNull(),
+	quote: text('quote'),
+	provenance: prov(),
+});
+
+// ── Pipeline bookkeeping ──
+export const snapshots = sqliteTable(
+	'snapshots',
+	{
+		id: integer('id').primaryKey({ autoIncrement: true }),
+		source: text('source').notNull(),
+		key: text('key').notNull(),
+		fetchedAt: text('fetched_at').notNull(),
+		sha256: text('sha256').notNull(),
+		body: blob('body').notNull(), // zstd/gzip
+	},
+	(t) => [uniqueIndex('snap_src_hash').on(t.source, t.key, t.sha256)],
+);
+
+export const sourceHealth = sqliteTable('source_health', {
+	source: text('source').primaryKey(),
+	lastOk: text('last_ok'),
+	lastError: text('last_error'),
+	lastErrorAt: text('last_error_at'),
+	status: text('status').notNull(), // ok | degraded | blocked | off
+});
+
+export const jobs = sqliteTable('jobs', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	name: text('name').notNull(),
+	startedAt: text('started_at').notNull(),
+	finishedAt: text('finished_at'),
+	status: text('status').notNull(),
+	error: text('error'),
+	stats: text('stats', { mode: 'json' }),
+});
+
+export const domainEvents = sqliteTable('domain_events', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	type: text('type').notNull(),
+	payload: text('payload', { mode: 'json' }).notNull(),
+	createdAt: text('created_at').notNull(),
+	processedAt: text('processed_at'),
+});
+
+// ── People and their accounts ──
+export const profiles = sqliteTable('profiles', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	name: text('name').notNull(),
+	settings: text('settings', { mode: 'json' })
+		.notNull()
+		.$defaultFn(() => ({})),
+});
+
+export const accounts = sqliteTable('accounts', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	provider: text('provider').notNull(), // hoyolab | enka-uid | kuro-log
+	game: text('game'),
+	uid: text('uid'),
+	secret: blob('secret'), // AES-GCM ciphertext of cookies
+	lastSyncAt: text('last_sync_at'),
+	status: text('status').notNull(),
+});
+
+export const roster = sqliteTable(
+	'roster',
+	{
+		profileId: integer('profile_id').notNull(),
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		level: integer('level'),
+		rank: integer('rank'), // Mindscape / constellation / eidolon
+		weaponId: text('weapon_id'),
+		weaponRank: integer('weapon_rank'),
+		gear: text('gear', { mode: 'json' }),
+		source: text('source').notNull(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.game, t.characterId] })],
+);
+
+export const wishlist = sqliteTable(
+	'wishlist',
+	{
+		profileId: integer('profile_id').notNull(),
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		wanted: integer('wanted', { mode: 'boolean' }).notNull(),
+		planned: integer('planned', { mode: 'boolean' }).notNull(),
+		withWeapon: integer('with_weapon', { mode: 'boolean' }).notNull().default(false),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.game, t.characterId] })],
+);
+
+export const pulls = sqliteTable(
+	'pulls',
+	{
+		profileId: integer('profile_id').notNull(),
+		game: text('game').notNull(),
+		gachaId: text('gacha_id').notNull(),
+		bannerType: text('banner_type').notNull(),
+		itemId: text('item_id').notNull(),
+		name: text('name').notNull(),
+		rarity: text('rarity').notNull(),
+		time: text('time').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.game, t.gachaId] })],
+);
+
+export const goals = sqliteTable('goals', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	game: text('game').notNull(),
+	target: text('target', { mode: 'json' }).notNull(), // {kind:'character'|'weapon', id, level, skills, core}
+	dueAt: text('due_at'),
+});
+
+export const inventory = sqliteTable(
+	'inventory',
+	{
+		profileId: integer('profile_id').notNull(),
+		game: text('game').notNull(),
+		materialId: text('material_id').notNull(),
+		count: integer('count').notNull(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.game, t.materialId] })],
+);
+
+export const savedTeams = sqliteTable('saved_teams', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	game: text('game').notNull(),
+	members: text('members', { mode: 'json' }).$type<string[]>().notNull(), // ordered: index 0 leads
+	buddy: text('buddy'),
+	assignedTo: text('assigned_to'),
+	score: integer('score'),
+});
+
+// ── Alerts and automation ──
+export const alertRules = sqliteTable('alert_rules', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	eventType: text('event_type').notNull(),
+	channels: text('channels', { mode: 'json' }).$type<string[]>().notNull(),
+	enabled: integer('enabled', { mode: 'boolean' }).notNull(),
+});
+
+export const sentAlerts = sqliteTable('sent_alerts', {
+	key: text('key').primaryKey(), // `${profileId}:${eventType}:${subjectId}:${status}`
+	sentAt: text('sent_at').notNull(),
+});
+
+export const pushSubscriptions = sqliteTable('push_subscriptions', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	endpoint: text('endpoint').notNull().unique(),
+	keys: text('keys', { mode: 'json' }).notNull(),
+});
+
+export const checkins = sqliteTable(
+	'checkins',
+	{
+		profileId: integer('profile_id').notNull(),
+		game: text('game').notNull(),
+		day: text('day').notNull(),
+		result: text('result').notNull(),
+		reward: text('reward'),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.game, t.day] })],
+);

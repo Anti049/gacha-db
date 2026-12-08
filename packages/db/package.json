@@ -4,9 +4,19 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./migrate": "./src/migrate.ts",
+		"./seed": "./src/seed.ts"
 	},
 	"dependencies": {
-		"@gp/core": "workspace:*"
+		"@gp/core": "workspace:*",
+		"drizzle-orm": "^0.45.4"
+	},
+	"devDependencies": {
+		"drizzle-kit": "^0.31.11"
+	},
+	"scripts": {
+		"generate": "drizzle-kit generate",
+		"migrate": "bun src/migrate.ts"
 	}
 }

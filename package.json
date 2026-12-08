@@ -14,7 +14,8 @@
 		"format": "biome format --write .",
 		"typecheck": "tsc -b && bun run --filter '@gp/web' check",
 		"db:generate": "bun run --filter '@gp/db' generate",
-		"db:migrate": "bun run --filter '@gp/db' migrate"
+		"db:migrate": "bun packages/db/src/migrate.ts",
+		"db:seed": "bun packages/db/src/seed.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2",
