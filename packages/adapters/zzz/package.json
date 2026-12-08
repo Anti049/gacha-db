@@ -1,0 +1,13 @@
+{
+	"name": "@gp/adapter-zzz",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@gp/core": "workspace:*",
+		"@gp/http": "workspace:*"
+	}
+}

@@ -1,0 +1,15 @@
+[← Appendix C — Environment variables](23-appendix-c-environment-variables.md) · [Contents](README.md)
+
+# Appendix D — Sources
+
+- Enka static data: [EnkaNetwork/API-docs store](https://github.com/EnkaNetwork/API-docs/tree/master/store/zzz)
+- HoYoLAB client library: [genshin.py](https://github.com/thesadru/genshin.py) (pinned 1.7.32)
+- Codes: [hoyo-codes](https://hoyo-codes.seria.moe/codes?game=nap), [ennead](https://api.ennead.cc/mihoyo/zenless/codes)
+- SvelteKit: [svelte.dev/docs/kit](https://svelte.dev/docs/kit)
+- Drizzle on Bun SQLite: [orm.drizzle.team/docs/connect-bun-sqlite](https://orm.drizzle.team/docs/connect-bun-sqlite)
+- Croner: [github.com/Hexagon/croner](https://github.com/Hexagon/croner)
+- uv: [docs.astral.sh/uv](https://docs.astral.sh/uv/)
+
+---
+
+[← Appendix C — Environment variables](23-appendix-c-environment-variables.md) · [Contents](README.md)

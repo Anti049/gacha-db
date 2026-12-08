@@ -1,0 +1,23 @@
+{
+	"files": [],
+	"references": [
+		{
+			"path": "packages/core"
+		},
+		{
+			"path": "packages/http"
+		},
+		{
+			"path": "packages/db"
+		},
+		{
+			"path": "packages/engine"
+		},
+		{
+			"path": "packages/adapters/zzz"
+		},
+		{
+			"path": "apps/worker"
+		}
+	]
+}

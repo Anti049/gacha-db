@@ -1,0 +1,24 @@
+{
+	"name": "gacha-planner",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"apps/*",
+		"packages/*",
+		"packages/adapters/*"
+	],
+	"scripts": {
+		"dev": "bun run --filter '@gp/web' dev & bun run --filter '@gp/worker' dev",
+		"test": "bun test",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"typecheck": "tsc -b && bun run --filter '@gp/web' check",
+		"db:generate": "bun run --filter '@gp/db' generate",
+		"db:migrate": "bun run --filter '@gp/db' migrate"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2",
+		"@types/bun": "latest",
+		"typescript": "^6"
+	}
+}

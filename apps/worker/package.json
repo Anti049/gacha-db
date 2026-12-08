@@ -1,0 +1,17 @@
+{
+	"name": "@gp/worker",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun --watch src/main.ts",
+		"start": "bun src/main.ts"
+	},
+	"dependencies": {
+		"@gp/core": "workspace:*",
+		"@gp/db": "workspace:*",
+		"@gp/engine": "workspace:*",
+		"@gp/http": "workspace:*",
+		"@gp/adapter-zzz": "workspace:*"
+	}
+}
