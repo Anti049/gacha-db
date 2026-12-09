@@ -3,6 +3,8 @@
 //   POST /run/:job      → run a job now; needs "authorization: Bearer $WORKER_TOKEN"; ?wait=1 waits for it
 import { type Db, t } from '@gp/db';
 import { desc, like } from 'drizzle-orm';
+import { deliver } from './alerts/notifier';
+import { CHANNELS } from './alerts/types';
 import type { JobRunner } from './runner';
 
 /** Latest run per job, from the jobs table. */
@@ -61,6 +63,24 @@ export function startHealthServer(db: Db, runner: JobRunner, port = Number(proce
 				const run = runner.run(name);
 				if (url.searchParams.get('wait') === '1') return Response.json({ job: name, status: await run });
 				return Response.json({ job: name, status: 'started' }, { status: 202 });
+			}
+			// POST /test-alert/:profileId — the Settings page's "send test alert" button (Phase 7.8).
+			const ta = url.pathname.match(/^\/test-alert\/(\d+)$/);
+			if (req.method === 'POST' && ta?.[1]) {
+				if (!token || !sameToken(req.headers.get('authorization') ?? '', `Bearer ${token}`))
+					return Response.json({ error: 'unauthorized' }, { status: 401 });
+				const profileId = Number(ta[1]);
+				const alert = {
+					type: 'code.new' as const,
+					subject: 'test',
+					title: 'Test alert from Gacha Planner',
+					body: 'If you can read this, this channel works.',
+					at: new Date().toISOString(),
+				};
+				// Every configured channel, ignoring the rules and the dedupe.
+				return Response.json({
+					sent: await deliver(db, { profileId, status: 'test', alert }, { channels: CHANNELS }),
+				});
 			}
 			return new Response('not found', { status: 404 });
 		},

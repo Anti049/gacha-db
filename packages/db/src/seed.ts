@@ -1,33 +1,13 @@
-// Seeds one profile plus the default alert rules. Safe to re-run: it does nothing once a profile exists.
+// Seeds one profile. Safe to re-run: it does nothing once a profile exists. Alert defaults are not rows: the
+// notifier uses ALERT_TYPES (@gp/core) until the user changes a type on the Settings page.
 // Usage: bun packages/db/src/seed.ts [name]   (name defaults to $USER or "Me")
 import { type Db, getDb, t } from './index';
 import { migrateDb } from './migrate';
 
-/** The alerts every new profile starts with (Phase 7 sends them). */
-export const DEFAULT_ALERTS = [
-	'character.announced',
-	'banner.soon', // 3 days before a wanted banner starts
-	'banner.live',
-	'banner.ending', // 2 days before a wanted banner ends
-	'code.new',
-	'checkin.failed',
-] as const;
-
 export function seed(db: Db, name: string): number {
 	const existing = db.select().from(t.profiles).limit(1).all()[0];
 	if (existing) return existing.id;
-	const profile = db.insert(t.profiles).values({ name, settings: {} }).returning().get();
-	db.insert(t.alertRules)
-		.values(
-			DEFAULT_ALERTS.map((eventType) => ({
-				profileId: profile.id,
-				eventType,
-				channels: ['web'],
-				enabled: true,
-			})),
-		)
-		.run();
-	return profile.id;
+	return db.insert(t.profiles).values({ name, settings: {} }).returning().get().id;
 }
 
 if (import.meta.main) {

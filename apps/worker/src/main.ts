@@ -4,6 +4,8 @@
 import { getDb } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
 import { Cron } from 'croner';
+import { publishDiscovery } from './alerts/mqtt';
+import { notifier } from './alerts/notifier';
 import { missedJobs } from './catchup';
 import { ENGINE_TRIGGERS } from './engine-refresh';
 import { startEventLoop, subscribers } from './events';
@@ -55,6 +57,10 @@ setInterval(() => {
 	engineStale = false;
 	void runner.run('engine');
 }, 10_000);
+
+// Phase 7: alerts on Discord, email, push and Home Assistant.
+subscribers.push(notifier(db));
+publishDiscovery(db);
 
 startEventLoop(db); // drains domain_events every 5 s
 const server = startHealthServer(db, runner);

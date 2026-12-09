@@ -9,6 +9,7 @@
 //   bun apps/worker/src/cli.ts aa-unparsed                            agents whose Additional Ability text no pattern reads
 //   bun apps/worker/src/cli.ts aa-set <id> '{"roles":["Stun"]}'       hand-written condition for one agent
 //   bun apps/worker/src/cli.ts pity <agent|weapon> <n> <true|false>   override current pity (until the Pulls page)
+//   bun apps/worker/src/cli.ts replay <eventId>                       run the notifier on one stored event (dedupe applies)
 import type { RecordKind } from '@gp/core';
 import { getDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
@@ -17,6 +18,7 @@ import { allTeams } from '@gp/engine';
 import { ADAPTERS, buildInput } from '@gp/server';
 import { importGachaLog, importHoyolab, parseCookies } from '@gp/sidecar';
 import { eq } from 'drizzle-orm';
+import { deliver, route } from './alerts/notifier';
 import { syncGame } from './sync';
 
 const list = (flag: string) => {
@@ -56,6 +58,32 @@ if (cmd === 'import-hoyolab' || cmd === 'import-gacha-log') {
 		console.error(e instanceof Error ? e.message : String(e));
 		process.exit(1);
 	}
+}
+
+if (cmd === 'replay') {
+	const db = getDb();
+	migrateDb(db);
+	const row = db
+		.select()
+		.from(t.domainEvents)
+		.where(eq(t.domainEvents.id, Number(game)))
+		.get();
+	if (!row) {
+		console.log(`No event ${game}`);
+		process.exit(1);
+	}
+	const routed = route(db, {
+		id: row.id,
+		type: row.type,
+		payload: row.payload as Record<string, unknown>,
+		createdAt: row.createdAt,
+	});
+	if (!routed.length) console.log(`${row.type}: no profile wants an alert for this event`);
+	for (const r of routed)
+		console.log(
+			`profile ${r.profileId} · ${r.alert.title} → ${(await deliver(db, r)).join(', ') || 'nothing sent (already sent, or no channel configured)'}`,
+		);
+	process.exit(0);
 }
 
 if (cmd === 'teams' || cmd === 'aa-unparsed' || cmd === 'aa-set' || cmd === 'pity') {

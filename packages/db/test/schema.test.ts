@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { and, eq } from 'drizzle-orm';
 import { openDb, t } from '../src/index';
 import { migrateDb } from '../src/migrate';
-import { DEFAULT_ALERTS, seed } from '../src/seed';
+import { seed } from '../src/seed';
 
 function freshDb() {
 	const db = openDb(':memory:');
@@ -40,16 +40,11 @@ test('a characters row keeps its provenance', () => {
 	expect(row?.updatedAt).toBeString();
 });
 
-test('seed creates one profile with the default alerts, and is idempotent', () => {
+test('seed creates one profile and no alert rows, and is idempotent', () => {
 	const db = freshDb();
 	const id = seed(db, 'Nicolas');
 	expect(seed(db, 'Someone else')).toBe(id);
 	expect(db.select().from(t.profiles).all()).toHaveLength(1);
-	expect(
-		db
-			.select()
-			.from(t.alertRules)
-			.all()
-			.map((r) => r.eventType),
-	).toEqual([...DEFAULT_ALERTS]);
+	// Alert defaults come from ALERT_TYPES; rows only record a user's changes.
+	expect(db.select().from(t.alertRules).all()).toEqual([]);
 });

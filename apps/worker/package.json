@@ -13,9 +13,16 @@
 		"@gp/db": "workspace:*",
 		"@gp/engine": "workspace:*",
 		"@gp/http": "workspace:*",
+		"@gp/server": "workspace:*",
+		"@gp/sidecar": "workspace:*",
 		"croner": "^11.1.0",
 		"drizzle-orm": "^0.45.4",
-		"@gp/sidecar": "workspace:*",
-		"@gp/server": "workspace:*"
+		"mqtt": "^5.17.0",
+		"nodemailer": "^10.6.5",
+		"web-push": "^4.0.0"
+	},
+	"devDependencies": {
+		"@types/nodemailer": "^8.0.2",
+		"@types/web-push": "^3.6.4"
 	}
 }

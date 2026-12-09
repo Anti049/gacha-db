@@ -3,7 +3,23 @@
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import type { PageProps } from './$types';
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
+	const CHANNEL_LABEL = { discord: 'Discord', email: 'Email', push: 'Push', mqtt: 'Home Assistant' } as const;
+	let pushState = $state('');
+	/** Subscribes this browser to push alerts and saves the subscription for the active profile. */
+	async function enablePush() {
+		try {
+			if (!data.vapidPublicKey) throw new Error('VAPID_PUBLIC_KEY is not set on the server');
+			const reg = await navigator.serviceWorker.ready;
+			const key = Uint8Array.from(atob(data.vapidPublicKey.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+			const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+			await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub) });
+			pushState = 'This browser will get push alerts.';
+			invalidateAll();
+		} catch (e) {
+			pushState = `Push not enabled: ${e instanceof Error ? e.message : e}`;
+		}
+	}
 	let busy = $state('');
 	async function sync(job: string) {
 		busy = job;
@@ -57,6 +73,36 @@
 		</section>
 	</div>
 
+	<section class="card pad">
+		<h2 class="display h2">Alerts</h2>
+		<table>
+			<thead><tr><th scope="col">Alert</th>{#each Object.entries(CHANNEL_LABEL) as [, label] (label)}<th scope="col">{label}</th>{/each}</tr></thead>
+			<tbody>
+				{#each data.alerts as a (a.type)}
+					<tr>
+						<td>{a.label}</td>
+						{#each Object.keys(CHANNEL_LABEL) as ch (ch)}
+							<td><form method="POST" action="?/alertRule" use:enhance><input type="hidden" name="type" value={a.type} /><input type="hidden" name="channel" value={ch} /><button class="chip" aria-pressed={a.channels.includes(ch as never)} aria-label="{a.label} by {ch}">{a.channels.includes(ch as never) ? 'On' : 'Off'}</button></form></td>
+						{/each}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+		<form method="POST" action="?/channels" use:enhance class="channels">
+			<label>Discord webhook <input class="input" name="discordWebhook" type="url" placeholder={data.channels.discord ? 'Set (leave blank to keep, "-" to remove)' : 'https://discord.com/api/webhooks/…'} /></label>
+			<label>Email <input class="input" name="email" type="email" value={data.channels.email} /></label>
+			<label class="row"><input type="checkbox" name="mqtt" checked={data.channels.mqtt} /> Publish to Home Assistant (MQTT)</label>
+			<button class="btn">Save channels</button>
+		</form>
+		{#if form && 'error' in form && form.error}<p class="err">{form.error}</p>{/if}
+		<div class="row">
+			<button class="btn-ghost btn" onclick={enablePush}>Enable browser notifications</button>
+			<span class="small muted">{pushState || `${data.pushCount} browser${data.pushCount === 1 ? '' : 's'} subscribed`}</span>
+			<form method="POST" action="?/testAlert" use:enhance><button class="btn-ghost btn">Send test alert</button></form>
+			{#if form && 'tested' in form}<span class="small">{!form.tested ? 'The worker is not reachable.' : form.tested.length ? `Sent via ${form.tested.join(', ')}` : 'No channel is set up yet.'}</span>{/if}
+		</div>
+	</section>
+
 	<div class="grid">
 		<section class="card pad">
 			<h2 class="display h2">Calendar link</h2>
@@ -90,4 +136,8 @@
 	.grow { flex: 1; }
 	.muted { color: var(--muted); }
 	.small { font-size: 0.8rem; }
+	.channels { display: grid; grid-template-columns: 2fr 1fr auto auto; gap: 8px; align-items: end; }
+	.channels label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; }
+	@media (max-width: 800px) { .channels { grid-template-columns: 1fr; } }
+	.err { color: var(--bad); }
 </style>

@@ -16,6 +16,10 @@ export const variables = defineEnvVars({
 		description: "Internal URL of the worker's job API",
 	},
 	WORKER_TOKEN: { schema: optional, description: 'Shared secret for the worker job API' },
+	VAPID_PUBLIC_KEY: {
+		schema: optional,
+		description: 'Web push public key (bunx web-push generate-vapid-keys); the browser needs it to subscribe',
+	},
 	PUBLIC_BASE_URL: {
 		schema: (v) => v ?? 'http://localhost:5173',
 		description: 'Public base URL (iCal links, alert buttons)',

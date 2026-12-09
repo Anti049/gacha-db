@@ -4,6 +4,8 @@ import type { GameAdapter, RecordKind } from '@gp/core';
 import type { Db } from '@gp/db';
 import { ADAPTERS } from '@gp/server';
 import { checkinJob, endgameJob, hoyolabAccounts, mimoJob, notesJob, redeemJob, rosterJob } from './accounts';
+import { digestJob } from './alerts/digest';
+import { publishStates } from './alerts/mqtt';
 import { calendarSources } from './calendar';
 import { refreshAll } from './engine-refresh';
 import { backupDb, pruneSnapshots } from './maintenance';
@@ -107,8 +109,12 @@ export const jobs: Job[] = [
 		cron: '45 4 * * 1',
 		run: async (db) => ({ sync: await syncAll(db, ['hoyowiki'], ['catalog']), materials: fillMaterials(db) }),
 	},
-	// banner.live / banner.ending / event.ending as time passes.
+	// banner.soon / banner.live / banner.ending / event.ending / source.down as time passes.
 	{ name: 'timers', cron: '* * * * *', run: async (db) => ({ fired: runTimers(db) }) },
+	// Weekly digest email (Phase 7.7), Sunday evening.
+	{ name: 'digest', cron: '0 18 * * 0', run: digestJob },
+	// Home Assistant sensor states every 5 minutes (no-op without MQTT_URL).
+	{ name: 'mqtt', cron: '*/5 * * * *', run: async (db) => publishStates(db) },
 	// Reward-box OCR; the event loop triggers it after news finds new events.
 	{ name: 'ocr', run: (db) => syncAll(db, ['ocr']) },
 	// Engine results for every profile. The event loop triggers it when inputs change; hourly keeps plans

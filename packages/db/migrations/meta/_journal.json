@@ -43,6 +43,13 @@
 			"when": 1796775289833,
 			"tag": "0005_seed_rules",
 			"breakpoints": true
+		},
+		{
+			"idx": 6,
+			"version": "6",
+			"when": 1796776906669,
+			"tag": "0006_drop_placeholder_alert_rules",
+			"breakpoints": true
 		}
 	]
 }

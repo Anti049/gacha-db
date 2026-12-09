@@ -1,0 +1,296 @@
+// The notifier subscriber (Phase 7.1): domain event → which profiles care → one Alert each → channels from
+// the profile's alert rules → skip if already sent (sent_alerts) → send → record. Restarts and re-syncs
+// never repeat an alert.
+import { type Db, t } from '@gp/db';
+import { open } from '@gp/db/secrets';
+import { and, eq, inArray } from 'drizzle-orm';
+import type { DomainEvent } from '../events';
+import { logError } from '../log';
+import { sendDiscord, sendEmail, sendPush } from './channels';
+import { publishAlert } from './mqtt';
+import { ALERT_TYPES, type Alert, type AlertType, type Channel } from './types';
+
+const base = () => process.env.PUBLIC_BASE_URL ?? 'http://localhost:5173';
+
+export interface Routed {
+	profileId: number;
+	alert: Alert;
+	/** Part of the dedupe key: the same subject can alert again in a new status (soon → live → ending). */
+	status: string;
+}
+
+/** Profiles that want any of these characters. */
+function wanting(db: Db, ids: string[]): number[] {
+	if (!ids.length) return [];
+	return [
+		...new Set(
+			db
+				.select({ p: t.wishlist.profileId })
+				.from(t.wishlist)
+				.where(and(inArray(t.wishlist.characterId, ids), eq(t.wishlist.wanted, true)))
+				.all()
+				.map((r) => r.p),
+		),
+	];
+}
+const allProfiles = (db: Db) =>
+	db
+		.select({ id: t.profiles.id })
+		.from(t.profiles)
+		.all()
+		.map((p) => p.id);
+const names = (db: Db, ids: string[]) =>
+	ids.map(
+		(id) =>
+			db.select({ name: t.characters.name }).from(t.characters).where(eq(t.characters.id, id)).get()?.name ??
+			db.select({ name: t.weapons.name }).from(t.weapons).where(eq(t.weapons.id, id)).get()?.name ??
+			id.replace(/^name:/, ''),
+	);
+/** { imageUrl } for a character's icon, or nothing. Icons are served by the app from DATA_DIR/icons; left
+ *  out when PUBLIC_BASE_URL is unset (a LAN-only app Discord cannot reach). */
+const icon = (db: Db, id: string | undefined): { imageUrl?: string } => {
+	const c = id
+		? db.select({ id: t.characters.id }).from(t.characters).where(eq(t.characters.id, id)).get()
+		: undefined;
+	return c && process.env.PUBLIC_BASE_URL ? { imageUrl: `${base()}/icons/zzz/characters/${c.id}.png` } : {};
+};
+const fmt = (iso: unknown) =>
+	typeof iso === 'string' ? new Date(iso).toUTCString().slice(0, 22) : 'after the version update';
+
+/** Turns one domain event into the alerts it causes. Pure apart from reading the database. */
+export function route(db: Db, e: DomainEvent): Routed[] {
+	const p = e.payload as Record<string, unknown>;
+	const at = e.createdAt;
+	const out: Routed[] = [];
+	const add = (
+		profiles: number[],
+		type: AlertType,
+		subject: string,
+		status: string,
+		title: string,
+		body: string,
+		extra: Partial<Alert> = {},
+	) => {
+		for (const profileId of profiles)
+			out.push({ profileId, status, alert: { type, subject, title, body, at, ...extra } });
+	};
+	switch (e.type) {
+		case 'character.announced': {
+			const name = String(p.name ?? '');
+			const c = name
+				? db.select({ id: t.characters.id }).from(t.characters).where(eq(t.characters.name, name)).get()
+				: undefined;
+			if (c)
+				add(
+					wanting(db, [c.id]),
+					'wanted.announced',
+					c.id,
+					'announced',
+					`${name} announced`,
+					String(p.subject ?? ''),
+					{ url: `${base()}/zzz/agent/${c.id}`, ...icon(db, c.id) },
+				);
+			break;
+		}
+		case 'banner.scheduled':
+		case 'banner.soon':
+		case 'banner.live':
+		case 'banner.ending': {
+			const featured = (p.featuredIds as string[] | undefined) ?? [];
+			let profiles = wanting(db, featured);
+			// "Ends in 2 days" only matters while you still do not own the agent.
+			if (e.type === 'banner.ending')
+				profiles = profiles.filter((pid) =>
+					featured.some(
+						(id) =>
+							!db
+								.select()
+								.from(t.roster)
+								.where(and(eq(t.roster.profileId, pid), eq(t.roster.characterId, id)))
+								.get(),
+					),
+				);
+			const who = names(db, featured).join(', ');
+			const type = e.type === 'banner.scheduled' ? 'wanted.scheduled' : (e.type as AlertType);
+			const title = {
+				'banner.scheduled': `${who}: banner scheduled`,
+				'banner.soon': `${who} in 3 days`,
+				'banner.live': `${who} is live`,
+				'banner.ending': `${who}: 2 days left`,
+			}[e.type];
+			add(
+				profiles,
+				type,
+				String(p.id),
+				e.type.split('.')[1] ?? e.type,
+				title,
+				`${p.channelName ?? ''} · ${fmt(p.startAt)} – ${fmt(p.endAt)}`,
+				{ url: `${base()}/zzz/pulls`, ...icon(db, featured[0]) },
+			);
+			break;
+		}
+		case 'event.ending': {
+			const ev = db
+				.select()
+				.from(t.events)
+				.where(eq(t.events.id, String(p.id)))
+				.get();
+			if (ev?.currencyAmount)
+				add(
+					allProfiles(db),
+					'event.ending',
+					ev.id,
+					'ending',
+					`${ev.name}: 2 days left`,
+					`${ev.currencyAmount} Polychrome-worth of rewards still to claim.`,
+					{ url: `${base()}/zzz/today` },
+				);
+			break;
+		}
+		case 'code.new':
+			add(
+				allProfiles(db),
+				'code.new',
+				String(p.code),
+				'new',
+				`New code: ${p.code}`,
+				String(p.rewards ?? ''),
+				{ url: `${base()}/zzz/today` },
+			);
+			break;
+		case 'code.redeemed':
+			add(
+				[Number(p.profileId)],
+				'code.redeemed',
+				String(p.code),
+				'redeemed',
+				`Redeemed ${p.code}`,
+				'Auto-redeem claimed it on your account.',
+			);
+			break;
+		case 'checkin.failed':
+			add(
+				[Number(p.profileId)],
+				'checkin.failed',
+				`${p.game}:${p.day}`,
+				String(p.result),
+				`Check-in failed (${p.game})`,
+				p.result === 'captcha_required'
+					? 'HoYoLAB wants a captcha today: claim it once on the HoYoLAB site.'
+					: `Result: ${p.result}`,
+			);
+			break;
+		case 'account.reauth':
+			add(
+				[Number(p.profileId)],
+				'account.reauth',
+				String(p.accountId),
+				'reauth',
+				'Sign in to HoYoLAB again',
+				`Your ${p.game} account ${p.uid} was signed out. Link it again on the Accounts page.`,
+				{ url: `${base()}/accounts` },
+			);
+			break;
+		case 'source.down':
+			add(
+				allProfiles(db),
+				'source.down',
+				String(p.source),
+				String(p.since ?? 'down'),
+				`Data source down: ${p.source}`,
+				`Failing for over 24 hours. Last error: ${p.error ?? 'unknown'}`,
+				{ url: `${base()}/settings` },
+			);
+			break;
+		default:
+			break;
+	}
+	return out;
+}
+
+/** Channel setup a profile stored on the Settings page (sealed), with .env fallbacks. */
+export interface ChannelConfig {
+	discordWebhook?: string;
+	email?: string;
+}
+export async function channelConfig(db: Db, profileId: number): Promise<ChannelConfig & { mqtt: boolean }> {
+	const s = (db.select().from(t.profiles).where(eq(t.profiles.id, profileId)).get()?.settings ??
+		{}) as Record<string, unknown>;
+	const sealed: ChannelConfig =
+		typeof s.alertChannels === 'string'
+			? await open<ChannelConfig>(Buffer.from(s.alertChannels, 'base64')).catch(() => ({}))
+			: {};
+	// The profile's own settings win; .env gives defaults for a single-user install.
+	const discordWebhook = sealed.discordWebhook || process.env.DISCORD_WEBHOOK_URL;
+	const email = sealed.email || process.env.ALERT_EMAIL_TO;
+	return {
+		...(discordWebhook ? { discordWebhook } : {}),
+		...(email ? { email } : {}),
+		mqtt: s.mqtt === true,
+	};
+}
+
+/** Channels the profile chose for a type (its alert_rules row), else the type's defaults. */
+export function channelsFor(db: Db, profileId: number, type: AlertType): Channel[] {
+	const rule = db
+		.select()
+		.from(t.alertRules)
+		.where(and(eq(t.alertRules.profileId, profileId), eq(t.alertRules.eventType, type)))
+		.get();
+	if (rule) return rule.enabled ? (rule.channels as Channel[]) : [];
+	return [...ALERT_TYPES[type].channels];
+}
+
+/**
+ * Sends one routed alert on its channels unless already sent. Returns the channels that delivered.
+ * `test` sends on the given channels, ignores the rules and the dedupe, and records nothing.
+ */
+export async function deliver(db: Db, r: Routed, test?: { channels: Channel[] }): Promise<Channel[]> {
+	const key = `${r.profileId}:${r.alert.type}:${r.alert.subject}:${r.status}`;
+	if (!test && db.select().from(t.sentAlerts).where(eq(t.sentAlerts.key, key)).get()) return [];
+	const cfg = await channelConfig(db, r.profileId);
+	const sent: Channel[] = [];
+	for (const ch of test?.channels ?? channelsFor(db, r.profileId, r.alert.type)) {
+		try {
+			if (ch === 'discord' && cfg.discordWebhook) await sendDiscord(cfg.discordWebhook, r.alert);
+			else if (ch === 'email' && cfg.email) await sendEmail(cfg.email, r.alert);
+			else if (ch === 'push') {
+				// Counts as sent only if at least one subscribed browser took it.
+				let delivered = 0;
+				for (const sub of db
+					.select()
+					.from(t.pushSubscriptions)
+					.where(eq(t.pushSubscriptions.profileId, r.profileId))
+					.all()) {
+					if (
+						(await sendPush(
+							{ endpoint: sub.endpoint, keys: sub.keys as { p256dh: string; auth: string } },
+							r.alert,
+						)) === 'gone'
+					)
+						db.delete(t.pushSubscriptions).where(eq(t.pushSubscriptions.id, sub.id)).run();
+					else delivered++;
+				}
+				if (!delivered) continue;
+			} else if (ch === 'mqtt' && cfg.mqtt) publishAlert(r.profileId, r.alert);
+			else continue;
+			sent.push(ch);
+		} catch (e) {
+			logError(`alert ${key} via ${ch}`, e);
+		}
+	}
+	// Record even when no channel is configured, so setting one up later does not flood old alerts.
+	if (!test)
+		db.insert(t.sentAlerts).values({ key, sentAt: new Date().toISOString() }).onConflictDoNothing().run();
+	return sent;
+}
+
+/** The event-loop subscriber. Channel errors are logged inside deliver, so one bad webhook never blocks events. */
+export function notifier(db: Db) {
+	return {
+		name: 'notifier',
+		handle: async (e: DomainEvent) => {
+			for (const r of route(db, e)) await deliver(db, r);
+		},
+	};
+}
