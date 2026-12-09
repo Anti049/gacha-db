@@ -1,6 +1,20 @@
 // The data the shared screens need, wherever it is stored. apps/web implements it over the server's
 // SQLite (Drizzle); the native apps' offline mode (12B.7) implements it over their local copy.
-import type { AccountState, Banner, Build, CatalogItem, CatalogKind, Character, GameId, PairRule, RosterRow, TeamList, UsageRow, Weapon, WishRow } from '@gp/core';
+import type {
+	AccountState,
+	Banner,
+	Build,
+	CatalogItem,
+	CatalogKind,
+	Character,
+	GameId,
+	PairRule,
+	RosterRow,
+	TeamList,
+	UsageRow,
+	Weapon,
+	WishRow,
+} from '@gp/core';
 
 export interface GameReader {
 	game: GameId;
