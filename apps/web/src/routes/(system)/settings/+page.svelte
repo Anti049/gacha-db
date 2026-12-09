@@ -65,6 +65,11 @@
 					<tr><td class="sys-strong">HoYoLAB account</td><td class="sys-muted">Roster, Battery, endgame scores</td><td>{ago(data.account.lastOk)}</td><td class={data.account.linked ? (data.account.error ? 'sys-bad' : 'sys-ok') : 'sys-muted'}>{data.account.linked ? (data.account.error ? 'Failing' : 'OK') : 'Not linked'}</td></tr>
 				</tbody>
 			</table>
+			<!-- Phase 13.2: the install's own health, beside the sources'. -->
+			<p class="sys-small ops">
+				Database {data.ops.db} · last backup {data.ops.lastBackup ? ago(data.ops.lastBackup) : 'none yet'} ·
+				{#if data.workerProblems.length}<span class="sys-bad">{data.workerProblems.join(' · ')}</span>{:else}<span class="sys-ok">Worker OK</span>{/if}
+			</p>
 			<form method="POST" action="?/toggle" use:stay>
 				<input type="hidden" name="key" value="beta" />
 				<label class="sys-check"><input type="checkbox" checked={data.settings.beta} onchange={submit} style="accent-color: #F5B971" /><span><div class="t">Use beta data</div><div class="h">Adds unreleased kits from beta builds, labelled “Beta” everywhere they appear.</div></span></label>
@@ -248,6 +253,7 @@
 </div>
 
 <style>
+	.ops { margin: 10px 0 4px; }
 	.inline { display: inline; }
 	.linkbtn { background: none; border: 0; padding: 0; color: #c9ceda; font: inherit; cursor: pointer; text-decoration: underline; }
 	.linkbtn:hover { color: #fff; }

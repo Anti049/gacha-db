@@ -74,7 +74,7 @@ from the proxy.
 
 Push a new tag, then set `TAG` in `.env` to it (or keep `latest`) and pull + up the stack. Migrations run when
 the worker starts. The `backup` job copies the database every night at 03:00 into `backups/` in the data
-folder; Phase 13 covers restoring it.
+folder; docs/running.md covers restoring it, monitoring and the patch-day routine.
 
 ## What is reachable
 

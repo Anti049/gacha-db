@@ -32,12 +32,13 @@ export function exportProfile(profileId: number) {
 	const tables = Object.fromEntries(
 		(Object.keys(TABLES) as Key[]).map((k) => {
 			const table = TABLES[k] as unknown as SQLiteTable & { profileId: never };
-			// Row ids are local; the importing profile gets fresh ones.
+			// Row ids are local; the importing profile gets fresh ones. Phase 12C's sync bookkeeping (row
+			// versions, ids made by an app offline) belongs to this install only and starts over on import.
 			const rows = db.select().from(table).where(eq(table.profileId, profileId)).all() as Record<
 				string,
 				unknown
 			>[];
-			return [k, rows.map(({ id: _id, profileId: _p, ...r }) => r)];
+			return [k, rows.map(({ id: _id, profileId: _p, version: _v, updatedAt: _u, clientId: _c, ...r }) => r)];
 		}),
 	);
 	return {

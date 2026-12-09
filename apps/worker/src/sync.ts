@@ -1,8 +1,9 @@
 // The five-stage pipeline: fetch → snapshot → normalise → merge → emit. Each source runs on its own;
 // a failing source marks itself degraded and leaves the last good data in place.
-import type { GameAdapter, RecordKind, Source, SourceContext } from '@gp/core';
+import { gunzipSync } from 'node:zlib';
+import { type GameAdapter, RawBodies, type RecordKind, type Source, type SourceContext } from '@gp/core';
 import { type Db, t } from '@gp/db';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull, lte } from 'drizzle-orm';
 import { emitDiff } from './diff';
 import { cacheIcons } from './icons';
 import type { Rec } from './kinds';
@@ -63,20 +64,7 @@ export async function runSource<K extends RecordKind>(
 	try {
 		const { records, raw, unmatched = [] } = await src.run(contextFor(db, game));
 		for (const r of raw) if (saveSnapshot(db, src.id, r.key, r.body)) run.snapshots++; // no-op when unchanged
-		const before = loadExisting(db, game, kind);
-		const { changed, incomplete } = mergeByPrecedence(kind, before, records as Rec[], adapter.precedence);
-		upsert(db, kind, game, changed.values());
-		// A real source that now provides what a manual fallback was standing in for retires that fallback.
-		if (!MANUAL_IDS.has(src.id)) retireSuperseded(db, game, kind, new Map([...before, ...changed]));
-		run.events = emitDiff(db, game, kind, before, changed);
-		run.count = records.length;
-		run.changed = changed.size;
-		run.warnings = [...unmatched, ...incomplete];
-		run.keys = (records as Rec[]).map((r) => String(r.code ?? r.id ?? ''));
-		run.ok = true;
-		markHealthy(db, src.id);
-		if (run.warnings.length)
-			noteWarning(db, src.id, `${run.warnings.length} unmatched: ${run.warnings.slice(0, 5).join('; ')}`);
+		mergeRecords(db, adapter, kind, src, records as Rec[], unmatched, run);
 		finishJob(db, job, {
 			count: run.count,
 			changed: run.changed,
@@ -90,6 +78,95 @@ export async function runSource<K extends RecordKind>(
 		finishJob(db, job, undefined, e);
 	}
 	return run;
+}
+
+/**
+ * The merge half of a source run, shared with renormalise (13.3): merge by precedence, upsert what changed,
+ * retire superseded fallbacks, emit change events, mark the source healthy. Fills in `run`.
+ */
+function mergeRecords(
+	db: Db,
+	adapter: GameAdapter,
+	kind: RecordKind,
+	src: Source<unknown>,
+	records: Rec[],
+	unmatched: string[],
+	run: SourceRun,
+) {
+	const game = adapter.game;
+	const before = loadExisting(db, game, kind);
+	const { changed, incomplete } = mergeByPrecedence(kind, before, records, adapter.precedence);
+	upsert(db, kind, game, changed.values());
+	// A real source that now provides what a manual fallback was standing in for retires that fallback.
+	if (!MANUAL_IDS.has(src.id)) retireSuperseded(db, game, kind, new Map([...before, ...changed]));
+	run.events = emitDiff(db, game, kind, before, changed);
+	run.count = records.length;
+	run.changed = changed.size;
+	run.warnings = [...unmatched, ...incomplete];
+	run.keys = records.map((r) => String(r.code ?? r.id ?? ''));
+	run.ok = true;
+	markHealthy(db, src.id);
+	if (run.warnings.length)
+		noteWarning(db, src.id, `${run.warnings.length} unmatched: ${run.warnings.slice(0, 5).join('; ')}`);
+}
+
+/**
+ * Re-reads a source's stored raw responses with today's parser (13.3), as of `at` (default: now): the newest
+ * body per key fetched by then. For after a parser fix, so the days a source was broken lose nothing.
+ * Only sources with parse() can do this; the others are listed as skipped.
+ */
+export function renormalise(
+	db: Db,
+	adapter: GameAdapter,
+	sourceId: string,
+	at = new Date(),
+): { runs: SourceRun[]; skipped: string[] } {
+	const rows = db
+		.select()
+		.from(t.snapshots)
+		.where(and(eq(t.snapshots.source, sourceId), lte(t.snapshots.fetchedAt, at.toISOString())))
+		.orderBy(t.snapshots.fetchedAt)
+		.all();
+	// Oldest first, so later bodies replace earlier ones: the newest per key wins.
+	const bodies = new Map(rows.map((r) => [r.key, gunzipSync(r.body as Buffer).toString('utf8')]));
+	const raw = new RawBodies(bodies);
+	const runs: SourceRun[] = [];
+	const skipped: string[] = [];
+	for (const kind of Object.keys(adapter.sources) as RecordKind[])
+		for (const src of adapter.sources[kind] as Source<unknown>[]) {
+			if (src.id !== sourceId) continue;
+			if (!src.parse) {
+				skipped.push(`${kind}: no re-read step for this source; it catches up on its next run`);
+				continue;
+			}
+			const job = startJob(db, `${adapter.game}:${kind}:${src.id}:renormalise`);
+			const run: SourceRun = {
+				source: src.id,
+				kind,
+				ok: false,
+				count: 0,
+				changed: 0,
+				events: 0,
+				snapshots: 0,
+				warnings: [],
+				keys: [],
+			};
+			try {
+				const { records, unmatched = [] } = src.parse(raw, contextFor(db, adapter.game));
+				mergeRecords(db, adapter, kind, src, records as Rec[], unmatched, run);
+				finishJob(db, job, {
+					count: run.count,
+					changed: run.changed,
+					events: run.events,
+					renormalised: true,
+				});
+			} catch (e) {
+				run.error = String(e);
+				finishJob(db, job, undefined, e);
+			}
+			runs.push(run);
+		}
+	return { runs, skipped };
 }
 
 /**

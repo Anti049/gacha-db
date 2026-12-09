@@ -15,6 +15,7 @@ import { createUser } from '#lib/server/auth.ts';
 import { BackupError, importProfile } from '#lib/server/backup.ts';
 import { readSettings, updateSettings } from '#lib/server/cache.ts';
 import { readChannels } from '#lib/server/channels.ts';
+import { bytes, storage, workerProblems } from '#lib/server/ops.ts';
 import { runJob } from '#lib/server/worker.ts';
 import { PUBLIC_BASE_URL, VAPID_PUBLIC_KEY, WORKER_TOKEN, WORKER_URL } from '$app/env/private';
 import type { Actions, PageServerLoad } from './$types';
@@ -49,6 +50,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const channels = await readChannels(settings);
 	return {
 		title: 'Settings',
+		// Phase 13.2: the install itself — database size, newest backup, worker problems.
+		ops: (() => {
+			const s = storage();
+			return { db: bytes(s.dbBytes), lastBackup: s.lastBackup?.at ?? null };
+		})(),
+		workerProblems: await workerProblems(WORKER_URL),
 		// Phase 12B: the user's installed apps (Settings → Devices).
 		devices: locals.user ? listDevices(locals.user.id) : [],
 		sources: (() => {

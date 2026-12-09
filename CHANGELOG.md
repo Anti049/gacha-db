@@ -1,7 +1,10 @@
 # Changelog
 
-Written by hand. Add a section `## vX.Y.Z (date)` for each release before pushing its tag; the release
-workflow uses that section as the GitHub Release notes and fails if it is missing.
+Written by hand. Add a line under `## Unreleased` with each user-visible change. At release, rename that
+heading to `## vX.Y.Z (date)` (minor for features, patch for fixes) and push the tag; the release workflow
+uses that section as the GitHub Release notes and fails if it is missing.
+
+## Unreleased
 
 ## v0.1.0 (first release)
 
@@ -26,5 +29,8 @@ The ZZZ planner, end to end:
   custom title bar, tray summary, notifications, a global search shortcut, deep links, biometric lock,
   QR pairing for phones, a read-only local copy when the server is unreachable, and signed self-updates
   (docs/apps.md). The web app gets a phone tab bar.
+- Running it: `cli.ts restore` with checks, `cli.ts renormalise` to re-read stored source responses after a
+  parser fix, a worker health check that catches a stalled scheduler or failed backup, database size and
+  last backup in Settings, patch-day and broken-source issue templates (docs/running.md).
 - Offline edits in the apps: wishlist, saved teams and goals change offline and are sent on the next Update,
   with conflicts resolved newest-wins and reported.

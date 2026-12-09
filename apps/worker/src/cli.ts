@@ -11,6 +11,10 @@
 //   bun apps/worker/src/cli.ts pity <agent|weapon> <n> <true|false>   override current pity (until the Pulls page)
 //   APP_SECRET_NEW=… bun apps/worker/src/cli.ts rotate-secret      re-seal every secret under the new key
 //   bun apps/worker/src/cli.ts replay <eventId>                       run the notifier on one stored event (dedupe applies)
+//   bun apps/worker/src/cli.ts renormalise <source> [--game zzz] [--at 2026-12-01]
+//                                       re-read a source's stored raw responses with today's parser (13.3)
+//   bun apps/worker/src/cli.ts backup                                 a backup now, in data/backups
+//   bun apps/worker/src/cli.ts restore <backup.sqlite> [--force]      put a backup in place (stack stopped; 13.1)
 import type { RecordKind } from '@gp/core';
 import { getDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
@@ -76,6 +80,55 @@ if (cmd === 'job') {
 	const params = Object.fromEntries(process.argv.slice(4).map((a) => a.split('=') as [string, string]));
 	console.log(JSON.stringify(await job.run(db, params), null, 2));
 	process.exit(0);
+}
+
+// restore runs before anything opens the database: the file is about to be replaced.
+if (cmd === 'restore') {
+	const { restoreDb, workerRunning } = await import('./maintenance');
+	try {
+		const { replaced } = restoreDb(game ?? '', {
+			force: process.argv.includes('--force'),
+			inUse: await workerRunning(),
+		});
+		console.log(`Restored ${game}.${replaced ? ` The database it replaced is kept as ${replaced}.` : ''}`);
+		console.log('Start the stack again: the worker runs any newer migrations and catches up missed jobs.');
+		process.exit(0);
+	} catch (e) {
+		console.error(e instanceof Error ? e.message : String(e));
+		process.exit(1);
+	}
+}
+
+if (cmd === 'backup') {
+	const { backupDb } = await import('./maintenance');
+	console.log(`Wrote ${backupDb(getDb())}`);
+	process.exit(0);
+}
+
+if (cmd === 'renormalise') {
+	const { renormalise } = await import('./sync');
+	const db = getDb();
+	migrateDb(db);
+	const flag = (f: string) => {
+		const i = process.argv.indexOf(f);
+		return i > -1 ? process.argv[i + 1] : undefined;
+	};
+	const adapter = ADAPTERS[flag('--game') ?? 'zzz'];
+	const at = flag('--at') ? new Date(flag('--at') as string) : new Date();
+	if (!adapter || !game || Number.isNaN(at.getTime())) {
+		console.log('usage: bun apps/worker/src/cli.ts renormalise <source id> [--game zzz] [--at YYYY-MM-DD]');
+		process.exit(1);
+	}
+	const { runs, skipped } = renormalise(db, adapter, game, at);
+	if (!runs.length && !skipped.length) console.log(`No source "${game}" in ${adapter.game}.`);
+	for (const r of runs)
+		console.log(
+			r.ok
+				? `${r.kind.padEnd(13)} ${r.count} records, ${r.changed} changed, ${r.events} events${r.warnings.length ? `, ${r.warnings.length} warnings` : ''}`
+				: `${r.kind.padEnd(13)} FAILED: ${r.error}`,
+		);
+	for (const s of skipped) console.log(`skipped ${s}`);
+	process.exit(runs.some((r) => !r.ok) ? 1 : 0);
 }
 
 if (cmd === 'rotate-secret') {

@@ -57,6 +57,7 @@ export const hoyoCodes: Source<Code> = {
 		const body = await getText(SERIA);
 		return { records: parseSeria(body), raw: [{ key: 'codes', body }] };
 	},
+	parse: (raw) => ({ records: parseSeria(raw.need('codes')) }),
 };
 
 export const enneadCodes: Source<Code> = {
@@ -66,4 +67,5 @@ export const enneadCodes: Source<Code> = {
 		const body = await getText(ENNEAD);
 		return { records: parseEnnead(body), raw: [{ key: 'codes', body }] };
 	},
+	parse: (raw) => ({ records: parseEnnead(raw.need('codes')) }),
 };

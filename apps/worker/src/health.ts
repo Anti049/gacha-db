@@ -1,5 +1,6 @@
 // The worker's small internal HTTP API (port 8788, Docker network only):
-//   GET  /health        → every job with its last status (Docker's healthcheck uses it)
+//   GET  /health        → every job with its last status; 503 when something is wrong (Docker's healthcheck
+//                         uses it, so Unraid shows the container unhealthy: Phase 13.2)
 //   POST /run/:job      → run a job now; needs "authorization: Bearer $WORKER_TOKEN"; ?wait=1 waits for it
 //   POST /hooks/dailies → gacha-dailies webhooks, signed with DAILIES_WEBHOOK_SECRET (Phase 9B)
 import { type Db, t } from '@gp/db';
@@ -35,6 +36,32 @@ export function jobStatus(db: Db, runner: JobRunner) {
 	});
 }
 
+type JobState = ReturnType<typeof jobStatus>[number];
+/** How long the every-minute `timers` job may go without starting before the scheduler counts as stuck. */
+export const SCHEDULER_STALL_MS = 10 * 60_000;
+
+/**
+ * What is wrong, if anything (13.2): the scheduler stopped (timers hasn't started for 10 minutes, after a
+ * 10-minute grace at start-up), or the last nightly backup failed. Empty when healthy. With schedules off
+ * (GP_SCHEDULE=off) only the backup is checked.
+ */
+export function healthProblems(
+	jobs: JobState[],
+	o: { scheduled: boolean; startedAt: Date; now?: Date },
+): string[] {
+	const now = (o.now ?? new Date()).getTime();
+	const problems: string[] = [];
+	const timers = jobs.find((j) => j.name === 'timers');
+	if (o.scheduled && timers && now - o.startedAt.getTime() > SCHEDULER_STALL_MS) {
+		const last = timers.lastStartedAt ? Date.parse(timers.lastStartedAt) : 0;
+		if (now - last > SCHEDULER_STALL_MS) problems.push('Jobs are not running: the scheduler has stalled');
+	}
+	const backup = jobs.find((j) => j.name === 'backup');
+	if (backup?.lastStatus === 'error')
+		problems.push(`The last backup failed: ${backup.lastError ?? 'unknown error'}`);
+	return problems;
+}
+
 /** Constant-time comparison so the token cannot be guessed byte by byte from response times. */
 function sameToken(a: string, b: string) {
 	const x = new TextEncoder().encode(a);
@@ -45,14 +72,26 @@ function sameToken(a: string, b: string) {
 	return diff === 0;
 }
 
-export function startHealthServer(db: Db, runner: JobRunner, port = Number(process.env.WORKER_PORT ?? 8788)) {
+export function startHealthServer(
+	db: Db,
+	runner: JobRunner,
+	port = Number(process.env.WORKER_PORT ?? 8788),
+	scheduled = process.env.GP_SCHEDULE !== 'off',
+) {
 	const token = process.env.WORKER_TOKEN ?? '';
+	const startedAt = new Date();
 	return Bun.serve({
 		port,
 		async fetch(req) {
 			const url = new URL(req.url);
-			if (req.method === 'GET' && url.pathname === '/health')
-				return Response.json({ ok: true, jobs: jobStatus(db, runner) });
+			if (req.method === 'GET' && url.pathname === '/health') {
+				const jobs = jobStatus(db, runner);
+				const problems = healthProblems(jobs, { scheduled, startedAt });
+				return Response.json(
+					{ ok: !problems.length, problems, jobs },
+					{ status: problems.length ? 503 : 200 },
+				);
+			}
 			const m = url.pathname.match(/^\/run\/([\w-]+)$/);
 			if (req.method === 'POST' && m?.[1]) {
 				// No token configured means the run API is off, not open.

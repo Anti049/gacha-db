@@ -19,4 +19,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
-  # Docker images arrive with the Dockerfiles in Phase 12.
+  # Base images of the three Dockerfiles (Phase 12), and the dailies API's Python lockfile.
+  - package-ecosystem: docker
+    directory: /docker
+    schedule: { interval: weekly }
+  - package-ecosystem: uv
+    directory: /services/dailies-api
+    schedule: { interval: weekly }

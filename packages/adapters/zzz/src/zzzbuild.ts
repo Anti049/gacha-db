@@ -198,6 +198,7 @@ export const zzzBuildTiers: Source<TierRow> = {
 		const html = await page('/tier-list');
 		return { ...parseTiers(html, ctx.known.characters), raw: [{ key: 'tier-list', body: html }] };
 	},
+	parse: (raw, ctx) => parseTiers(raw.need('tier-list'), ctx.known.characters),
 };
 
 export const zzzBuildTeams: Source<UsageRow> = {
@@ -207,6 +208,7 @@ export const zzzBuildTeams: Source<UsageRow> = {
 		const html = await page('/best-teams');
 		return { ...parseTeams(html, ctx.known.characters), raw: [{ key: 'best-teams', body: html }] };
 	},
+	parse: (raw, ctx) => parseTeams(raw.need('best-teams'), ctx.known.characters),
 };
 
 export const zzzBuildEvents: Source<GameEvent> = {
@@ -216,6 +218,7 @@ export const zzzBuildEvents: Source<GameEvent> = {
 		const html = await page('/events');
 		return { records: parseEvents(html), raw: [{ key: 'events', body: html }] };
 	},
+	parse: (raw) => ({ records: parseEvents(raw.need('events')) }),
 };
 
 /** Builds for every agent on the tier list: two pages each, so this runs daily. */
@@ -250,6 +253,22 @@ export const zzzBuildBuilds: Source<Build> = {
 			records.push(parseBuild(build, mats, c.id, slug));
 		}
 		return { records, raw, unmatched };
+	},
+	// The agents on the stored tier list whose two pages were stored too.
+	parse(raw, ctx) {
+		const records: Patch<Build>[] = [];
+		const unmatched: string[] = [];
+		for (const { name, slug } of agentSlugs(raw.need('tier-list'))) {
+			const c = matchName(name, ctx.known.characters);
+			const build = raw.get(`build:${slug}`);
+			const mats = raw.get(`materials:${slug}`);
+			if (!c || build === undefined || mats === undefined) {
+				unmatched.push(`zzz-build build: ${name}`);
+				continue;
+			}
+			records.push(parseBuild(build, mats, c.id, slug));
+		}
+		return { records, unmatched };
 	},
 };
 

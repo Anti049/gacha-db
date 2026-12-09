@@ -46,6 +46,25 @@ export interface Source<T> {
 	/** Off unless enabled in Settings → Data sources (e.g. a source that needs a headless browser). */
 	optional?: boolean;
 	run(ctx: SourceContext): Promise<SourceResult<T>>;
+	/**
+	 * Phase 13.3: the parse step alone, over stored raw responses (the newest body per snapshot key). After a
+	 * parser fix, `cli.ts renormalise <source>` re-reads what was saved instead of fetching again, so no data
+	 * is lost for the days the source was broken. Only sources that save their raw responses have it.
+	 */
+	parse?(raw: RawBodies, ctx: SourceContext): Omit<SourceResult<T>, 'raw'>;
+}
+
+/** Stored raw bodies by snapshot key; `need` returns one or says which is missing. */
+export class RawBodies {
+	constructor(private readonly bodies: Map<string, string>) {}
+	need(key: string): string {
+		const b = this.bodies.get(key);
+		if (b === undefined) throw new Error(`no stored response "${key}"`);
+		return b;
+	}
+	get(key: string): string | undefined {
+		return this.bodies.get(key);
+	}
 }
 
 /** Every kind of record a source can produce, and the record type for each. */

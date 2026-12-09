@@ -136,6 +136,7 @@ export const enkaAvatars: Source<Character> = {
 			],
 		};
 	},
+	parse: (raw) => parseAvatars(raw.need('avatars'), raw.need('locs')),
 };
 
 export const enkaWeapons: Source<Weapon> = {
@@ -150,5 +151,9 @@ export const enkaWeapons: Source<Weapon> = {
 		const { signatures } = parseAvatars(avatarsRaw, locsRaw);
 		const { records } = parseWeapons(weaponsRaw, locsRaw, signatures);
 		return { records, raw: [{ key: 'weapons', body: weaponsRaw }] };
+	},
+	parse(raw) {
+		const { signatures } = parseAvatars(raw.need('avatars'), raw.need('locs'));
+		return { records: parseWeapons(raw.need('weapons'), raw.need('locs'), signatures).records };
 	},
 };
