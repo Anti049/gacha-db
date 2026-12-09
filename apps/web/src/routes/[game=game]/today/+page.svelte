@@ -27,6 +27,14 @@
 		<h2 class="display h2">Check-in</h2>
 		{#if data.checkin}<p>{data.checkin.result === 'claimed' || data.checkin.result === 'already_claimed' ? '✓ Claimed' : `✕ ${data.checkin.result.replace(/_/g, ' ')}`}{data.checkin.reward ? ` · ${data.checkin.reward}` : ''}</p>
 		{:else}<p class="muted">Not run yet today (it runs just after the daily reset).</p>{/if}
+		{#if data.dailies}
+			<h2 class="display h2">In-game dailies</h2>
+			{#if data.dailies.result === 'none'}<p class="muted">No run recorded yet.</p>
+			{:else}
+				<p>{data.dailies.result === 'ok' ? '✓ Done' : data.dailies.result === 'running' ? '… Running' : data.dailies.result === 'skipped' ? '– Skipped' : '✕ Failed'}{data.dailies.durationS ? ` · ${data.dailies.durationS < 60 ? `${data.dailies.durationS} s` : `${Math.round(data.dailies.durationS / 60)} min`}` : ''}{data.dailies.at ? ` · ${new Date(data.dailies.at).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` : ''}</p>
+				{#if data.dailies.error}<p class="small muted">{data.dailies.error}</p>{/if}
+			{/if}
+		{/if}
 	</section>
 	<section class="card pad">
 		<h2 class="display h2">Checklist</h2>

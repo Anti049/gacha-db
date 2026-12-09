@@ -6,7 +6,8 @@
 		['/admin', 'Inbox'],
 		['/admin/data/zzz/characters', 'Data'],
 		['/admin/import', 'Import'],
-		['/admin/images', 'Images']
+		['/admin/images', 'Images'],
+		['/admin/automation', 'Automation']
 	] as const;
 	const current = (href: string) => (href === '/admin' ? page.url.pathname === '/admin' : page.url.pathname.startsWith(href.split('/').slice(0, 3).join('/')));
 </script>

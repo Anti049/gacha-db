@@ -8,6 +8,7 @@ import { patchJob, rulesJob } from './ai';
 import { digestJob } from './alerts/digest';
 import { publishStates } from './alerts/mqtt';
 import { calendarSources } from './calendar';
+import { inventoryJob, pollJob, targetsJob } from './dailies';
 import { refreshAll } from './engine-refresh';
 import { gapsJob } from './gaps';
 import { KINDS } from './kinds';
@@ -145,6 +146,12 @@ export const jobs: Job[] = [
 	{ name: 'rules', cron: '20 5 * * *', run: async (db, params) => rulesJob(db, params) },
 	// Patch impact per profile (Phase 9.7): after version.update, or on demand with ?version=3.4.
 	{ name: 'patch', run: async (db, params) => patchJob(db, params) },
+	// gacha-dailies (Phase 9B): status and run history every 5 minutes (catches missed webhooks, stuck runs,
+	// the after-maintenance run); stamina targets from the farming plan each morning before the usual run
+	// time; inventory screenshots OCR'd after the VM captures them. All skip when DAILIES_URL is unset.
+	{ name: 'dailies-poll', cron: '*/5 * * * *', run: async (db) => pollJob(db) },
+	{ name: 'dailies-targets', cron: '35 3 * * *', run: async (db) => targetsJob(db) },
+	{ name: 'dailies-inventory', run: async (db) => inventoryJob(db) },
 	// Weekly digest email (Phase 7.7), Sunday evening.
 	{ name: 'digest', cron: '0 18 * * 0', run: digestJob },
 	// Home Assistant sensor states every 5 minutes (no-op without MQTT_URL).

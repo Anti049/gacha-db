@@ -3,6 +3,7 @@
 // never repeat an alert.
 import { type Db, t } from '@gp/db';
 import { open } from '@gp/db/secrets';
+import { DAILIES_GAMES } from '@gp/server';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { DomainEvent } from '../events';
 import { logError } from '../log';
@@ -59,6 +60,7 @@ export function adminProfiles(db: Db): number[] {
 		.all()
 		.map((r) => r.id);
 }
+const gameName = (id: string) => DAILIES_GAMES.find((g) => g.id === id)?.name ?? id;
 const names = (db: Db, ids: string[]) =>
 	ids.map(
 		(id) =>
@@ -269,6 +271,68 @@ export function route(db: Db, e: DomainEvent): Routed[] {
 				{ url: `${base()}/zzz/team` },
 			);
 			break;
+		// gacha-dailies (Phase 9B.5): failures carry the first screenshot as an attachment on Discord and
+		// email; the screenshot can show the UID, so these go to admins only.
+		case 'dailies.game.failed': {
+			const shots = (p.screenshots as string[] | undefined) ?? [];
+			add(
+				adminProfiles(db),
+				'admin.dailies.failed',
+				`${p.runId}:${p.game}`,
+				'failed',
+				`In-game dailies failed: ${gameName(String(p.game))}`,
+				String(p.error ?? 'No error text.'),
+				{
+					url: `${base()}/admin/automation`,
+					...(shots[0]
+						? { attachment: { kind: 'dailies-screenshot' as const, runId: String(p.runId), name: shots[0] } }
+						: {}),
+				},
+			);
+			break;
+		}
+		case 'dailies.run.finished': {
+			const games =
+				(p.games as { game: string; result: string; durationS: number | null }[] | undefined) ?? [];
+			// A run that ended without the VM ever coming up is its own alert, since every game "failed".
+			if (/vm/i.test(String(p.error ?? '')))
+				add(
+					adminProfiles(db),
+					'admin.dailies.vm',
+					String(p.runId),
+					'vm',
+					'The dailies VM did not start',
+					String(p.error),
+					{ url: `${base()}/admin/automation` },
+				);
+			else
+				add(
+					adminProfiles(db),
+					'admin.dailies.finished',
+					String(p.runId),
+					String(p.result),
+					`In-game dailies ${p.result === 'ok' ? 'done' : String(p.result)}`,
+					games
+						.map(
+							(g) =>
+								`${gameName(g.game)}: ${g.result}${g.durationS ? ` in ${Math.round(g.durationS / 60)} min` : ''}`,
+						)
+						.join('\n') || 'No games ran.',
+					{ url: `${base()}/admin/automation` },
+				);
+			break;
+		}
+		case 'dailies.run.overdue':
+			add(
+				adminProfiles(db),
+				'admin.dailies.overdue',
+				String(p.runId),
+				'overdue',
+				'In-game dailies are taking too long',
+				`Running for ${p.minutes} minutes${p.game ? ` (now on ${gameName(String(p.game))}${p.step ? `, ${p.step}` : ''})` : ''}. Stop it from the Automation page if it is stuck.`,
+				{ url: `${base()}/admin/automation` },
+			);
+			break;
 		case 'source.down':
 			add(
 				allProfiles(db),
@@ -305,6 +369,7 @@ export async function channelConfig(db: Db, profileId: number): Promise<ChannelC
 	const email = sealed.email || process.env.ALERT_EMAIL_TO;
 	return {
 		...(discordWebhook ? { discordWebhook } : {}),
+		...(sealed.adminDiscordWebhook ? { adminDiscordWebhook: sealed.adminDiscordWebhook } : {}),
 		...(email ? { email } : {}),
 		mqtt: s.mqtt === true,
 	};

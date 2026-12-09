@@ -35,6 +35,24 @@
 	</section>
 </div>
 
+{#if data.proposals.length}
+	<section class="card pad">
+		<div class="row">
+			<h2 class="display h2 grow">Counts read from screenshots <span class="tag" style="color:var(--warn)">OCR</span></h2>
+			<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value="all" /><input type="hidden" name="decision" value="confirm" /><button class="btn">Confirm all</button></form>
+			<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value="all" /><input type="hidden" name="decision" value="reject" /><button class="btn btn-ghost">Reject all</button></form>
+		</div>
+		<p class="small muted">An experiment: the dailies VM photographed your inventory and these numbers were read from the pictures. Check them before confirming.</p>
+		{#each data.proposals as p (p.id)}
+			<div class="row small">
+				<span class="grow">{p.materialId}</span><span class="mono">{p.current} → {p.count}</span>
+				<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="confirm" /><button class="btn btn-ghost">Confirm</button></form>
+				<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="reject" /><button class="btn btn-ghost">Reject</button></form>
+			</div>
+		{/each}
+	</section>
+{/if}
+
 <section class="card pad">
 	<h2 class="display h2">Inventory</h2>
 	<div class="inv">

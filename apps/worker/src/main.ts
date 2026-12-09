@@ -3,15 +3,17 @@
 // lets both share the file.
 import { getDb } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
+import { dailiesConfigured } from '@gp/server';
 import { Cron } from 'croner';
 import { publishDiscovery } from './alerts/mqtt';
 import { notifier } from './alerts/notifier';
 import { missedJobs } from './catchup';
+import { guardVersion } from './dailies';
 import { ENGINE_TRIGGERS } from './engine-refresh';
 import { startEventLoop, subscribers } from './events';
 import { startHealthServer } from './health';
 import { jobs } from './jobs';
-import { log } from './log';
+import { log, logError } from './log';
 import { JobRunner } from './runner';
 
 const db = getDb();
@@ -74,6 +76,19 @@ setInterval(() => {
 	rulesDue = false;
 	void runner.run('rules');
 }, 30_000);
+
+// dailies-guard (Phase 9B.6): a version update pauses gacha-dailies over the maintenance window; the poll
+// job starts an update-then-run for that game once the window has passed.
+subscribers.push({
+	name: 'dailies-guard',
+	handle: async (e) => {
+		if (e.type !== 'version.update' || !dailiesConfigured()) return;
+		// Never hold up the event queue (alerts) because the VM host is unreachable: log and move on.
+		await guardVersion(db, e.payload as { game?: string; version?: string; updateAt?: string }).catch((err) =>
+			logError('dailies-guard', err),
+		);
+	},
+});
 
 // Phase 7: alerts on Discord, email, push and Home Assistant.
 subscribers.push(notifier(db));

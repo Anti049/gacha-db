@@ -15,6 +15,9 @@
 | `MQTT_URL` | worker | 7.6 |
 | `ANTHROPIC_API_KEY`, `OLLAMA_URL` | worker, web | 0.9 (used from 9.2) |
 | `APP_SECRET_NEW` | worker CLI | 8.4 (only during rotation) |
+| `DAILIES_URL`, `DAILIES_TOKEN` | worker, web | 9B.5 |
+| `DAILIES_WEBHOOK_SECRET` | worker | 9B.4 |
+| `DAILIES_PROFILE_ID` | worker | 9B.7 (optional: whose goals set the stamina target; default the first admin's profile) |
 | `ORIGIN` | web | 12.1 |
 | `TAG`, `APPDATA` | compose | 12.4 |
 

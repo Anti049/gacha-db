@@ -11,6 +11,8 @@ export interface Alert {
 	body: string;
 	url?: string;
 	imageUrl?: string;
+	/** A file the channel attaches when it can (Discord, email): a gacha-dailies failure screenshot. */
+	attachment?: { kind: 'dailies-screenshot'; runId: string; name: string };
 	at: string;
 }
 
@@ -35,5 +37,16 @@ export const ALERT_TYPES = {
 	'admin.manual.superseded': { label: 'Admin: a source replaced a manual entry', channels: ['discord'] },
 	// Phase 9.3: optional, off by default (no channels until you pick some in Settings).
 	'admin.rule.proposed': { label: 'Admin: AI proposed team rules to review', channels: [] },
+	// gacha-dailies (Phase 9B.5).
+	'admin.dailies.failed': {
+		label: 'Admin: in-game dailies failed (with screenshot)',
+		channels: ['discord', 'email'],
+	},
+	'admin.dailies.vm': { label: 'Admin: the dailies VM did not start', channels: ['discord', 'email'] },
+	'admin.dailies.overdue': {
+		label: 'Admin: in-game dailies still running past their timeout',
+		channels: ['discord'],
+	},
+	'admin.dailies.finished': { label: 'Admin: in-game dailies summary', channels: [] },
 } as const satisfies Record<string, { label: string; channels: Channel[] }>;
 export type AlertType = keyof typeof ALERT_TYPES;

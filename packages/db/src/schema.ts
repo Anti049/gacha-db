@@ -592,3 +592,46 @@ export const aiCache = sqliteTable(
 	},
 	(t) => [primaryKey({ columns: [t.kind, t.key] })],
 );
+
+// ── Phase 9B: the gacha-dailies VM (in-game dailies) ──
+
+// One row per gacha-dailies run, keyed by the orchestrator's own run id. Filled from its webhooks and the
+// 5-minute status poll, so a missed webhook only delays an update.
+export const automationRuns = sqliteTable('automation_runs', {
+	id: text('id').primaryKey(),
+	startedAt: text('started_at').notNull(),
+	finishedAt: text('finished_at'),
+	result: text('result').notNull(), // running | ok | partial | failed | stopped
+	trigger: text('trigger').notNull(), // schedule | planner | after-maintenance
+	error: text('error'),
+});
+
+// Per game within a run: result, how long it took, the error and any failure screenshots (names on the
+// orchestrator; the planner proxies them to admins only, since they can show the UID).
+export const automationGameResults = sqliteTable(
+	'automation_game_results',
+	{
+		runId: text('run_id').notNull(),
+		game: text('game').notNull(), // zzz | genshin | hsr | wuwa
+		result: text('result').notNull(), // ok | failed | skipped | running
+		durationS: integer('duration_s'),
+		error: text('error'),
+		screenshots: text('screenshots', { mode: 'json' }).$type<string[]>().notNull().default([]),
+		finishedAt: text('finished_at'),
+	},
+	(t) => [primaryKey({ columns: [t.runId, t.game] })],
+);
+
+// Inventory counts read from inventory screenshots (9B.8, experiment): proposals a person confirms on the
+// Goals page; confirmed ones are written to `inventory`.
+export const inventoryProposals = sqliteTable('inventory_proposals', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	game: text('game').notNull(),
+	materialId: text('material_id').notNull(),
+	count: integer('count').notNull(),
+	runId: text('run_id'),
+	screenshot: text('screenshot'),
+	status: text('status').notNull().default('proposed'), // proposed | confirmed | rejected
+	createdAt: text('created_at').notNull(),
+});

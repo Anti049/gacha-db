@@ -2,10 +2,30 @@
 // and a checklist whose ticks are kept per day in the profile's settings.
 
 import { getDb, t } from '@gp/db';
+import { dailiesConfigured } from '@gp/server';
 import { fail } from '@sveltejs/kit';
 import { and, asc, desc, eq, gt, isNull, lte } from 'drizzle-orm';
 import { readSettings, updateSettings } from '#lib/server/cache.ts';
 import type { Actions, PageServerLoad } from './$types';
+
+/** This game's most recent in-game dailies result, with its run's time, or null. */
+function latestDailies(game: string) {
+	const row = getDb()
+		.select({ g: t.automationGameResults, run: t.automationRuns })
+		.from(t.automationGameResults)
+		.innerJoin(t.automationRuns, eq(t.automationRuns.id, t.automationGameResults.runId))
+		.where(eq(t.automationGameResults.game, game))
+		.orderBy(desc(t.automationRuns.startedAt))
+		.get();
+	if (row)
+		return {
+			result: row.g.result,
+			durationS: row.g.durationS,
+			error: row.g.error,
+			at: row.g.finishedAt ?? row.run.startedAt,
+		};
+	return dailiesConfigured() ? { result: 'none' as const, durationS: null, error: null, at: null } : null;
+}
 
 /** The default daily checklist for ZZZ. */
 const CHECKLIST = [
@@ -72,6 +92,8 @@ export const load: PageServerLoad = ({ locals, params }) => {
 					),
 				)
 				.get() ?? null,
+		// Phase 9B.5: the latest gacha-dailies result for this game (shown next to the check-in).
+		dailies: latestDailies(params.game),
 		codes: db
 			.select()
 			.from(t.codes)

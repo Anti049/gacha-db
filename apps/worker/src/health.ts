@@ -1,10 +1,13 @@
 // The worker's small internal HTTP API (port 8788, Docker network only):
 //   GET  /health        → every job with its last status (Docker's healthcheck uses it)
 //   POST /run/:job      → run a job now; needs "authorization: Bearer $WORKER_TOKEN"; ?wait=1 waits for it
+//   POST /hooks/dailies → gacha-dailies webhooks, signed with DAILIES_WEBHOOK_SECRET (Phase 9B)
 import { type Db, t } from '@gp/db';
+import { verifyWebhook } from '@gp/server';
 import { desc, like } from 'drizzle-orm';
 import { deliver } from './alerts/notifier';
 import { CHANNELS } from './alerts/types';
+import { handleWebhook } from './dailies';
 import type { JobRunner } from './runner';
 
 /** Latest run per job, from the jobs table. */
@@ -65,6 +68,22 @@ export function startHealthServer(db: Db, runner: JobRunner, port = Number(proce
 				const run = runner.run(name, params);
 				if (url.searchParams.get('wait') === '1') return Response.json({ job: name, status: await run });
 				return Response.json({ job: name, status: 'started' }, { status: 202 });
+			}
+			// POST /hooks/dailies — gacha-dailies state changes (Phase 9B.4). Authenticated by an HMAC of the
+			// raw body with DAILIES_WEBHOOK_SECRET (not the worker token), and refused when older than 5 minutes.
+			if (req.method === 'POST' && url.pathname === '/hooks/dailies') {
+				const raw = await req.text();
+				if (raw.length > 64_000) return Response.json({ error: 'too large' }, { status: 413 });
+				const v = verifyWebhook(
+					process.env.DAILIES_WEBHOOK_SECRET ?? '',
+					raw,
+					req.headers.get('x-signature'),
+				);
+				if (!v.ok)
+					return Response.json({ error: v.reason }, { status: v.reason.includes('not set') ? 503 : 401 });
+				handleWebhook(db, v.event);
+				if (v.event.type === 'inventory.captured') void runner.run('dailies-inventory');
+				return Response.json({ ok: true });
 			}
 			// POST /test-alert/:profileId — the Settings page's "send test alert" button (Phase 7.8).
 			const ta = url.pathname.match(/^\/test-alert\/(\d+)$/);
