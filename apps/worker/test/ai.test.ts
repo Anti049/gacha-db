@@ -93,6 +93,25 @@ describe('rules job', () => {
 		expect(ai.every((r) => r.status === 'rejected')).toBe(true);
 	});
 
+	test('an unreadable or cut-off reply is not recorded as done: the next run asks again', async () => {
+		const db = seeded();
+		const good = fixture('reply-good.txt');
+		expect(await rulesJob(db, {}, new FakeProvider([{ text: 'Sure! Here are some thoughts…' }]))).toEqual({
+			agents: 1,
+			proposed: 0,
+		});
+		expect(
+			await rulesJob(db, {}, new FakeProvider([{ text: good.slice(0, good.length / 2), cutOff: true }])),
+		).toEqual({ agents: 1, proposed: 0 });
+		expect(await rulesJob(db, {}, new FakeProvider([{ text: good }]))).toEqual({ agents: 1, proposed: 3 });
+	});
+
+	test('asks for enough room for quoted proposals', async () => {
+		const fake = new FakeProvider([{ text: fixture('reply-good.txt') }]);
+		await rulesJob(seeded(), {}, fake);
+		expect(fake.seen[0]?.maxTokens).toBeGreaterThanOrEqual(4000);
+	});
+
 	test('does nothing while AI is off', async () => {
 		expect(await rulesJob(seeded(), {}, OFF)).toEqual({ skipped: 'AI assist is off' });
 	});

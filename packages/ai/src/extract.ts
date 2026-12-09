@@ -108,12 +108,29 @@ export interface Proposal {
 	quote: string;
 }
 
-/** Pulls the JSON object out of a reply (tolerates ```json fences and text around it). */
+/**
+ * Pulls the JSON object out of a reply: the whole reply if it is JSON, else a ```json fenced block, else
+ * from the first "{" to the last "}" (text around it). <think>…</think> blocks from local models are ignored.
+ */
 export function jsonFromReply(reply: string): unknown {
-	const fenced = reply.match(/```(?:json)?\s*([\s\S]*?)```/)?.[1];
-	const body = fenced ?? reply.slice(reply.indexOf('{'), reply.lastIndexOf('}') + 1);
-	return JSON.parse(body);
+	const clean = reply.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+	try {
+		return JSON.parse(clean);
+	} catch {
+		// Not bare JSON: look for it inside.
+	}
+	const fenced = clean.match(/```(?:json)?\s*([\s\S]*?)```/)?.[1];
+	if (fenced !== undefined)
+		try {
+			return JSON.parse(fenced);
+		} catch {
+			// A fence that isn't the JSON (e.g. a quoted snippet): fall through.
+		}
+	return JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1));
 }
+
+/** Drop reasons meaning the reply itself was unusable (not "this proposal failed a check"): retry later. */
+export const UNREADABLE = ['reply was not JSON', 'reply was cut off at the token limit'];
 
 /**
  * Validates a model reply for one agent and turns it into rule proposals. Returns the proposals and why

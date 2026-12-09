@@ -47,7 +47,7 @@ export class ClaudeProvider implements AiProvider {
 				.join('');
 			const uses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use');
 			if (res.stop_reason !== 'tool_use' || !uses.length)
-				return { text, toolCalls: calls, usage, model: this.model };
+				return { text, toolCalls: calls, usage, model: this.model, cutOff: res.stop_reason === 'max_tokens' };
 			if (round >= MAX_TOOL_ROUNDS - 1)
 				return {
 					text: text || 'I stopped after too many tool calls without an answer.',

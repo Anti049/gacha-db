@@ -265,3 +265,19 @@ describe('tools and caches', () => {
 		expect((await teamSummary(db, fake, changed, (id) => id)).text).toBe('Second.');
 	});
 });
+
+test('jsonFromReply finds the object in bare, fenced, chatty and <think> replies', async () => {
+	const { jsonFromReply } = await import('../src/extract');
+	const o = { tags: [], pairs: [], aaCondition: null };
+	const j = JSON.stringify(o);
+	for (const reply of [
+		j,
+		`\`\`\`json\n${j}\n\`\`\``,
+		`Here you go:\n${j}\nHope that helps.`,
+		`<think>maybe {x}</think>${j}`,
+	])
+		expect(jsonFromReply(reply)).toEqual(o);
+	// A fence holding something else (a quoted snippet) doesn't hide the JSON after it.
+	expect(jsonFromReply(`\`\`\`\nquote\n\`\`\`\n${j}`)).toEqual(o);
+	expect(() => jsonFromReply('no json here')).toThrow();
+});

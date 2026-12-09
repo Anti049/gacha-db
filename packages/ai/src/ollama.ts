@@ -11,6 +11,7 @@ interface OllamaMessage {
 }
 interface OllamaReply {
 	message: OllamaMessage;
+	done_reason?: string; // "length" when num_predict ran out
 	prompt_eval_count?: number;
 	eval_count?: number;
 }
@@ -53,7 +54,14 @@ export class OllamaProvider implements AiProvider {
 			usage.input += reply.prompt_eval_count ?? 0;
 			usage.output += reply.eval_count ?? 0;
 			const uses = reply.message.tool_calls ?? [];
-			if (!uses.length) return { text: reply.message.content, toolCalls: calls, usage, model: this.model };
+			if (!uses.length)
+				return {
+					text: reply.message.content,
+					toolCalls: calls,
+					usage,
+					model: this.model,
+					cutOff: reply.done_reason === 'length',
+				};
 			if (round >= MAX_TOOL_ROUNDS - 1)
 				return {
 					text: reply.message.content || 'I stopped after too many tool calls without an answer.',

@@ -35,6 +35,8 @@ export interface ChatResult {
 	toolCalls: ToolCall[];
 	usage: { input: number; output: number };
 	model: string;
+	/** True when the reply stopped at maxTokens, so it is incomplete (e.g. JSON missing its end). */
+	cutOff?: boolean;
 }
 
 export interface AiProvider {

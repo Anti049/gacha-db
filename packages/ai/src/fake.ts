@@ -3,7 +3,8 @@
 import { runTool } from './claude';
 import type { AiProvider, ChatOptions, ChatResult, ToolCall } from './types';
 
-export type FakeStep = { text: string } | { tools: { name: string; args: unknown }[] };
+// cutOff: pretend the reply hit maxTokens.
+export type FakeStep = { text: string; cutOff?: boolean } | { tools: { name: string; args: unknown }[] };
 
 export class FakeProvider implements AiProvider {
 	readonly id = 'fake' as const;
@@ -19,7 +20,13 @@ export class FakeProvider implements AiProvider {
 			const step = this.steps.shift();
 			if (!step) throw new Error('FakeProvider ran out of recorded replies');
 			if ('text' in step)
-				return { text: step.text, toolCalls: calls, usage: { input: 100, output: 50 }, model: this.model };
+				return {
+					text: step.text,
+					toolCalls: calls,
+					usage: { input: 100, output: 50 },
+					model: this.model,
+					...(step.cutOff ? { cutOff: true } : {}),
+				};
 			for (const c of step.tools) calls.push(await runTool(o.tools, c.name, c.args));
 		}
 	}

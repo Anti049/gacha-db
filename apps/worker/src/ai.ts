@@ -13,6 +13,7 @@ import {
 	parseExtraction,
 	patchImpact,
 	providerFor,
+	UNREADABLE,
 } from '@gp/ai';
 import { type Db, t } from '@gp/db';
 import { parseAA } from '@gp/engine';
@@ -22,6 +23,8 @@ import { emit } from './store';
 
 /** At most this many agents per run (a first run over the whole roster spreads across a few days). */
 export const RULES_PER_RUN = 20;
+/** Room for one agent's reply (each proposal carries an exact quote from the kit). */
+export const EXTRACTION_MAX_TOKENS = 4000;
 
 export async function rulesJob(
 	db: Db,
@@ -70,19 +73,29 @@ export async function rulesJob(
 		// Ask for the AA condition only when the pattern parser cannot read it and no one wrote one by hand.
 		const wantAA = parseAA(agent.kit?.additionalAbility).unparsed === true && !overrides.has(agent.id);
 		let reply: string;
+		let cutOff = false;
 		try {
-			reply = (
-				await provider.chat({
-					system: EXTRACTION_SYSTEM,
-					messages: [{ role: 'user', content: extractionPrompt(agent, agents, wantAA) }],
-					maxTokens: 1200,
-				})
-			).text;
+			// Every proposal quotes the kit word for word, so long kits need room: 1,200 tokens cut some off.
+			const res = await provider.chat({
+				system: EXTRACTION_SYSTEM,
+				messages: [{ role: 'user', content: extractionPrompt(agent, agents, wantAA) }],
+				maxTokens: EXTRACTION_MAX_TOKENS,
+			});
+			reply = res.text;
+			cutOff = res.cutOff === true;
 		} catch (e) {
 			if (e instanceof AiDisabled) return { skipped: e.message };
 			throw e; // budget or network: the job fails and the next run continues where this one stopped
 		}
-		const { proposals, dropped } = parseExtraction(reply, agent, agents);
+		const { proposals, dropped } = cutOff
+			? { proposals: [], dropped: ['reply was cut off at the token limit'] }
+			: parseExtraction(reply, agent, agents);
+		// An unreadable reply is not "done": log its start to see why, and leave the agent for the next run.
+		if (dropped.some((d) => UNREADABLE.includes(d))) {
+			log({ msg: 'ai reply unreadable', agent: agent.name, dropped, start: reply.slice(0, 300) });
+			done.push({ id: agent.id, proposed: 0, dropped });
+			continue;
+		}
 		const charRow = db
 			.select({ provenance: t.characters.provenance })
 			.from(t.characters)
