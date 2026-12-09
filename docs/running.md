@@ -71,6 +71,20 @@ Meanwhile the last good data stays in place with its age shown, and the admin in
 fallbacks you enter there retire by themselves once the source works again. The "A data source broke" issue
 template has these steps as a checklist.
 
+## Synergy rules
+
+Team scores come from roles, tiers and Additional Abilities, plus three kinds of synergy evidence:
+
+- **Usage pairs (automatic).** From the latest endgame usage, each pair of agents gets a strength: the
+  share of one agent's teams that include the other (e.g. "Velina is in 95% of Remielle teams"). Up to 10
+  points per team, refreshed with every usage sync.
+- **Rules from kits (AI).** `cli.ts job rules` (daily at 05:20) reads each kit and proposes rules.
+- **Rules from guides (you).** Admin → *Import a synergy list*: pick the agent, paste its guide section
+  (one bullet per group; links or plain names both work). The first group becomes 12-point proposals, then
+  9, 6, 4 and 3. Only the names and groups are kept, never the guide's text.
+
+AI and guide rules wait in Team Builder → Rule review until you approve them (you can edit the points).
+
 ## Patch day (about 10 minutes)
 
 Open a **Patch day** issue from the repository's issue templates and tick it off: banners with start times,

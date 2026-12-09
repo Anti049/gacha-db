@@ -9,6 +9,7 @@ export * from './income';
 export * from './input';
 export * from './invest';
 export * from './odds';
+export * from './pairs';
 export * from './pity';
 export * from './score';
 export * from './simulate';

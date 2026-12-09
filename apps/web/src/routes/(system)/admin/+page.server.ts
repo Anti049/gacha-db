@@ -1,8 +1,10 @@
 // Admin & data fixes (mockup Admin.dc.html): counts, failing sources, open data gaps with a link to the
-// pre-filled form, gaps resolved lately, recent manual changes, and where admin alerts go.
+// pre-filled form, gaps resolved lately, recent manual changes, and where admin alerts go. Also the
+// synergy list importer: a pasted guide section becomes proposed rules in Team Builder's review queue.
 import { getDb, t } from '@gp/db';
+import { GROUP_POINTS, parseSynergyList, proposeSynergies } from '@gp/server';
 import { and, desc, eq, gt, isNotNull, isNull } from 'drizzle-orm';
-import { isManualKind, requireAdmin } from '#lib/server/admin.ts';
+import { audit, isManualKind, requireAdmin } from '#lib/server/admin.ts';
 import { readSettings } from '#lib/server/cache.ts';
 import { readChannels } from '#lib/server/channels.ts';
 import { runJob } from '#lib/server/worker.ts';
@@ -76,6 +78,15 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const channels = await readChannels(readSettings(locals.profileId));
 	return {
 		title: 'Admin & data fixes',
+		groupPoints: GROUP_POINTS,
+		// For the synergy importer's agent picker (released agents with numeric game ids).
+		agents: db
+			.select({ id: t.characters.id, name: t.characters.name })
+			.from(t.characters)
+			.where(eq(t.characters.game, 'zzz'))
+			.all()
+			.filter((c) => /^\d+$/.test(c.id))
+			.sort((a, b) => a.name.localeCompare(b.name)),
 		counts: {
 			failing: health.filter((h) => h.status !== 'ok').length,
 			gaps: gaps.length,
@@ -138,5 +149,44 @@ export const actions: Actions = {
 		if (!Object.values(SOURCE_JOB).includes(job)) return { ok: false };
 		await runJob(job, true);
 		return { ok: true };
+	},
+
+	/**
+	 * Imports a pasted synergy section for one agent: only which agents are named, and in which group, is
+	 * kept; each pair becomes a proposed rule (stronger for earlier groups) to approve in Team Builder.
+	 */
+	synergy: async ({ request, locals }) => {
+		requireAdmin(locals.user);
+		const f = await request.formData();
+		const agent = String(f.get('agent') ?? '');
+		const text = String(f.get('text') ?? '').slice(0, 50_000);
+		const db = getDb();
+		const known = db
+			.select({ id: t.characters.id, name: t.characters.name })
+			.from(t.characters)
+			.where(eq(t.characters.game, 'zzz'))
+			.all()
+			.filter((c) => /^\d+$/.test(c.id));
+		const subject = known.find((c) => c.id === agent);
+		if (!subject || !text.trim())
+			return { synergy: { error: 'Pick the agent and paste their synergy list.' } };
+		const parsed = parseSynergyList(text, agent, known);
+		if (!parsed.groups.length)
+			return { synergy: { error: 'No known agents found in that text.', unknown: parsed.unknown } };
+		// Where it came from: the links' site, else the optional source page, else just "pasted".
+		const raw = String(f.get('url') ?? '').trim();
+		const url = URL.canParse(raw) && /^https?:/.test(raw) ? raw : '';
+		const source = (parsed.hosts[0] ?? (url ? new URL(url).host : 'pasted')).replace(/^www\./, '');
+		const result = proposeSynergies(db, 'zzz', agent, parsed, { name: source, ...(url ? { url } : {}) });
+		audit(locals.user, 'rules.import', 'zzz', 'rules', agent, null, { count: result.proposed, source });
+		const name = (id: string) => known.find((c) => c.id === id)?.name ?? id;
+		return {
+			synergy: {
+				...result,
+				agent: subject.name,
+				groups: parsed.groups.map((g) => g.ids.map(name)),
+				unknown: parsed.unknown,
+			},
+		};
 	},
 };

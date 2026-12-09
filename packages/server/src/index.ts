@@ -6,3 +6,4 @@ export * from './engine-input';
 export * from './enka-showcase';
 export * from './goals';
 export * from './search';
+export * from './synergy-import';

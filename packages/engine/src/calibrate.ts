@@ -2,6 +2,7 @@
 // within ±50% of its default so a small sample cannot invert them. Plain statistics, not AI.
 import { aaMet } from './aa';
 import type { EngineInput } from './input';
+import { triPairs } from './pairs';
 import {
 	character,
 	DEFAULT_WEIGHTS,
@@ -13,7 +14,16 @@ import {
 	type Weights,
 } from './score';
 
-type FitKey = 'tier' | 'dps' | 'enabler' | 'twoAttack' | 'crossAnomaly' | 'aa' | 'metaPerPercent' | 'guide';
+type FitKey =
+	| 'tier'
+	| 'dps'
+	| 'enabler'
+	| 'twoAttack'
+	| 'crossAnomaly'
+	| 'aa'
+	| 'metaPerPercent'
+	| 'guide'
+	| 'pair';
 const KEYS: FitKey[] = [
 	'tier',
 	'dps',
@@ -23,6 +33,7 @@ const KEYS: FitKey[] = [
 	'aa',
 	'metaPerPercent',
 	'guide',
+	'pair',
 ];
 
 /** The raw quantities each weight multiplies, for one team (the same terms scoreTeam adds up). */
@@ -41,6 +52,11 @@ export function teamFeatures(ids: string[], x: EngineInput): Record<FitKey, numb
 		aa: m.filter((c) => aaMet(c, m)).length,
 		metaPerPercent: Math.min(usage, 7.5), // the meta cap (15 points at 2 per %) bounds the feature too
 		guide: !usage && inGuide(ids, x.guideTeams) ? 1 : 0,
+		// Summed pair strengths, bounded like the score's pair cap (10 points at 6 per full pair).
+		pair: Math.min(
+			triPairs(ids, x.usage).reduce((s, t) => s + t.p.strength, 0),
+			DEFAULT_WEIGHTS.pairCap / DEFAULT_WEIGHTS.pair,
+		),
 	};
 }
 

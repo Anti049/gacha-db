@@ -193,7 +193,9 @@ describe('team score', () => {
 		const x = input(['1461', '1661', '1411'], {
 			usage: [{ mode: 'shiyu', stage: '5-1', members: ['1411', '1461', '1661'], appearance: 4 }],
 		});
-		expect(scoreTeam(['1461', '1661', '1411'], x).parts.find((p) => p.kind === 'meta')?.pts).toBe(8);
+		expect(
+			scoreTeam(['1461', '1661', '1411'], x).parts.find((p) => p.label.startsWith('Endgame usage'))?.pts,
+		).toBe(8);
 	});
 	test('allTeams keeps only synergistic trios, best first, and marks projected ones', () => {
 		const x = input(['1561', '1331', '1411', '1661'], { projected: new Set(['1651']) });

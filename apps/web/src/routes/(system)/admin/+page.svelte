@@ -5,7 +5,7 @@
 <script lang="ts">
 	import { stay } from '#lib/ui/stay.ts';
 	import type { PageProps } from './$types';
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	let game = $state('zzz');
 	const when = (iso: string | null) => {
 		if (!iso) return '—';
@@ -31,6 +31,7 @@
 		'rule.approved': ['Rule approved', 'ok'],
 		'rule.rejected': ['Rule rejected', ''],
 		'rule.undo': ['Rule undone', ''],
+		'rules.import': ['Synergy list', 'manual'],
 	};
 	const KIND: Record<string, string> = { characters: 'Character', weapons: 'W-Engine', banners: 'Banner', events: 'Event', catalog: 'Item', rules: 'Rule', assets: 'Image' };
 	const change = (after: unknown) => {
@@ -138,6 +139,37 @@
 			</div>
 			<label class="sys-field">Game<select class="sys-select" bind:value={game}><option value="zzz">Zenless Zone Zero</option></select></label>
 		</section>
+		<section aria-labelledby="si" class="sys-card">
+			<h2 id="si" class="sys-h2">Import a synergy list</h2>
+			<p class="sys-note">
+				Paste an agent's synergy section from a guide, one bullet per group. Only who is named, and in which group,
+				is kept: each pair becomes a proposal in Team Builder's rule review ({data.groupPoints.slice(0, 3).join(', ')}… points
+				for the first groups, editable when you approve).
+			</p>
+			<form method="POST" action="?/synergy" use:stay class="si">
+				<label class="sys-field">Agent
+					<select class="sys-select" name="agent" required>
+						<option value="">Pick an agent…</option>
+						{#each data.agents as a (a.id)}<option value={a.id}>{a.name}</option>{/each}
+					</select>
+				</label>
+				<label class="sys-field">Synergy list<textarea class="sys-input" name="text" rows="8" required placeholder="* [Velina](…) - …&#10;* [Aria](…) [Promeia](…) - …"></textarea></label>
+				<label class="sys-field">Source page (optional)<input class="sys-input" name="url" type="url" placeholder="https://…" /></label>
+				<button class="sys-btn primary">Propose rules</button>
+			</form>
+			{#if form && 'synergy' in form && form.synergy}
+				{@const r = form.synergy}
+				<div class="sys-small si-result" role="status">
+					{#if 'error' in r && r.error}<span class="sys-bad">{r.error}</span>
+					{:else if 'groups' in r}
+						<strong>{r.agent}: {r.proposed} proposed{r.skipped ? `, ${r.skipped} already had a rule` : ''}.</strong>
+						{#each r.groups as g, i (i)}<div>Group {i + 1} ({data.groupPoints[Math.min(i, data.groupPoints.length - 1)]} pts): {g.join(', ')}</div>{/each}
+						{#if r.proposed}<a class="u" href="/zzz/team">Review in Team Builder →</a>{/if}
+					{/if}
+					{#if 'unknown' in r && r.unknown?.length}<div class="sys-muted">Not recognised: {r.unknown.join(', ')}</div>{/if}
+				</div>
+			{/if}
+		</section>
 		<section aria-labelledby="wa" class="sys-card">
 			<h2 id="wa" class="sys-h2">Where admin alerts go</h2>
 			<div class="sys-row">
@@ -155,4 +187,6 @@
 	.gap { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid #1f232c; }
 	.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 	.kind { justify-content: flex-start; }
+	.si { display: flex; flex-direction: column; gap: 10px; }
+	.si-result { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #1f232c; color: #c9ced9; }
 </style>

@@ -2,6 +2,7 @@
 // does. Weights are the starting values; calibrate.ts fits them to your own endgame results.
 import { aaMet } from './aa';
 import { type EngineCharacter, type EngineInput, type Rule, teamKey } from './input';
+import { triPairs } from './pairs';
 
 export type PartKind = 'base' | 'synergy' | 'anti' | 'meta';
 export interface ScorePart {
@@ -13,6 +14,8 @@ export interface TeamScore {
 	/** Members in suggested slot order: index 0 leads. */
 	ids: string[];
 	total: number;
+	/** The parts' plain sum, before rounding and the 0–100 clamp: ranks teams that both show 100. */
+	raw: number;
 	parts: ScorePart[];
 	clashes: Rule[];
 	/** The lead rule that put ids[0] first, shown under the LEAD marker. */
@@ -34,6 +37,9 @@ export interface Weights {
 	metaPerPercent: number;
 	metaCap: number;
 	guide: number;
+	/** Points for a pair always played together (strength 1), and the most pairs can add to one trio. */
+	pair: number;
+	pairCap: number;
 }
 /**
  * Tier weight is 3 per tier point, not the guide's original 5: at 5 an all-T0 trio already saturates the
@@ -49,6 +55,8 @@ export const DEFAULT_WEIGHTS: Weights = {
 	metaPerPercent: 2,
 	metaCap: 15,
 	guide: 6,
+	pair: 6,
+	pairCap: 10,
 };
 
 const TIER_POINTS: Record<string, number> = { T0: 4, 'T0.5': 3.5, T1: 3, 'T1.5': 2.5, T2: 2, T3: 1 };
@@ -154,15 +162,31 @@ export function scoreTeam(ids: string[], x: EngineInput, w: Weights = DEFAULT_WE
 			if (r.points < 0) clashes.push(r);
 		}
 
+	// Pairs players put together across all endgame teams (pairs.ts): synergy guides and kits miss, usage shows.
+	let pairPts = 0;
+	for (const { a, b, p } of triPairs(ids, x.usage)) {
+		const pts = Math.min(w.pair * p.strength, w.pairCap - pairPts);
+		if (pts <= 0) break;
+		pairPts += pts;
+		const [of, other] = p.of === a ? [a, b] : [b, a];
+		add(
+			`${character(x, other).name} is in ${Math.round(p.strength * 100)}% of ${character(x, of).name} teams`,
+			pts,
+			'meta',
+		);
+	}
+
 	const usage = usageFor(ids, x.usage);
 	if (usage) add(`Endgame usage ${usage.toFixed(1)}%`, Math.min(w.metaCap, usage * w.metaPerPercent), 'meta');
 	else if (inGuide(ids, x.guideTeams)) add('Guide best team', w.guide, 'meta');
 
-	const total = Math.max(0, Math.min(100, Math.round(parts.reduce((s, p) => s + p.pts, 0))));
+	const raw = parts.reduce((s, p) => s + p.pts, 0);
+	const total = Math.max(0, Math.min(100, Math.round(raw)));
 	const order = orderTeam(ids, x);
 	return {
 		ids: order.ids,
 		total,
+		raw,
 		parts,
 		clashes,
 		...(order.lead ? { lead: order.lead } : {}),
@@ -171,11 +195,19 @@ export function scoreTeam(ids: string[], x: EngineInput, w: Weights = DEFAULT_WE
 	};
 }
 
-/** Real synergy: a damage dealer AND (two Additional Abilities met OR the trio appears in usage or guides). */
+/**
+ * Real synergy: a damage dealer AND (two Additional Abilities met, OR the trio appears in usage or guides,
+ * OR its pairs are played together often enough elsewhere: strengths adding up to at least 0.5).
+ */
 export function hasSynergy(ids: string[], x: EngineInput): boolean {
 	const m = ids.map((id) => character(x, id));
 	if (!m.some((c) => DPS_ROLES.includes(c.role))) return false;
-	return m.filter((c) => aaMet(c, m)).length >= 2 || usageFor(ids, x.usage) > 0 || inGuide(ids, x.guideTeams);
+	return (
+		m.filter((c) => aaMet(c, m)).length >= 2 ||
+		usageFor(ids, x.usage) > 0 ||
+		inGuide(ids, x.guideTeams) ||
+		triPairs(ids, x.usage).reduce((s, t) => s + t.p.strength, 0) >= 0.5
+	);
 }
 
 /** Every synergistic trio from the pool, best first. Forty agents give 9,880 trios: milliseconds. */
@@ -197,5 +229,5 @@ export function allTeams(
 				const s = scoreTeam(trio, x, w);
 				if (s.total >= minScore) out.push(s);
 			}
-	return out.sort((a, b) => b.total - a.total || teamKey(a.ids).localeCompare(teamKey(b.ids)));
+	return out.sort((a, b) => b.raw - a.raw || teamKey(a.ids).localeCompare(teamKey(b.ids)));
 }

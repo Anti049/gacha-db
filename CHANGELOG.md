@@ -29,6 +29,11 @@ The ZZZ planner, end to end:
   custom title bar, tray summary, notifications, a global search shortcut, deep links, biometric lock,
   QR pairing for phones, a read-only local copy when the server is unreachable, and signed self-updates
   (docs/apps.md). The web app gets a phone tab bar.
+- Team scores use who is played together: each pair's share of endgame usage adds up to 10 points, so
+  a trio nobody has logged yet still counts when its pairs are proven elsewhere. Triple-Anomaly teams
+  count their cross-attribute partners as enablers.
+- Admin → Import a synergy list: paste a guide's synergy section for an agent; its groups become
+  proposed rules (12, 9, 6, 4, 3 points) in Team Builder's rule review. Only the names and groups are kept.
 - Running it: `cli.ts restore` with checks, `cli.ts renormalise` to re-read stored source responses after a
   parser fix, a worker health check that catches a stalled scheduler or failed backup, database size and
   last backup in Settings, patch-day and broken-source issue templates (docs/running.md).
