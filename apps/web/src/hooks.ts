@@ -5,5 +5,7 @@ import { gameFromHost } from '#lib/hosts.ts';
 
 export const reroute: Reroute = ({ url }) => {
 	const game = gameFromHost(url.host);
-	if (game && !url.pathname.startsWith('/api/')) return `/${game}${url.pathname === '/' ? '' : url.pathname}`;
+	// API routes and uploaded images are shared by every host, so they are not rerouted.
+	if (game && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/assets/'))
+		return `/${game}${url.pathname === '/' ? '' : url.pathname}`;
 };

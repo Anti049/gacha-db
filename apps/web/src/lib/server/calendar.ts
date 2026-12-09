@@ -9,7 +9,15 @@ export interface CalendarItem {
 	start: string | null;
 	end: string;
 	url?: string;
+	/** Some of its data was entered by an admin (shown with a Manual tag). */
+	manual?: boolean;
+	/** Banner art (an admin upload until a source has art). */
+	art?: string;
 }
+
+/** True when any field of the record came from a manual entry. */
+const isManual = (p: { source: string; fieldSources?: Record<string, string> }) =>
+	p.source.includes('manual-') || Object.values(p.fieldSources ?? {}).some((s) => s.startsWith('manual-'));
 
 export function calendarItems(game: string): CalendarItem[] {
 	const db = getDb();
@@ -41,6 +49,8 @@ export function calendarItems(game: string): CalendarItem[] {
 				start: b.startAt,
 				end: b.endAt,
 				...(b.provenance.url ? { url: b.provenance.url } : {}),
+				...(isManual(b.provenance) ? { manual: true } : {}),
+				...(b.artUrl ? { art: b.artUrl } : {}),
 			}),
 		);
 	const events = db
@@ -56,6 +66,7 @@ export function calendarItems(game: string): CalendarItem[] {
 				start: e.startAt,
 				end: e.endAt,
 				...(e.provenance.url ? { url: e.provenance.url } : {}),
+				...(isManual(e.provenance) ? { manual: true } : {}),
 			}),
 		);
 	return [...banners, ...events].sort((a, b) => (a.start ?? a.end).localeCompare(b.start ?? b.end));

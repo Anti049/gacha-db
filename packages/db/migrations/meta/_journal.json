@@ -50,6 +50,20 @@
 			"when": 1796776906669,
 			"tag": "0006_drop_placeholder_alert_rules",
 			"breakpoints": true
+		},
+		{
+			"idx": 7,
+			"version": "6",
+			"when": 1796777380108,
+			"tag": "0007_tan_puck",
+			"breakpoints": true
+		},
+		{
+			"idx": 8,
+			"version": "6",
+			"when": 1796778114923,
+			"tag": "0008_banner_art",
+			"breakpoints": true
 		}
 	]
 }

@@ -212,6 +212,8 @@ export function route(db: Db, e: DomainEvent): Routed[] {
 export interface ChannelConfig {
 	discordWebhook?: string;
 	email?: string;
+	/** Admin alerts can go to a different Discord channel. */
+	adminDiscordWebhook?: string;
 }
 export async function channelConfig(db: Db, profileId: number): Promise<ChannelConfig & { mqtt: boolean }> {
 	const s = (db.select().from(t.profiles).where(eq(t.profiles.id, profileId)).get()?.settings ??
@@ -252,7 +254,10 @@ export async function deliver(db: Db, r: Routed, test?: { channels: Channel[] })
 	const sent: Channel[] = [];
 	for (const ch of test?.channels ?? channelsFor(db, r.profileId, r.alert.type)) {
 		try {
-			if (ch === 'discord' && cfg.discordWebhook) await sendDiscord(cfg.discordWebhook, r.alert);
+			const webhook = r.alert.type.startsWith('admin.')
+				? (cfg.adminDiscordWebhook ?? cfg.discordWebhook)
+				: cfg.discordWebhook;
+			if (ch === 'discord' && webhook) await sendDiscord(webhook, r.alert);
 			else if (ch === 'email' && cfg.email) await sendEmail(cfg.email, r.alert);
 			else if (ch === 'push') {
 				// Counts as sent only if at least one subscribed browser took it.

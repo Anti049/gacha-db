@@ -6,6 +6,7 @@ import { and, eq, isNull } from 'drizzle-orm';
 import { emitDiff } from './diff';
 import { cacheIcons } from './icons';
 import type { Rec } from './kinds';
+import { activeEntries, MANUAL_IDS, manualSource, retireSuperseded } from './manual';
 import { fillBannerStarts, loadExisting, mergeByPrecedence, upsert } from './merge';
 import { emit, finishJob, markHealthy, markUnhealthy, noteWarning, saveSnapshot, startJob } from './store';
 
@@ -65,6 +66,8 @@ export async function runSource<K extends RecordKind>(
 		const before = loadExisting(db, game, kind);
 		const { changed, incomplete } = mergeByPrecedence(kind, before, records as Rec[], adapter.precedence);
 		upsert(db, kind, game, changed.values());
+		// A real source that now provides what a manual fallback was standing in for retires that fallback.
+		if (!MANUAL_IDS.has(src.id)) retireSuperseded(db, game, kind, new Map([...before, ...changed]));
 		run.events = emitDiff(db, game, kind, before, changed);
 		run.count = records.length;
 		run.changed = changed.size;
@@ -150,8 +153,23 @@ export async function syncGame(db: Db, adapter: GameAdapter, o: SyncOptions = {}
 		if (o.only && !o.only.includes(kind)) continue;
 		if (o.skip?.includes(kind)) continue;
 		const kindRuns: SourceRun[] = [];
-		for (const src of adapter.sources[kind] as Source<unknown>[]) {
-			if (o.sources && !o.sources.includes(src.id)) continue;
+		// Manual entries ride along with every sync of their kind, after the real sources. Their rank (not the
+		// order) decides who wins a field; running last means an override of a few fields lands on a row the
+		// sources have already made whole, instead of being dropped as an incomplete record.
+		const sources = [
+			...(adapter.sources[kind] as Source<unknown>[]),
+			manualSource(db, adapter.game, kind, 'override'),
+			manualSource(db, adapter.game, kind, 'fallback'),
+		];
+		for (const src of sources) {
+			const manual = MANUAL_IDS.has(src.id);
+			// A manual source with no entries has nothing to do; skip it quietly.
+			if (
+				manual &&
+				!activeEntries(db, adapter.game, kind, src.id === 'manual-override' ? 'override' : 'fallback').length
+			)
+				continue;
+			if (o.sources && !manual && !o.sources.includes(src.id)) continue;
 			if (src.beta && !beta) continue;
 			if (src.optional && !optionalEnabled(src.id)) continue;
 			const started = Date.now();

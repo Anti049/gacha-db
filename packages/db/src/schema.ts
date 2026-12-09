@@ -67,6 +67,8 @@ export const banners = sqliteTable(
 		endAt: text('end_at').notNull(),
 		isRerun: integer('is_rerun', { mode: 'boolean' }).notNull(),
 		version: text('version').notNull(),
+		// Banner art: an admin upload (/assets/<hash>) until a source provides one (Phase 8.9).
+		artUrl: text('art_url'),
 		provenance: prov(),
 		updatedAt: now(),
 	},
@@ -233,6 +235,8 @@ export const sourceHealth = sqliteTable('source_health', {
 	lastError: text('last_error'),
 	lastErrorAt: text('last_error_at'),
 	status: text('status').notNull(), // ok | degraded | blocked | off
+	// Phase 8: consecutive failed runs; the third emits source.failed.
+	failures: integer('failures').notNull().default(0),
 });
 
 export const jobs = sqliteTable('jobs', {
@@ -260,6 +264,8 @@ export const domainEvents = sqliteTable('domain_events', {
 export const profiles = sqliteTable('profiles', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	name: text('name').notNull(),
+	// Phase 8: the user who owns this profile (null only for profiles made before sign-in existed).
+	ownerUserId: integer('owner_user_id'),
 	settings: text('settings', { mode: 'json' })
 		.notNull()
 		.$defaultFn(() => ({})),
@@ -486,3 +492,68 @@ export const materials = sqliteTable(
 	},
 	(t) => [primaryKey({ columns: [t.game, t.name] })],
 );
+
+// ── Sign-in, admin and manual data (Phase 8) ──
+
+export const users = sqliteTable('users', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	name: text('name').notNull().unique(),
+	passwordHash: text('password_hash').notNull(), // Bun.password (argon2id)
+	role: text('role').notNull().default('member'), // admin | member
+	createdAt: text('created_at').notNull(),
+});
+
+// Only the SHA-256 of each session token is stored; the token itself lives in the browser cookie.
+export const sessions = sqliteTable('sessions', {
+	idHash: text('id_hash').primaryKey(),
+	userId: integer('user_id').notNull(),
+	expiresAt: text('expires_at').notNull(),
+});
+
+// Every admin write, with the record before and after.
+export const auditLog = sqliteTable('audit_log', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	userId: integer('user_id'),
+	action: text('action').notNull(),
+	game: text('game'),
+	kind: text('kind'),
+	entityId: text('entity_id'),
+	before: text('before', { mode: 'json' }),
+	after: text('after', { mode: 'json' }),
+	at: text('at').notNull(),
+});
+
+// Hand-entered values. fallback: used only while no source has a value. override: always wins until removed.
+export const manualEntries = sqliteTable('manual_entries', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	game: text('game').notNull(),
+	kind: text('kind').notNull(), // a RecordKind: characters, weapons, banners, events, catalog…
+	entityId: text('entity_id').notNull(),
+	fields: text('fields', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
+	mode: text('mode').notNull(), // fallback | override
+	note: text('note'),
+	createdBy: integer('created_by'),
+	createdAt: text('created_at').notNull(),
+	retiredAt: text('retired_at'),
+});
+
+// Uploaded images, stored once per content hash as WebP under DATA_DIR/uploads.
+export const assets = sqliteTable('assets', {
+	hash: text('hash').primaryKey(),
+	originalName: text('original_name'),
+	width: integer('width'),
+	height: integer('height'),
+	uploadedBy: integer('uploaded_by'),
+	uploadedAt: text('uploaded_at').notNull(),
+});
+
+// Data that is missing even though every source reports success (the hourly gaps job).
+export const dataGaps = sqliteTable('data_gaps', {
+	key: text('key').primaryKey(),
+	game: text('game').notNull(),
+	kind: text('kind').notNull(),
+	entityId: text('entity_id'),
+	reason: text('reason').notNull(),
+	detectedAt: text('detected_at').notNull(),
+	resolvedAt: text('resolved_at'),
+});

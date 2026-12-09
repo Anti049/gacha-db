@@ -8,7 +8,10 @@ import { digestJob } from './alerts/digest';
 import { publishStates } from './alerts/mqtt';
 import { calendarSources } from './calendar';
 import { refreshAll } from './engine-refresh';
+import { gapsJob } from './gaps';
+import { KINDS } from './kinds';
 import { backupDb, pruneSnapshots } from './maintenance';
+import { releaseFields } from './manual';
 import { fillMaterials } from './materials';
 import { runSource, type SourceRun, syncGame } from './sync';
 import { runTimers } from './timers';
@@ -19,8 +22,8 @@ export interface Job {
 	cron?: string;
 	/** IANA zone for the cron; defaults to TZ. Check-in uses the game server's zone. */
 	timezone?: string;
-	/** What the job did, for the log line and the health endpoint. */
-	run(db: Db): Promise<unknown>;
+	/** What the job did, for the log line and the health endpoint. `params` come from the run API's query. */
+	run(db: Db, params?: Record<string, string>): Promise<unknown>;
 }
 
 /** Runs some sources of every game with an adapter and summarises the result. */
@@ -43,6 +46,27 @@ async function syncAll(db: Db, sources: string[], only?: RecordKind[]) {
  */
 export function serverZone(offset = Number(process.env.GP_SERVER_UTC_OFFSET ?? -5)) {
 	return offset === 0 ? 'Etc/UTC' : `Etc/GMT${offset < 0 ? '+' : '-'}${Math.abs(offset)}`;
+}
+
+/** Runs the merge for one kind with only the manual sources (and whatever they change). */
+/**
+ * Re-merges one kind after an admin edit. When an override was cleared (`release` = entity id, `fields` =
+ * comma list), those fields lose their manual owner first and the kind's real sources run again, so the
+ * synced values come back; otherwise only the manual sources run (fast, no network).
+ */
+async function mergeManual(db: Db, params: Record<string, string> = {}) {
+	const game = params.game ?? 'zzz';
+	const kind = (params.kind ?? 'characters') as RecordKind;
+	const adapter = ADAPTERS[game];
+	if (!adapter) throw new Error(`No adapter for ${game}`);
+	if (!(kind in KINDS)) throw new Error(`Unknown kind ${kind}`);
+	const fields = (params.fields ?? '').split(',').filter(Boolean);
+	if (params.release && fields.length) releaseFields(db, game, kind, params.release, fields);
+	// An empty sources list keeps the real sources out; the manual ones always ride along.
+	const resync = Boolean(params.release);
+	return (
+		await syncGame(db, adapter, { only: [kind], ...(resync ? {} : { sources: [] }), icons: false })
+	).map((r) => ({ source: r.source, changed: r.changed, events: r.events }));
 }
 
 export const jobs: Job[] = [
@@ -111,6 +135,10 @@ export const jobs: Job[] = [
 	},
 	// banner.soon / banner.live / banner.ending / event.ending / source.down as time passes.
 	{ name: 'timers', cron: '* * * * *', run: async (db) => ({ fired: runTimers(db) }) },
+	// Data gaps for the admin inbox and alerts (Phase 8.10).
+	{ name: 'gaps', cron: '40 * * * *', run: async (db) => gapsJob(db) },
+	// Re-merge one kind after an admin saves a manual entry (run API with ?game=&kind=; Phase 8.8).
+	{ name: 'merge-manual', run: async (db, params) => mergeManual(db, params) },
 	// Weekly digest email (Phase 7.7), Sunday evening.
 	{ name: 'digest', cron: '0 18 * * 0', run: digestJob },
 	// Home Assistant sensor states every 5 minutes (no-op without MQTT_URL).

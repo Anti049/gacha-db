@@ -4,7 +4,7 @@
 	import { Gantt } from '@gp/ui';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
-	const rows = $derived(data.items.filter((i) => i.end >= data.from && (i.start ?? i.end) <= data.to).map((i) => ({ id: i.id, label: i.title, start: i.start, end: i.end, kind: i.kind })));
+	const rows = $derived(data.items.filter((i) => i.end >= data.from && (i.start ?? i.end) <= data.to).map((i) => ({ id: i.id, label: i.title, start: i.start, end: i.end, kind: i.kind, manual: i.manual, art: i.art })));
 	const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 </script>
 

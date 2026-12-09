@@ -60,7 +60,9 @@ export function startHealthServer(db: Db, runner: JobRunner, port = Number(proce
 				const name = m[1];
 				if (!runner.find(name)) return Response.json({ error: `unknown job ${name}` }, { status: 404 });
 				if (runner.isRunning(name)) return Response.json({ job: name, status: 'busy' }, { status: 409 });
-				const run = runner.run(name);
+				// Query parameters (other than wait) go to the job, e.g. merge-manual?game=zzz&kind=banners.
+				const params = Object.fromEntries([...url.searchParams].filter(([k]) => k !== 'wait'));
+				const run = runner.run(name, params);
 				if (url.searchParams.get('wait') === '1') return Response.json({ job: name, status: await run });
 				return Response.json({ job: name, status: 'started' }, { status: 202 });
 			}

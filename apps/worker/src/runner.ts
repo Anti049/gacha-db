@@ -16,7 +16,7 @@ export class JobRunner {
 	find = (name: string) => this.jobs.find((j) => j.name === name);
 
 	/** Runs a job now. Returns 'busy' if it is already running, 'unknown' for a bad name. */
-	async run(name: string): Promise<'ok' | 'error' | 'busy' | 'unknown'> {
+	async run(name: string, params?: Record<string, string>): Promise<'ok' | 'error' | 'busy' | 'unknown'> {
 		const job = this.find(name);
 		if (!job) return 'unknown';
 		if (this.running.has(name)) return 'busy';
@@ -24,7 +24,7 @@ export class JobRunner {
 		const id = startJob(this.db, `job:${name}`);
 		const started = Date.now();
 		try {
-			const result = await job.run(this.db);
+			const result = await job.run(this.db, params);
 			finishJob(this.db, id, result);
 			// The timers job runs every minute; only log it when it fired something.
 			if (name !== 'timers' || (result as { fired?: unknown[] })?.fired?.length)

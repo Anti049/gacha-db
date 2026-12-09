@@ -36,7 +36,7 @@
 <svelte:head><title>Settings · Gacha Planner</title></svelte:head>
 
 <main id="main" class="wrap">
-	<a class="link" href="/">← All games</a>
+	<div class="row"><a class="link" href="/">← All games</a><span class="grow"></span><span class="small muted">Signed in as {data.user?.name}</span>{#if data.user?.role === 'admin'}<a class="link" href="/admin">Admin</a>{/if}<form method="POST" action="/logout"><button class="btn-ghost btn">Sign out</button></form></div>
 	<h1 class="display">Settings</h1>
 
 	<section class="card pad">
@@ -116,6 +116,20 @@
 			{/each}
 			<form method="POST" action="?/addProfile" use:enhance class="row"><input class="input grow" name="name" placeholder="New profile name" aria-label="New profile name" /><button class="btn">Add</button></form>
 		</section>
+		{#if data.user?.role === 'admin'}
+			<section class="card pad">
+				<h2 class="display h2">Users</h2>
+				{#each data.users as u (u.id)}
+					<form method="POST" action="?/setRole" use:enhance class="row"><input type="hidden" name="id" value={u.id} /><span class="grow">{u.name}</span><select class="input" name="role" value={u.role} disabled={u.id === data.user.id} onchange={(e) => (e.currentTarget as HTMLSelectElement).form?.requestSubmit()} aria-label="Role for {u.name}"><option value="member">Member</option><option value="admin">Admin</option></select></form>
+				{/each}
+				<form method="POST" action="?/addUser" use:enhance class="row">
+					<input class="input grow" name="name" placeholder="Name" aria-label="New user's name" required />
+					<input class="input grow" name="password" type="password" placeholder="Password (10+ characters)" aria-label="New user's password" minlength="10" required autocomplete="new-password" />
+					<label class="row small"><input type="checkbox" name="admin" /> Admin</label>
+					<button class="btn">Add user</button>
+				</form>
+			</section>
+		{/if}
 	</div>
 </main>
 

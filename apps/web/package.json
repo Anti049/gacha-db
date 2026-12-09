@@ -8,13 +8,13 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
-		"dev": "bun --bun vite dev",
-		"build": "bun --bun vite build",
-		"preview": "bun --bun vite preview",
+		"dev": "bun --env-file=../../.env --bun vite dev",
+		"build": "bun --env-file=../../.env --bun vite build",
+		"preview": "bun --env-file=../../.env --bun vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"start": "bun build/index.js"
+		"start": "bun --env-file=../../.env build/index.js"
 	},
 	"devDependencies": {
 		"@fontsource-variable/archivo": "^5.3.1",
@@ -35,9 +35,10 @@
 		"@gp/core": "workspace:*",
 		"@gp/db": "workspace:*",
 		"@gp/engine": "workspace:*",
+		"@gp/server": "workspace:*",
 		"@gp/sidecar": "workspace:*",
 		"@gp/ui": "workspace:*",
 		"drizzle-orm": "^0.45.4",
-		"@gp/server": "workspace:*"
+		"sharp": "^0.35.6"
 	}
 }

@@ -2,10 +2,10 @@
 
 import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Db, dbPath, t } from '@gp/db';
+import { type Db, dataDir, dbPath, t } from '@gp/db';
 import { and, lt, notInArray, sql } from 'drizzle-orm';
 
-export const backupDir = () => join(process.env.DATA_DIR ?? './data', 'backups');
+export const backupDir = () => join(dataDir(), 'backups');
 export const KEEP_BACKUPS = 14;
 
 /**

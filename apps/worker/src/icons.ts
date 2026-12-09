@@ -3,10 +3,11 @@
 
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { dataDir } from '@gp/db';
 import { getBytes } from '@gp/http';
 import type { Rec } from './kinds';
 
-export const iconDir = () => join(process.env.DATA_DIR ?? './data', 'icons');
+export const iconDir = () => join(dataDir(), 'icons');
 
 /** Where one icon lives on disk: icons/<game>/<kind>/<id>.<ext>. */
 export function iconPath(game: string, kind: string, id: string, url: string) {

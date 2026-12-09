@@ -3,6 +3,7 @@
 
 import { gzipSync } from 'node:zlib';
 import { type Db, t } from '@gp/db';
+import { emit as emitEvent } from '@gp/db/events';
 import { and, eq } from 'drizzle-orm';
 
 const now = () => new Date().toISOString();
@@ -43,19 +44,29 @@ export function saveSnapshot(db: Db, source: string, key: string, body: string):
 	return true;
 }
 
-/** Source health drives the Settings → Data sources table. */
+/**
+ * Source health drives the Settings → Data sources table. Phase 8: a source that was degraded emits
+ * source.recovered when it works again; the third failure in a row emits source.failed.
+ */
 export function markHealthy(db: Db, source: string) {
+	const prev = db.select().from(t.sourceHealth).where(eq(t.sourceHealth.source, source)).get();
 	db.insert(t.sourceHealth)
-		.values({ source, lastOk: now(), status: 'ok' })
-		.onConflictDoUpdate({ target: t.sourceHealth.source, set: { lastOk: now(), status: 'ok' } })
+		.values({ source, lastOk: now(), status: 'ok', failures: 0 })
+		.onConflictDoUpdate({ target: t.sourceHealth.source, set: { lastOk: now(), status: 'ok', failures: 0 } })
 		.run();
+	if (prev?.status === 'degraded') emitEvent(db, 'source.recovered', { source, failedSince: prev.lastOk });
 }
+export const FAILURES_BEFORE_ALERT = 3;
 export function markUnhealthy(db: Db, source: string, e: unknown) {
-	const set = { lastError: String(e), lastErrorAt: now(), status: 'degraded' };
+	const prev = db.select().from(t.sourceHealth).where(eq(t.sourceHealth.source, source)).get();
+	const failures = (prev?.failures ?? 0) + 1;
+	const set = { lastError: String(e), lastErrorAt: now(), status: 'degraded', failures };
 	db.insert(t.sourceHealth)
 		.values({ source, ...set })
 		.onConflictDoUpdate({ target: t.sourceHealth.source, set })
 		.run();
+	if (failures === FAILURES_BEFORE_ALERT)
+		emitEvent(db, 'source.failed', { source, error: String(e), lastOk: prev?.lastOk ?? null });
 }
 /** A warning that is not a failure (e.g. names a source could not match): recorded, status unchanged. */
 export function noteWarning(db: Db, source: string, message: string) {

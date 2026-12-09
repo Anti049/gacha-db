@@ -1,7 +1,7 @@
 // Opens the single SQLite database. WAL mode lets web (reads) and worker (writes) share it safely.
 import { Database } from 'bun:sqlite';
-import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { drizzle } from 'drizzle-orm/bun-sqlite';
 import * as schema from './schema';
 
@@ -18,8 +18,31 @@ export function openDb(file: string) {
 	return drizzle(sqlite, { schema });
 }
 
-/** Where the app's database lives: DATA_DIR (a Docker volume in production) or ./data in development. */
-export const dbPath = `${process.env.DATA_DIR ?? './data'}/planner.sqlite`;
+/**
+ * The monorepo root (the nearest folder up from the working directory whose package.json has workspaces),
+ * or the working directory when there is none (a production container).
+ */
+function repoRoot(): string {
+	let dir = process.cwd();
+	for (;;) {
+		const pkg = join(dir, 'package.json');
+		if (existsSync(pkg) && readFileSync(pkg, 'utf8').includes('"workspaces"')) return dir;
+		const up = dirname(dir);
+		if (up === dir) return process.cwd();
+		dir = up;
+	}
+}
+
+/**
+ * Where the database, backups and uploads live: DATA_DIR (a Docker volume in production) or ./data. A
+ * relative path counts from the repo root, so the web app, the worker and the CLI share one database
+ * whichever folder they start in.
+ */
+export const dataDir = () => {
+	const d = process.env.DATA_DIR || './data';
+	return isAbsolute(d) ? d : resolve(repoRoot(), d);
+};
+export const dbPath = join(dataDir(), 'planner.sqlite');
 
 // The shared connection is opened on first use, so importing the schema alone never touches the disk.
 let shared: Db | undefined;

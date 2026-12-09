@@ -7,6 +7,7 @@ import { open, seal } from '@gp/db/secrets';
 import { ZZZ_RECURRING } from '@gp/engine';
 import { fail, redirect } from '@sveltejs/kit';
 import { and, desc, eq, like } from 'drizzle-orm';
+import { createUser } from '#lib/server/auth.ts';
 import { readSettings, updateSettings } from '#lib/server/cache.ts';
 import { runJob } from '#lib/server/worker.ts';
 import { VAPID_PUBLIC_KEY, WORKER_TOKEN, WORKER_URL } from '$app/env/private';
@@ -45,7 +46,16 @@ export const load: PageServerLoad = async ({ locals }) => {
 			finishedAt: j.finishedAt,
 			error: j.error,
 		})),
-		profiles: db.select({ id: t.profiles.id, name: t.profiles.name }).from(t.profiles).all(),
+		profiles: db
+			.select({ id: t.profiles.id, name: t.profiles.name })
+			.from(t.profiles)
+			.where(eq(t.profiles.ownerUserId, locals.user?.id ?? -1))
+			.all(),
+		user: locals.user,
+		users:
+			locals.user?.role === 'admin'
+				? db.select({ id: t.users.id, name: t.users.name, role: t.users.role }).from(t.users).all()
+				: [],
 		settings: {
 			beta: settings.beta === true,
 			autoRedeem: settings.autoRedeem !== false,
@@ -168,14 +178,14 @@ export const actions: Actions = {
 		});
 		return { ok: true };
 	},
-	addProfile: async ({ request, cookies }) => {
+	addProfile: async ({ request, cookies, locals }) => {
 		const name = String((await request.formData()).get('name') ?? '')
 			.trim()
 			.slice(0, 40);
 		if (!name) return fail(400, { error: 'A profile needs a name' });
 		const p = getDb()
 			.insert(t.profiles)
-			.values({ name, settings: {} })
+			.values({ name, settings: {}, ownerUserId: locals.user?.id ?? null })
 			.returning({ id: t.profiles.id })
 			.get();
 		cookies.set(PROFILE_COOKIE, String(p.id), {
@@ -186,23 +196,28 @@ export const actions: Actions = {
 		});
 		return { ok: true };
 	},
-	rename: async ({ request }) => {
+	rename: async ({ request, locals }) => {
 		const f = await request.formData();
 		const name = String(f.get('name') ?? '')
 			.trim()
 			.slice(0, 40);
 		if (!name) return fail(400, { error: 'A profile needs a name' });
+		// Only your own profiles.
 		getDb()
 			.update(t.profiles)
 			.set({ name })
-			.where(eq(t.profiles.id, Number(f.get('id'))))
+			.where(and(eq(t.profiles.id, Number(f.get('id'))), eq(t.profiles.ownerUserId, locals.user?.id ?? -1)))
 			.run();
 		return { ok: true };
 	},
-	switchProfile: async ({ request, cookies }) => {
+	switchProfile: async ({ request, cookies, locals }) => {
 		const id = Number((await request.formData()).get('id'));
-		if (!getDb().select().from(t.profiles).where(eq(t.profiles.id, id)).get())
-			return fail(404, { error: 'No such profile' });
+		const own = getDb()
+			.select()
+			.from(t.profiles)
+			.where(and(eq(t.profiles.id, id), eq(t.profiles.ownerUserId, locals.user?.id ?? -1)))
+			.get();
+		if (!own) return fail(404, { error: 'No such profile' });
 		cookies.set(PROFILE_COOKIE, String(id), {
 			path: '/',
 			httpOnly: true,
@@ -210,5 +225,32 @@ export const actions: Actions = {
 			maxAge: 60 * 60 * 24 * 365,
 		});
 		redirect(303, request.headers.get('referer') ?? '/');
+	},
+	/** Admins add household members (each gets their own profiles on first sign-in). */
+	addUser: async ({ request, locals }) => {
+		if (locals.user?.role !== 'admin') return fail(403, { error: 'Admins only' });
+		const f = await request.formData();
+		try {
+			await createUser(
+				String(f.get('name') ?? ''),
+				String(f.get('password') ?? ''),
+				f.get('admin') === 'on' ? 'admin' : 'member',
+			);
+		} catch (e) {
+			return fail(400, {
+				error: e instanceof Error ? e.message : 'Could not add that user (is the name taken?)',
+			});
+		}
+		return { ok: true };
+	},
+	setRole: async ({ request, locals }) => {
+		if (locals.user?.role !== 'admin') return fail(403, { error: 'Admins only' });
+		const f = await request.formData();
+		const id = Number(f.get('id'));
+		const role = String(f.get('role'));
+		if (!['admin', 'member'].includes(role)) return fail(400, { error: 'Unknown role' });
+		if (id === locals.user.id) return fail(400, { error: 'You cannot change your own role' });
+		getDb().update(t.users).set({ role }).where(eq(t.users.id, id)).run();
+		return { ok: true };
 	},
 };

@@ -40,3 +40,26 @@ export async function open<T>(blob: Uint8Array): Promise<T> {
 export const resetSecretKey = () => {
 	keyPromise = undefined;
 };
+
+/** An AES key from a base64 secret, for re-sealing under a new key (cli rotate-secret). */
+export async function keyFromSecret(b64: string): Promise<CryptoKey> {
+	const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+	if (bytes.length !== 32) throw new Error('The secret must be 32 bytes, base64-encoded');
+	return crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+/** open() with an explicit key. */
+export async function openWith<T>(k: CryptoKey, blob: Uint8Array): Promise<T> {
+	const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.slice(0, 12) }, k, blob.slice(12));
+	return JSON.parse(new TextDecoder().decode(pt)) as T;
+}
+/** seal() with an explicit key. */
+export async function sealWith(k: CryptoKey, value: unknown): Promise<Uint8Array> {
+	const iv = crypto.getRandomValues(new Uint8Array(12));
+	const ct = new Uint8Array(
+		await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify(value))),
+	);
+	const out = new Uint8Array(iv.length + ct.length);
+	out.set(iv);
+	out.set(ct, iv.length);
+	return out;
+}

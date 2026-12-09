@@ -9,6 +9,7 @@
 //   bun apps/worker/src/cli.ts aa-unparsed                            agents whose Additional Ability text no pattern reads
 //   bun apps/worker/src/cli.ts aa-set <id> '{"roles":["Stun"]}'       hand-written condition for one agent
 //   bun apps/worker/src/cli.ts pity <agent|weapon> <n> <true|false>   override current pity (until the Pulls page)
+//   APP_SECRET_NEW=… bun apps/worker/src/cli.ts rotate-secret      re-seal every secret under the new key
 //   bun apps/worker/src/cli.ts replay <eventId>                       run the notifier on one stored event (dedupe applies)
 import type { RecordKind } from '@gp/core';
 import { getDb, t } from '@gp/db';
@@ -19,6 +20,7 @@ import { ADAPTERS, buildInput } from '@gp/server';
 import { importGachaLog, importHoyolab, parseCookies } from '@gp/sidecar';
 import { eq } from 'drizzle-orm';
 import { deliver, route } from './alerts/notifier';
+import { rotateSecret } from './rotate';
 import { syncGame } from './sync';
 
 const list = (flag: string) => {
@@ -58,6 +60,22 @@ if (cmd === 'import-hoyolab' || cmd === 'import-gacha-log') {
 		console.error(e instanceof Error ? e.message : String(e));
 		process.exit(1);
 	}
+}
+
+if (cmd === 'rotate-secret') {
+	const db = getDb();
+	migrateDb(db);
+	const { APP_SECRET, APP_SECRET_NEW } = process.env;
+	if (!APP_SECRET || !APP_SECRET_NEW) {
+		console.log('Set APP_SECRET (current) and APP_SECRET_NEW (new, from `openssl rand -base64 32`).');
+		process.exit(1);
+	}
+	const r = await rotateSecret(db, APP_SECRET, APP_SECRET_NEW);
+	console.log(`Re-sealed ${r.accounts} accounts and ${r.profiles} profiles' alert settings.`);
+	console.log(
+		'Now set APP_SECRET to the new value in .env, remove APP_SECRET_NEW, and restart web and worker.',
+	);
+	process.exit(0);
 }
 
 if (cmd === 'replay') {

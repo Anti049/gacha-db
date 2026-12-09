@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	// One .env at the repo root serves the web app, the worker and the CLI.
+	envDir: '../..',
 	plugins: [
 		tailwindcss(),
 		sveltekit({

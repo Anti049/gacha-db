@@ -26,8 +26,13 @@ export function loadExisting(db: Db, game: string, kind: RecordKind): Map<string
 	);
 }
 
-/** Rank of a source for a field: its index in the precedence list, or after every listed source. */
+/**
+ * Rank of a source for a field: its index in the precedence list, or after every listed source. Manual
+ * entries (Phase 8) rank outside the lists: an override beats everything, a fallback loses to everything.
+ */
 function rank(precedence: Record<string, string[]>, field: string, source: string) {
+	if (source === 'manual-override') return -1;
+	if (source === 'manual-fallback') return Number.POSITIVE_INFINITY;
 	const list = precedence[field];
 	if (!list) return 0; // unlisted fields: newest non-empty value wins
 	const i = list.indexOf(source);

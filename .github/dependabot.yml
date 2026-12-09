@@ -1,0 +1,18 @@
+# Weekly dependency updates (Phase 8.6). Lockfiles are committed and CI installs them frozen, so every bump
+# arrives as a reviewable PR that the full test suite runs against. genshin.py stays pinned in the sidecar's
+# pyproject; Dependabot may propose it, but upgrade it only after the Phase 4 tests pass.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      dev-tools:
+        patterns: ["@biomejs/*", "typescript", "@types/*", "svelte-check", "drizzle-kit"]
+  - package-ecosystem: uv
+    directory: /services/hoyo-sidecar
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  # Docker images arrive with the Dockerfiles in Phase 12.
