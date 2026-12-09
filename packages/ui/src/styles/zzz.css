@@ -546,6 +546,61 @@
 	}
 }
 
+/* Phones (Phase 12B.9): a five-tab bar at the bottom; "More" shows the full rail as a sheet above it. */
+.zz-tabs {
+	display: none;
+}
+@media (max-width: 640px) {
+	.zz-railwrap {
+		display: none;
+		bottom: 64px;
+	}
+	.zz-railwrap.open {
+		display: block;
+	}
+	.zz-rail {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.zz-tabs {
+		display: flex;
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 25;
+		height: 64px;
+		padding-bottom: env(safe-area-inset-bottom);
+		background: #0b0b0b;
+		border-top: 1px solid #222;
+	}
+	nav.zz-tabs a,
+	nav.zz-tabs button {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 2px;
+		color: #a3a39c;
+		background: transparent;
+		border: 0;
+		font:
+			600 11px "Archivo Variable",
+			Archivo,
+			sans-serif;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	nav.zz-tabs [aria-current="page"],
+	nav.zz-tabs [aria-expanded="true"] {
+		color: #d4f34a;
+	}
+	.zz-main {
+		padding-bottom: 88px;
+	}
+}
+
 /* Offline note above the page (Phase 9D.6). */
 .zz-offline {
 	background: #ff8a3d;

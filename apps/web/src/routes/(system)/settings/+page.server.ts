@@ -8,7 +8,9 @@ import { seal } from '@gp/db/secrets';
 import { ZZZ_RECURRING } from '@gp/engine';
 import { fail, redirect } from '@sveltejs/kit';
 import { and, desc, eq, isNull, like } from 'drizzle-orm';
+import QRCode from 'qrcode';
 import { aiOffReason } from '#lib/server/ai.ts';
+import { createPairingCode, listDevices, removeDevice } from '#lib/server/app-api.ts';
 import { createUser } from '#lib/server/auth.ts';
 import { BackupError, importProfile } from '#lib/server/backup.ts';
 import { readSettings, updateSettings } from '#lib/server/cache.ts';
@@ -47,6 +49,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const channels = await readChannels(settings);
 	return {
 		title: 'Settings',
+		// Phase 12B: the user's installed apps (Settings → Devices).
+		devices: locals.user ? listDevices(locals.user.id) : [],
 		sources: (() => {
 			const health = db.select().from(t.sourceHealth).all();
 			const fallbacks = db
@@ -167,6 +171,25 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 const PROFILE_COOKIE = 'gp_profile';
 export const actions: Actions = {
+	// Phase 12B: forget an installed app (its token stops working) and pair a phone by QR code.
+	removeDevice: async ({ locals, request }) => {
+		if (!locals.user) return fail(401, { error: 'Sign in first' });
+		removeDevice(locals.user.id, Number((await request.formData()).get('id')));
+		return { ok: true };
+	},
+	pair: async ({ locals, url }) => {
+		if (!locals.user) return fail(401, { error: 'Sign in first' });
+		const { code, expiresAt } = createPairingCode(locals.user.id, locals.profileId);
+		// The address the phone opens: the public base (root host) when set, else the address in use.
+		const base = PUBLIC_BASE_URL && !PUBLIC_BASE_URL.includes('localhost') ? PUBLIC_BASE_URL : url.origin;
+		const link = `${base.replace(/\/$/, '')}/pair?code=${code}`;
+		const svg = await QRCode.toString(link, {
+			type: 'svg',
+			margin: 1,
+			color: { dark: '#0a0a0a', light: '#ffffff' },
+		});
+		return { pair: { svg, expiresAt } };
+	},
 	/** "Sync now" / "Sync all now": asks the worker to run every data job. */
 	syncAll: async () => {
 		await Promise.all(SYNC_ALL.map((j) => runJob(j)));

@@ -3,7 +3,7 @@
   page. Games without an adapter show "coming soon" in the same frame.
 -->
 <script lang="ts">
-	import '#lib/ui/zzz.css';
+	import '@gp/ui/styles/zzz.css';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { rootUrl } from '#lib/hosts.ts';

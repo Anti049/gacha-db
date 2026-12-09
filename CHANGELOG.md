@@ -22,3 +22,7 @@ The ZZZ planner, end to end:
 - Installable web app with offline pages; interface language switch (English, Japanese).
 - Tests: unit, fixtures, components, end-to-end journeys, nightly live source checks, coverage gates.
 - Docker images for web, worker and sidecar, a compose file, and the Unraid guide in docs/deploy.md.
+- Apps for Windows, macOS and Linux (Android and iOS from the same project): your server's pages with a
+  custom title bar, tray summary, notifications, a global search shortcut, deep links, biometric lock,
+  QR pairing for phones, a read-only local copy when the server is unreachable, and signed self-updates
+  (docs/apps.md). The web app gets a phone tab bar.

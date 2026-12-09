@@ -8,7 +8,8 @@
 		".": "./src/index.ts",
 		"./data": "./src/data/index.ts",
 		"./components/*": "./src/components/*",
-		"./pages/*": "./src/pages/*"
+		"./pages/*": "./src/pages/*",
+		"./styles/*": "./src/styles/*"
 	},
 	"scripts": {
 		"check": "svelte-check --tsconfig ./tsconfig.json"

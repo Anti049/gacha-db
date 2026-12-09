@@ -1,0 +1,11 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"emitDeclarationOnly": true,
+		"noEmit": false,
+		"outDir": "../../.tsbuild/offline",
+		"lib": ["ESNext", "DOM"]
+	},
+	"include": ["src", "test"]
+}

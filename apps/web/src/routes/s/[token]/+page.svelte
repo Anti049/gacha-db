@@ -3,7 +3,7 @@
   agent with level, Mindscape, W-Engine, disc sets and build score.
 -->
 <script lang="ts">
-	import '#lib/ui/zzz.css';
+	import '@gp/ui/styles/zzz.css';
 	import { Tile } from '@gp/ui';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();

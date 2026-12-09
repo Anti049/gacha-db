@@ -1,0 +1,18 @@
+{
+	"identifier": "local-http",
+	"windows": ["main"],
+	"local": true,
+	"permissions": [
+		{
+			"identifier": "http:default",
+			"allow": [
+				{
+					"url": "https://gacha-db.moe/*"
+				},
+				{
+					"url": "https://*.gacha-db.moe/*"
+				}
+			]
+		}
+	]
+}

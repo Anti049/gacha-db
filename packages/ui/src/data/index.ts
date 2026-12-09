@@ -3,4 +3,5 @@
 export * from './colors';
 export * from './hub';
 export * from './reader';
+export * from './snapshot';
 export * from './views';

@@ -12,7 +12,7 @@
 		"test": "bun test",
 		"lint": "biome check .",
 		"format": "biome format --write .",
-		"typecheck": "tsc -b && bun run --filter '@gp/web' check && bun run --filter '@gp/ui' check && bun scripts/check-ui-imports.ts",
+		"typecheck": "tsc -b && bun run --filter '@gp/web' check && bun run --filter '@gp/ui' check && bun run --filter '@gp/native' check && bun scripts/check-ui-imports.ts",
 		"db:generate": "bun run --filter '@gp/db' generate",
 		"db:migrate": "bun packages/db/src/migrate.ts",
 		"db:seed": "bun packages/db/src/seed.ts",

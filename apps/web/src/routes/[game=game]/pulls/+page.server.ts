@@ -5,76 +5,20 @@
 
 import type { GameId } from '@gp/core';
 import { getDb, t } from '@gp/db';
-import { farmingPlan, ZZZ_RECURRING } from '@gp/engine';
-import { ADAPTERS, goalsPlan } from '@gp/server';
-import { pullsView } from '@gp/ui/data';
+import { ZZZ_RECURRING } from '@gp/engine';
 import { fail } from '@sveltejs/kit';
-import { and, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { aiOffReason } from '#lib/server/ai.ts';
-import { readSettings, updateSettings } from '#lib/server/cache.ts';
-import { serverReader } from '#lib/server/reader.ts';
+import { updateSettings } from '#lib/server/cache.ts';
+import { pullsData } from '#lib/server/pulls.ts';
 import { runJob } from '#lib/server/worker.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ locals, params, url }) => {
-	const db = getDb();
-	const reader = serverReader(locals.profileId, params.game as GameId);
-	const v = await pullsView(reader);
-	// The target: ?target=<agent id>, else the top pull priority on a banner, else the first agent banner.
-	const agentBanners = v.banners.filter((b) => b.kind === 'character');
-	const targetId =
-		url.searchParams.get('target') ??
-		v.priority.find((p) => p.banner)?.id ??
-		agentBanners[0]?.featuredIds[0] ??
-		null;
-	const chars = await reader.characters();
-	const weapons = await reader.weapons();
-	const target = targetId ? (chars.find((c) => c.id === targetId) ?? null) : null;
-	// Build her: the target's full-build materials against your inventory, and the Battery to farm the rest.
-	const build = target
-		? db
-				.select()
-				.from(t.builds)
-				.where(and(eq(t.builds.game, params.game), eq(t.builds.characterId, target.id)))
-				.get()
-		: null;
-	const { inventory, materials } = goalsPlan(db, locals.profileId, params.game);
-	const mats = (build?.materials ?? []).map((m) => ({
-		name: m.name,
-		need: m.count,
-		have: inventory.get(m.name) ?? 0,
-		activity: materials.get(m.name)?.activity ?? null,
-	}));
-	const farm = mats.length
-		? farmingPlan([build?.materials.filter((m) => m.name !== 'Denny') ?? []], inventory, materials)
-		: null;
-	const settings = readSettings(locals.profileId);
-	return {
-		title: 'Pulls & Resources',
-		v,
-		rules: (ADAPTERS[params.game] ?? ADAPTERS.zzz)?.pity ?? null,
-		ai: aiOffReason() === null, // Phase 9.6: "Ask your roster" shows only when AI assist is on
-		target: target
-			? {
-					id: target.id,
-					name: target.name,
-					iconUrl: target.iconUrl ?? null,
-					attribute: target.attribute,
-					banner: agentBanners.find((b) => b.featuredIds.includes(target.id)) ?? null,
-					signature: weapons.find((w) => w.signatureFor === target.id)?.name ?? null,
-				}
-			: null,
-		choices: agentBanners.flatMap((b) =>
-			b.featuredIds.map((id) => ({ id, name: chars.find((c) => c.id === id)?.name ?? id })),
-		),
-		mats,
-		farm: farm ? { battery: farm.totalBattery, days: farm.days } : null,
-		recurring: ZZZ_RECURRING,
-		income: ((settings.income as { enabled?: string[] } | undefined)?.enabled ??
-			ZZZ_RECURRING.filter((r) => r.enabledByDefault).map((r) => r.id)) as string[],
-		earned: ((settings.earned as string[] | undefined) ?? []) as string[],
-	};
-};
+export const load: PageServerLoad = async ({ locals, params, url }) => ({
+	title: 'Pulls & Resources',
+	...(await pullsData(locals.profileId, params.game as GameId, url.searchParams.get('target'))),
+	ai: aiOffReason() === null, // Phase 9.6: "Ask your roster" shows only when AI assist is on
+});
 
 export const actions: Actions = {
 	// Income sources on/off (was under Settings → Income); the engine reruns so plans use the new total.

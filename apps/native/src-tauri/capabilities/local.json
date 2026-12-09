@@ -1,0 +1,21 @@
+{
+	"$schema": "../gen/schemas/desktop-schema.json",
+	"identifier": "local",
+	"description": "The bundled pages (start, first run, offline): settings store, the offline database, notifications, links and OS info. Their HTTP access to your server is in local-http.json (generated).",
+	"windows": ["main"],
+	"local": true,
+	"permissions": [
+		"core:default",
+		"core:window:allow-minimize",
+		"core:window:allow-toggle-maximize",
+		"core:window:allow-close",
+		"core:window:allow-start-dragging",
+		"store:default",
+		"sql:default",
+		"sql:allow-execute",
+		"os:default",
+		"notification:default",
+		"deep-link:default",
+		"process:default"
+	]
+}

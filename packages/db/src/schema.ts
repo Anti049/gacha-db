@@ -928,3 +928,42 @@ export const achievementTicks = sqliteTable(
 	},
 	(t) => [primaryKey({ columns: [t.profileId, t.game, t.achievementId] })],
 );
+
+// ── Phase 12B: desktop and mobile apps ──
+
+// An installed app: its token is 32 random bytes shown once and stored as a SHA-256 hash, like sessions.
+export const devices = sqliteTable('devices', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	userId: integer('user_id').notNull(),
+	profileId: integer('profile_id').notNull(),
+	name: text('name').notNull(),
+	platform: text('platform').notNull(), // windows | macos | linux | android | ios
+	tokenHash: text('token_hash').notNull().unique(),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	lastSeenAt: text('last_seen_at'),
+});
+
+// Alerts for the apps to show as system notifications (the notifier's "app" delivery).
+export const appAlerts = sqliteTable('app_alerts', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	profileId: integer('profile_id').notNull(),
+	type: text('type').notNull(),
+	title: text('title').notNull(),
+	body: text('body').notNull(),
+	url: text('url'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	readAt: text('read_at'),
+});
+
+// One-time codes for pairing a phone by QR: 32 random bytes, hashed, single use, five minutes.
+export const pairingCodes = sqliteTable('pairing_codes', {
+	codeHash: text('code_hash').primaryKey(),
+	userId: integer('user_id').notNull(),
+	profileId: integer('profile_id').notNull(),
+	expiresAt: text('expires_at').notNull(),
+	usedAt: text('used_at'),
+});

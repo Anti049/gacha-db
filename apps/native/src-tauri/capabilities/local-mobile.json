@@ -1,0 +1,9 @@
+{
+	"$schema": "../gen/schemas/mobile-schema.json",
+	"identifier": "local-mobile",
+	"description": "The bundled pairing screen on phones: scan the QR code, biometric unlock, haptics.",
+	"platforms": ["android", "iOS"],
+	"windows": ["main"],
+	"local": true,
+	"permissions": ["barcode-scanner:default", "biometric:default", "haptics:default"]
+}

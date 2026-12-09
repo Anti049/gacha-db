@@ -51,4 +51,15 @@ export function getDb(): Db {
 	return shared;
 }
 
+/**
+ * For tests only: make `db` the shared connection and return the previous one (to put back afterwards).
+ * Bun runs every test file in one process, so the first file to call getDb() would otherwise decide the
+ * database for all of them.
+ */
+export function swapDb(db: Db | undefined): Db | undefined {
+	const before = shared;
+	shared = db;
+	return before;
+}
+
 export * as t from './schema';

@@ -449,6 +449,25 @@ export async function deliver(db: Db, r: Routed, test?: { channels: Channel[] })
 			logError(`alert ${key} via ${ch}`, e);
 		}
 	}
+	// The apps' delivery (Phase 12B): when the profile has an installed app, it shows the alert as a system
+	// notification (it polls /api/app/alerts). Admin alerts stay on Discord/email; tests are not stored.
+	if (!test && !r.alert.type.startsWith('admin.')) {
+		const hasApp = db
+			.select({ id: t.devices.id })
+			.from(t.devices)
+			.where(eq(t.devices.profileId, r.profileId))
+			.get();
+		if (hasApp)
+			db.insert(t.appAlerts)
+				.values({
+					profileId: r.profileId,
+					type: r.alert.type,
+					title: r.alert.title,
+					body: r.alert.body,
+					url: r.alert.url ?? null,
+				})
+				.run();
+	}
 	// Record even when no channel is configured, so setting one up later does not flood old alerts.
 	if (!test)
 		db.insert(t.sentAlerts).values({ key, sentAt: new Date().toISOString() }).onConflictDoNothing().run();

@@ -2,6 +2,11 @@
 # pushes them to GHCR as :vX.Y.Z and :latest, and creates a GitHub Release whose notes are that version's
 # section of CHANGELOG.md (written by hand before tagging). Running the workflow by hand builds the images
 # without pushing anything, to check the Dockerfiles.
+#
+# The apps (Phase 12B.10) build on Windows, macOS and Linux in the same run. On a tag their installers are
+# attached to the release; run by hand they are kept as workflow artifacts for a week. Updates are signed
+# only when the secrets TAURI_SIGNING_PRIVATE_KEY (+ _PASSWORD) and the variable TAURI_UPDATER_PUBKEY are
+# set (docs/apps.md); without them the apps still build, they just can't update themselves.
 name: release
 on:
   push:
@@ -55,3 +60,62 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+  apps:
+    # On a tag, after the release exists, so the installers are added to it; by hand, on its own.
+    needs: release
+    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    env:
+      # The servers the apps may give native access to (comma-separated https addresses).
+      GP_SERVERS: ${{ vars.GP_SERVERS || 'https://gacha-db.moe' }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/native/src-tauri
+      - name: Linux build libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev
+      - run: bun install --frozen-lockfile
+      - name: Capabilities for GP_SERVERS
+        working-directory: apps/native
+        run: bun run tauri:prep
+      - name: Updater signing (only when the key is set)
+        id: signing
+        shell: bash
+        run: |
+          # Merged over tauri.conf.json: turns on the signed update files and adds the public key.
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ] && [ -n "$TAURI_UPDATER_PUBKEY" ]; then
+            f="$GITHUB_WORKSPACE/apps/native/src-tauri/tauri.release.json"
+            jq -n --arg k "$TAURI_UPDATER_PUBKEY" \
+              '{bundle: {createUpdaterArtifacts: true}, plugins: {updater: {pubkey: $k}}}' > "$f"
+            echo "args=--config $f" >> "$GITHUB_OUTPUT"
+          else
+            echo "No signing key: building without self-updates."
+          fi
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/native
+          tauriScript: bunx tauri
+          args: ${{ steps.signing.outputs.args }}
+          # Only on a tag: attach the installers (and latest.json for the updater) to that release.
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        with:
+          name: apps-${{ matrix.os }}
+          path: apps/native/src-tauri/target/release/bundle/
+          retention-days: 7

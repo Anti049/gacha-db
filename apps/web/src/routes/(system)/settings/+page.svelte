@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { stay } from '#lib/ui/stay.ts';
+	import ThisDevice from '#lib/native/ThisDevice.svelte';
 	import { invalidateAll } from '$app/navigation';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
@@ -193,6 +194,28 @@
 			{/if}
 		</section>
 
+		<ThisDevice />
+
+		<section aria-labelledby="dv" class="sys-card">
+			<h2 id="dv" class="sys-h2">Devices</h2>
+			<p class="sys-note">The desktop and mobile apps you signed in with. Removing one signs it out of the server; its offline copy stays on that device.</p>
+			{#each data.devices as d (d.id)}
+				<div class="sys-line" style="padding: 12px 0">
+					<span><strong>{d.name}</strong> · {d.platform}<span class="sys-small" style="display: block">{d.lastSeenAt ? `Last seen ${new Date(d.lastSeenAt).toLocaleString()}` : `Added ${new Date(d.createdAt).toLocaleDateString()}`}</span></span>
+					<form method="POST" action="?/removeDevice" use:stay><input type="hidden" name="id" value={d.id} /><button class="linkbtn" aria-label="Remove {d.name}">Remove</button></form>
+				</div>
+			{:else}<p class="sys-small">No apps yet.</p>{/each}
+			{#if form && 'pair' in form && form.pair}
+				<div class="pair">
+					<!-- The QR code is an SVG made on the server from the pairing link; it holds nothing else. -->
+					<div class="qr" aria-label="Pairing QR code">{@html form.pair.svg}</div>
+					<p class="sys-note">Scan it with the Gacha Planner app on your phone. Single use, valid until {new Date(form.pair.expiresAt).toLocaleTimeString()}.</p>
+				</div>
+			{:else}
+				<form method="POST" action="?/pair" use:stay><button class="sys-btn wide">Pair a phone</button></form>
+			{/if}
+		</section>
+
 		<section aria-labelledby="ic" class="sys-card">
 			<h2 id="ic" class="sys-h2">Calendar feed</h2>
 			{#if data.icalUrl}
@@ -239,4 +262,7 @@
 	.aiform { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 	.mono { font: 13px 'JetBrains Mono Variable', monospace; }
 	.adduser { display: flex; flex-direction: column; gap: 8px; }
+	.pair { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
+	.qr { width: 160px; height: 160px; flex: none; background: #fff; padding: 6px; }
+	.qr :global(svg) { width: 100%; height: 100%; }
 </style>

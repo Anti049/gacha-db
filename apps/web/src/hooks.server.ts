@@ -33,6 +33,11 @@ const PUBLIC = [
 	/^\/assets\/[a-f0-9]{64}$/,
 	/^\/s\/[A-Za-z0-9_-]{20,}$/,
 	/^\/(manifest\.webmanifest|service-worker\.js)$/,
+	// Phase 12B: the apps' handshake (public) and the routes that take a device token instead of a session
+	// (each checks the token itself), and phone pairing (the one-time code is the key).
+	/^\/api\/app\/(handshake|snapshot|alerts)$/,
+	/^\/api\/app\/icons\//,
+	/^\/pair$/,
 ];
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -89,8 +94,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// Interface language (Phase 9D.6): the cookie, else English; also written into <html lang>.
 	const lang = event.cookies.get(LANG_COOKIE);
 	event.locals.lang = isLang(lang) ? lang : 'en';
-	return resolve(event, {
+	const response = await resolve(event, {
 		transformPageChunk: ({ html }) =>
 			html.replace('%gp.game%', game).replace('<html lang="en"', `<html lang="${event.locals.lang}"`),
 	});
+	// Never framed (12B.3): inside the desktop and mobile apps a page's native access cannot be told apart from
+	// a frame inside it on every platform, and no other site has a reason to frame these pages either.
+	if (!response.headers.has('content-security-policy'))
+		response.headers.set('content-security-policy', "frame-ancestors 'none'");
+	response.headers.set('x-frame-options', 'DENY');
+	return response;
 };

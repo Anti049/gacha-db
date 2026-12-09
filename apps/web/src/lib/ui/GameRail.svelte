@@ -43,10 +43,18 @@
 	const current = $derived(PARENT.find(([re]) => re.test(here))?.[1] ?? here);
 	const active = (p: string) => (p === '' ? current === '' || current === '/' : current === p || current.startsWith(`${p}/`));
 	const emblem = $derived((GAMES.find((g) => g.id === game)?.short ?? game).slice(0, 1).toUpperCase());
+	/** Phones (below 640 px, 12B.9): five tabs; "More" opens the full rail as a sheet above them. */
+	let more = $state(false);
+	const TABS: [string, string, string][] = [
+		['', 'Home', '<path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path>'],
+		['/team', 'Teams', '<circle cx="7" cy="8" r="3"></circle><circle cx="17" cy="8" r="3"></circle><circle cx="12" cy="15" r="3"></circle>'],
+		['/pulls', 'Pulls', '<path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"></path>'],
+		['/database', 'Database', '<ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>'],
+	];
 	const svg = (inner: string) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 </script>
 
-<nav aria-label="{GAMES.find((g) => g.id === game)?.name ?? game} sections" class="zz-railwrap">
+<nav aria-label="{GAMES.find((g) => g.id === game)?.name ?? game} sections" class="zz-railwrap" class:open={more}>
 	<div class="zz-rail">
 		<div aria-hidden="true" class="zz-emblem">{emblem}</div>
 		<a href={rootUrl('/')} aria-label={t(lang, 'nav.switch')} title={t(lang, 'nav.switch')} class="zz-switch">{@html svg('<path d="M4 8h14l-3-3"></path><path d="M20 16H6l3 3"></path>')}</a>
@@ -63,4 +71,11 @@
 		<!-- The language button cycles through the message files (EN → JA → EN); the cookie covers every subdomain. -->
 		<a class="zz-lang" href="/lang?to={nextLang(lang)}&next={encodeURIComponent(page.url.pathname + page.url.search)}" title={t(lang, 'nav.language')} aria-label={t(lang, 'nav.language')}>{LANG_LABEL[lang]}</a>
 	</div>
+</nav>
+
+<nav class="zz-tabs" aria-label="Main sections">
+	{#each TABS as [p, label, icon] (p)}
+		<a href="{base}{p}" aria-current={active(p) ? 'page' : undefined} onclick={() => (more = false)}>{@html svg(icon)}<span>{label}</span></a>
+	{/each}
+	<button type="button" aria-expanded={more} onclick={() => (more = !more)}>{@html svg('<circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle>')}<span>More</span></button>
 </nav>
