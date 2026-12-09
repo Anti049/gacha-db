@@ -6,6 +6,10 @@ updates:
   - package-ecosystem: bun
     directory: /
     schedule: { interval: weekly }
+    # TypeScript majors wait until svelte-check supports them (TS 7 breaks it: "reading 'newLine'").
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       dev-tools:
         patterns: ["@biomejs/*", "typescript", "@types/*", "svelte-check", "drizzle-kit"]
