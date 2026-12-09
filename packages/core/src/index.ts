@@ -174,6 +174,9 @@ export interface Build {
 	weapons: string[]; // best first
 	discSets: { four?: string; two?: string[] };
 	materials: { name: string; count: number }[]; // full build (level 60, skills, core)
+	mainStats?: Record<string, string[]>; // disc slot "4" | "5" | "6" → stats, best first
+	subPriority?: string[];
+	skillPriority?: string[];
 	provenance: Provenance;
 }
 

@@ -237,6 +237,9 @@ describe('zzz-build', () => {
 		expect(b.weapons).toEqual(['Incarcerating Grip']);
 		expect(b.discSets).toEqual({ four: "Dawn's Bloom", two: ['Woodpecker Electro'] });
 		expect(b.materials?.[0]).toEqual({ name: 'Denny', count: 3705000 });
+		expect(b.mainStats).toEqual({ '4': ['CRIT Rate', 'CRIT DMG'], '5': ['Wind DMG%'], '6': ['ATK%'] });
+		expect(b.subPriority).toEqual(['CRIT Rate', 'CRIT DMG', 'ATK%', 'PEN', 'Flat ATK']);
+		expect(b.skillPriority?.[0]).toBe('Core Skill');
 		expect(agentSlugs(await fx('tier-list.html'))[0]).toEqual({ name: 'Claret', slug: 'claret' });
 	});
 });

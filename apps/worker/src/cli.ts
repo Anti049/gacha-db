@@ -5,11 +5,18 @@
 //   add --no-icons to skip the icon download
 //   uv run python -m sidecar.login_cli | bun apps/worker/src/cli.ts import-hoyolab [--profile 1]
 //   bun apps/worker/src/cli.ts import-gacha-log "<signal history URL>" [--profile 1]
+//   bun apps/worker/src/cli.ts teams [--projected] [--profile 1]     top 10 teams with order and score parts
+//   bun apps/worker/src/cli.ts aa-unparsed                            agents whose Additional Ability text no pattern reads
+//   bun apps/worker/src/cli.ts aa-set <id> '{"roles":["Stun"]}'       hand-written condition for one agent
+//   bun apps/worker/src/cli.ts pity <agent|weapon> <n> <true|false>   override current pity (until the Pulls page)
 import type { RecordKind } from '@gp/core';
-import { getDb } from '@gp/db';
+import { getDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
 import { seed } from '@gp/db/seed';
+import { allTeams } from '@gp/engine';
+import { eq } from 'drizzle-orm';
 import { ADAPTERS } from './adapters';
+import { buildInput } from './engine-input';
 import { importGachaLog, importHoyolab, parseCookies } from './imports';
 import { syncGame } from './sync';
 
@@ -50,6 +57,51 @@ if (cmd === 'import-hoyolab' || cmd === 'import-gacha-log') {
 		console.error(e instanceof Error ? e.message : String(e));
 		process.exit(1);
 	}
+}
+
+if (cmd === 'teams' || cmd === 'aa-unparsed' || cmd === 'aa-set' || cmd === 'pity') {
+	const db = getDb();
+	migrateDb(db);
+	const pid = profileId(db);
+	if (cmd === 'teams') {
+		const x = buildInput(db, pid);
+		const name = (id: string) => x.characters.find((c) => c.id === id)?.name ?? id;
+		const teams = allTeams(x, process.argv.includes('--projected') ? 'projected' : 'owned').slice(0, 10);
+		if (!teams.length)
+			console.log('No teams yet: sync the roster (Phase 4) or add agents to the roster table.');
+		for (const tm of teams) {
+			console.log(
+				`\n${tm.total}  ${tm.ids.map(name).join(' · ')}${tm.lead ? `   (LEAD: ${tm.lead.why})` : ''}${tm.projected ? '   [projected]' : ''}`,
+			);
+			for (const p of tm.parts) console.log(`      ${p.pts > 0 ? '+' : ''}${p.pts}  ${p.label}`);
+		}
+	} else if (cmd === 'aa-unparsed') {
+		const x = buildInput(db, pid);
+		const rows = db.select().from(t.characters).where(eq(t.characters.game, 'zzz')).all();
+		for (const c of x.characters.filter((ch) => ch.aa.unparsed))
+			console.log(
+				`${c.id}  ${c.name}: ${rows.find((r) => r.id === c.id)?.kit?.additionalAbility?.split('\n')[0] ?? '(no text yet)'}`,
+			);
+	} else if (cmd === 'aa-set') {
+		const [, , , id, json] = process.argv;
+		const condition = JSON.parse(json ?? '{}');
+		db.insert(t.aaOverrides)
+			.values({ game: 'zzz', characterId: id ?? '', condition })
+			.onConflictDoUpdate({ target: [t.aaOverrides.game, t.aaOverrides.characterId], set: { condition } })
+			.run();
+		console.log(`set ${id}: ${JSON.stringify(condition)}`);
+	} else {
+		const [, , , channel, n, g] = process.argv;
+		const profile = db.select().from(t.profiles).where(eq(t.profiles.id, pid)).get();
+		const settings = { ...((profile?.settings ?? {}) as Record<string, unknown>) };
+		settings.pity = {
+			...((settings.pity as object) ?? {}),
+			[channel ?? 'agent']: { pity: Number(n), guaranteed: g === 'true' },
+		};
+		db.update(t.profiles).set({ settings }).where(eq(t.profiles.id, pid)).run();
+		console.log(`${channel} pity set to ${n}${g === 'true' ? ', next S rank guaranteed' : ''}`);
+	}
+	process.exit(0);
 }
 
 if (cmd !== 'sync' || !game || !ADAPTERS[game]) {

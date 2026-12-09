@@ -189,6 +189,10 @@ export const builds = sqliteTable(
 		weapons: text('weapons', { mode: 'json' }).$type<string[]>().notNull(),
 		discSets: text('disc_sets', { mode: 'json' }).$type<{ four?: string; two?: string[] }>().notNull(),
 		materials: text('materials', { mode: 'json' }).$type<{ name: string; count: number }[]>().notNull(),
+		// Phase 5.13: what the build score compares against.
+		mainStats: text('main_stats', { mode: 'json' }).$type<Record<string, string[]>>(),
+		subPriority: text('sub_priority', { mode: 'json' }).$type<string[]>(),
+		skillPriority: text('skill_priority', { mode: 'json' }).$type<string[]>(),
 		provenance: prov(),
 		updatedAt: now(),
 	},
@@ -426,4 +430,59 @@ export const redeemed = sqliteTable(
 		at: text('at').notNull(),
 	},
 	(t) => [primaryKey({ columns: [t.accountId, t.code] })],
+);
+
+// ── Engine (Phase 5) ──
+
+// Results the worker computes and the web app reads: team lists, endgame picks, priorities, plans, build scores.
+export const engineCache = sqliteTable(
+	'engine_cache',
+	{
+		profileId: integer('profile_id').notNull(),
+		kind: text('kind').notNull(), // teams | endgame | priority | freepick | plan | odds | builds
+		key: text('key').notNull(), // e.g. "owned" / "projected" for teams, a character id for builds
+		data: text('data', { mode: 'json' }).notNull(),
+		computedAt: text('computed_at').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.kind, t.key] })],
+);
+
+// Kit tags the rules match on ("needs:disorder"): from your own rules, guides, or approved AI proposals.
+export const characterTags = sqliteTable(
+	'character_tags',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		tag: text('tag').notNull(),
+		origin: text('origin').notNull(), // user | guide | ai
+		why: text('why'),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId, t.tag] })],
+);
+
+// Hand-written Additional Ability conditions for text the parser cannot read (cli aa-set, later a page).
+export const aaOverrides = sqliteTable(
+	'aa_overrides',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		condition: text('condition', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId] })],
+);
+
+// Where each material drops and what a run costs. Values no source states are estimates you can edit.
+export const materials = sqliteTable(
+	'materials',
+	{
+		game: text('game').notNull(),
+		name: text('name').notNull(),
+		activity: text('activity').notNull(),
+		batteryPerRun: integer('battery_per_run').notNull(),
+		dropsPerRun: real('drops_per_run').notNull(),
+		confidence: text('confidence').notNull(), // estimate | user | official
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.name] })],
 );

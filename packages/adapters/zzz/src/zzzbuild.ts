@@ -141,9 +141,23 @@ export function parseBuild(
 		const m = it.name?.match(/^(.+?)\s*×([\d,]+)$/);
 		return m?.[1] && m[2] ? [{ name: m[1], count: toNumber(m[2]) }] : [];
 	});
+	// "Disk 4 — CRIT Rate > CRIT DMG; Disk 5 — Wind DMG%; Disk 6 — ATK%."
+	const mainStats: Record<string, string[]> = {};
+	for (const m of answer(/best main stats/i).matchAll(/Disk (\d)\s*[—-]\s*([^;.]+)/g))
+		if (m[1] && m[2]) mainStats[m[1]] = splitPriority(m[2]);
+	// "… prioritizes CRIT Rate > CRIT DMG > ATK% > PEN > Flat ATK substats."
+	const subs = answer(/substat priority/i).match(/prioritizes (.+?) substats/)?.[1];
+	// "Skill upgrade priority for X in Zenless Zone Zero: Core Skill > Basic Attack > …"
+	const skills = answer(/skill priority/i)
+		.split(':')
+		.slice(1)
+		.join(':');
 	return {
 		game: 'zzz',
 		characterId,
+		...(Object.keys(mainStats).length ? { mainStats } : {}),
+		...(subs ? { subPriority: splitPriority(subs) } : {}),
+		...(skills.trim() ? { skillPriority: splitPriority(skills) } : {}),
 		weapons: weapon ? [weapon] : [],
 		discSets: discs?.[1]
 			? {
@@ -158,6 +172,14 @@ export function parseBuild(
 		provenance: prov(`/agents/${slugName}/build`),
 	};
 }
+
+/** "A > B = C > D." → ["A", "B", "C", "D"] (equal-priority stats keep their order). */
+const splitPriority = (s: string) =>
+	s
+		.replace(/\.$/, '')
+		.split(/>|=|,/)
+		.map((x) => x.trim())
+		.filter(Boolean);
 
 /** Agent page slugs from the tier list's links (they match the site's own URLs, so no guessing). */
 export const agentSlugs = (tierHtml: string) =>

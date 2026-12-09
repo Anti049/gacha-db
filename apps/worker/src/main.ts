@@ -5,6 +5,7 @@ import { getDb } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
 import { Cron } from 'croner';
 import { missedJobs } from './catchup';
+import { ENGINE_TRIGGERS } from './engine-refresh';
 import { startEventLoop, subscribers } from './events';
 import { startHealthServer } from './health';
 import { jobs } from './jobs';
@@ -39,6 +40,21 @@ subscribers.push({
 		if (e.type === 'event.new' && !runner.isRunning('ocr')) void runner.run('ocr');
 	},
 });
+
+// engine.refresh: recompute when roster, banners, meta, characters, rules, pulls or the wishlist change.
+// Many events arrive together after a sync, so they only mark the engine stale; one refresh follows.
+let engineStale = false;
+subscribers.push({
+	name: 'engine.refresh',
+	handle: (e) => {
+		if (ENGINE_TRIGGERS.has(e.type)) engineStale = true;
+	},
+});
+setInterval(() => {
+	if (!engineStale || runner.isRunning('engine')) return;
+	engineStale = false;
+	void runner.run('engine');
+}, 10_000);
 
 startEventLoop(db); // drains domain_events every 5 s
 const server = startHealthServer(db, runner);

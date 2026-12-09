@@ -5,7 +5,9 @@ import type { Db } from '@gp/db';
 import { checkinJob, endgameJob, hoyolabAccounts, notesJob, redeemJob, rosterJob } from './accounts';
 import { ADAPTERS } from './adapters';
 import { calendarSources } from './calendar';
+import { refreshAll } from './engine-refresh';
 import { backupDb, pruneSnapshots } from './maintenance';
+import { fillMaterials } from './materials';
 import { runSource, type SourceRun, syncGame } from './sync';
 import { runTimers } from './timers';
 
@@ -97,11 +99,19 @@ export const jobs: Job[] = [
 		}),
 	},
 	// The wiki catalog (discs, Bangboo, materials, enemies) changes only with a version.
-	{ name: 'catalog', cron: '45 4 * * 1', run: (db) => syncAll(db, ['hoyowiki'], ['catalog']) },
+	// Then the farming planner's material table is refreshed from it.
+	{
+		name: 'catalog',
+		cron: '45 4 * * 1',
+		run: async (db) => ({ sync: await syncAll(db, ['hoyowiki'], ['catalog']), materials: fillMaterials(db) }),
+	},
 	// banner.live / banner.ending / event.ending as time passes.
 	{ name: 'timers', cron: '* * * * *', run: async (db) => ({ fired: runTimers(db) }) },
 	// Reward-box OCR; the event loop triggers it after news finds new events.
 	{ name: 'ocr', run: (db) => syncAll(db, ['ocr']) },
+	// Engine results for every profile. The event loop triggers it when inputs change; hourly keeps plans
+	// current as time passes (income arriving, banners closing).
+	{ name: 'engine', cron: '0 * * * *', run: async (db) => refreshAll(db) },
 	{ name: 'backup', cron: '0 3 * * *', run: async (db) => ({ file: backupDb(db) }) },
 	{ name: 'prune', cron: '0 5 * * 1', run: async (db) => ({ removed: pruneSnapshots(db) }) },
 ];
