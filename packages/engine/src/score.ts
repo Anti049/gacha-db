@@ -129,11 +129,16 @@ export function scoreTeam(ids: string[], x: EngineInput, w: Weights = DEFAULT_WE
 		add(`${c.name} ${tier ?? 'unranked'}`, w.tier * tierValue(tier));
 	}
 	if (m.some((c) => DPS_ROLES.includes(c.role))) add('Has a damage dealer', w.dps);
+	// Anomaly agents of different attributes set each other up (Disorder, or Vortex with Velina), so in
+	// those teams the second Anomaly does the enabling a Stun or Support agent does elsewhere. Without
+	// this, triple-Anomaly teams the meta uses lost 10 points to teams with a support nobody plays.
+	const anomaly = m.filter((c) => c.role === 'Anomaly');
+	const crossAnomaly = anomaly.length >= 2 && new Set(anomaly.map((c) => c.attribute)).size > 1;
 	if (m.some((c) => ENABLER_ROLES.includes(c.role))) add('Stun or support coverage', w.enabler);
+	else if (crossAnomaly) add('Anomaly partners enable each other', w.enabler);
 	if (m.filter((c) => c.role === 'Attack').length >= 2)
 		add('Two Attack DPS compete for field time', w.twoAttack, 'anti');
-	const anomaly = m.filter((c) => c.role === 'Anomaly');
-	if (anomaly.length >= 2 && new Set(anomaly.map((c) => c.attribute)).size > 1)
+	if (crossAnomaly)
 		add(
 			ids.includes(VELINA) ? 'Cross-attribute anomalies (Vortex)' : 'Cross-attribute anomalies (Disorder)',
 			w.crossAnomaly,

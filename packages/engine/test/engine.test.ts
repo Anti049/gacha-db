@@ -162,6 +162,27 @@ describe('team score', () => {
 		expect(clash.total).toBeLessThan(fine.total + 18);
 		expect(fine.parts.find((p) => p.label.includes('Vortex'))).toBeUndefined(); // both Ether: no cross-attribute
 	});
+	test('a used triple-Anomaly team beats the same pair with a support nobody uses', () => {
+		// Remielle/Velina/Aria (used) against Remielle/Velina/Astra Yao (unused): the second Anomaly is the
+		// enabler in Disorder/Vortex teams, so the trio doesn't lose the coverage points.
+		const ARIA = C('1501', 'Aria', 'Anomaly', 'Ether', { roles: ['Stun', 'Support'], sameFaction: true });
+		const ASTRA = C('1311', 'Astra Yao', 'Support', 'Ether', { roles: ['Attack', 'Anomaly'] });
+		const base = input(['1581', '1561']);
+		const x = {
+			...base,
+			characters: [...base.characters, ARIA, ASTRA],
+			usage: [{ mode: 'deadly-assault', stage: 'boss', members: ['1501', '1561', '1581'], appearance: 3.7 }],
+		};
+		const trio = scoreTeam(['1581', '1561', '1501'], x);
+		expect(trio.parts.map((p) => p.label)).toContain('Anomaly partners enable each other');
+		expect(trio.total).toBeGreaterThan(scoreTeam(['1581', '1561', '1311'], x).total);
+		// Ether + Electric Anomaly partners count; two Ether ones (no Disorder between them) with an Attack don't.
+		const labels = (ids: string[]) => scoreTeam(ids, x).parts.map((p) => p.label);
+		expect(labels(['1561', '1331', '1651'])).toContain('Anomaly partners enable each other');
+		expect(labels(['1561', '1331', '1461'])).not.toContain('Anomaly partners enable each other');
+		expect(labels(['1561', '1331', '1461'])).not.toContain('Stun or support coverage');
+	});
+
 	test('parts add up to the total and Remielle leads', () => {
 		const s = scoreTeam(['1411', '1561', '1581'], input(['1411', '1561', '1581']));
 		expect(s.ids[0]).toBe('1581');

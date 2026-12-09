@@ -30,12 +30,14 @@ export function teamFeatures(ids: string[], x: EngineInput): Record<FitKey, numb
 	const m = ids.map((id) => character(x, id));
 	const anomaly = m.filter((c) => c.role === 'Anomaly');
 	const usage = usageFor(ids, x.usage);
+	const crossAnomaly = anomaly.length >= 2 && new Set(anomaly.map((c) => c.attribute)).size > 1;
 	return {
 		tier: m.reduce((s, c) => s + tierValue(x.tiers.get(c.id)?.tier), 0),
 		dps: m.some((c) => DPS_ROLES.includes(c.role)) ? 1 : 0,
-		enabler: m.some((c) => ENABLER_ROLES.includes(c.role)) ? 1 : 0,
+		// Same as scoreTeam: cross-attribute Anomaly partners count as coverage.
+		enabler: m.some((c) => ENABLER_ROLES.includes(c.role)) || crossAnomaly ? 1 : 0,
 		twoAttack: m.filter((c) => c.role === 'Attack').length >= 2 ? 1 : 0,
-		crossAnomaly: anomaly.length >= 2 && new Set(anomaly.map((c) => c.attribute)).size > 1 ? 1 : 0,
+		crossAnomaly: crossAnomaly ? 1 : 0,
 		aa: m.filter((c) => aaMet(c, m)).length,
 		metaPerPercent: Math.min(usage, 7.5), // the meta cap (15 points at 2 per %) bounds the feature too
 		guide: !usage && inGuide(ids, x.guideTeams) ? 1 : 0,
