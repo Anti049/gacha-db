@@ -2,9 +2,13 @@
 // replaces use:enhance on the offline screens: it stops the post and says why, in place.
 import type { Action } from 'svelte/action';
 
+/** Submits another action has taken over (offline edits, 12C): stopped, but without the note. */
+export const claimed = new WeakSet<Event>();
+
 export const needsServer: Action<HTMLFormElement> = (form) => {
 	const stop = (e: SubmitEvent) => {
 		e.preventDefault();
+		if (claimed.has(e)) return;
 		const note = document.createElement('p');
 		note.className = 'zz-sub needs-server';
 		note.setAttribute('role', 'status');

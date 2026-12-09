@@ -69,9 +69,27 @@ Typing a password on a phone is fiddly, so:
 The app only accepts codes that point at one of its `GP_SERVERS`. It then gets its own device token
 (stored hashed on the server); remove the device in Settings → Devices to cut it off.
 
+## Editing while offline
+
+Offline, these still work and are sent the next time you press **Update** (or open the live app):
+
+| What | Offline | If it was also changed on the web |
+| --- | --- | --- |
+| Wishlist (wanted, planned) | Agent page buttons | The newer change wins |
+| Saved teams | Save, assign, delete on Team Builder | The newer change wins; a delete beats an edit; new teams from both sides are all kept |
+| Goals | Add (agent page or Goals), remove | The newer change wins; a delete beats an edit |
+
+Changes show at once, marked "not sent yet". After an Update the banner says how many were sent and
+whether any conflicted (**View** shows which side was kept). A change the server refuses stays in
+**Offline changes** with Retry and Discard. Sending twice never applies anything twice, and a device whose
+clock is wrong doesn't win conflicts it shouldn't: the server corrects its times.
+
+Everything else (syncing, HoYoLAB actions, admin data, AI, synergy rules, which are shared and reviewed
+data) needs the server.
+
 ## What the server exposes for the apps
 
 All under `/api/app/`, authenticated with the device token (`Authorization: Bearer …`) except the
 handshake: `handshake` (versions), `devices` (register from a signed-in session), `snapshot` (the local
-copy, with ETag/304), `icons/<kind>/<file>`, `summary` (tray), `alerts` (unread notifications). The snapshot
+copy, with ETag/304), `icons/<kind>/<file>`, `summary` (tray), `alerts` (unread notifications), `changes` (offline edits, `POST { deviceNow, changes }`). The snapshot
 never contains cookies, passwords or other profiles' data (`apps/web/test/app-api.test.ts` checks this).

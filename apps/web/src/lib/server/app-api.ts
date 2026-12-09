@@ -8,6 +8,7 @@ import { dataDir, getDb, t } from '@gp/db';
 import { buildSnapshot } from '@gp/ui/data';
 import { and, desc, eq, gt, isNull } from 'drizzle-orm';
 import { hashToken } from './auth.ts';
+import { ownData } from './changes.ts';
 import { pullsData } from './pulls.ts';
 import { serverReader } from './reader.ts';
 
@@ -146,6 +147,8 @@ export async function snapshotFor(profileId: number, game: GameId): Promise<Snap
 					.sort((a, b) => a.name.localeCompare(b.name)),
 			},
 		},
+		// 12C: row versions and goals, so the app can edit offline and the server can spot conflicts.
+		own: ownData(profileId, game),
 	});
 }
 

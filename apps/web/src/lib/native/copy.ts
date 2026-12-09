@@ -1,6 +1,7 @@
 // The local copy (12B.6/12B.7): register this device once (a token for the snapshot API), then refresh the copy
-// of every enabled game in the background whenever the server's ETag changed.
-import { refreshCopy, STORE_KEYS, sqlStore, tauriFetch } from '@gp/offline';
+// of every enabled game in the background whenever the server's ETag changed. Offline changes (12C) still in
+// the outbox are sent first, so opening the live app delivers them too.
+import { refreshCopy, STORE_KEYS, sendOutbox, sqlStore, tauriFetch } from '@gp/offline';
 import { GAMES } from '#lib/hosts.ts';
 
 async function settings() {
@@ -28,6 +29,7 @@ export async function start() {
 	const store = await sqlStore();
 	const fetchFn = await tauriFetch();
 	const refresh = async () => {
+		await sendOutbox(server, token ?? '', store, fetchFn).catch((e) => console.warn('outbox', e));
 		for (const g of GAMES.filter((x) => x.enabled))
 			await refreshCopy(server, token ?? '', g.id, store, fetchFn).catch((e) =>
 				console.warn('copy', g.id, e),

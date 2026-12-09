@@ -35,7 +35,7 @@ const PUBLIC = [
 	/^\/(manifest\.webmanifest|service-worker\.js)$/,
 	// Phase 12B: the apps' handshake (public) and the routes that take a device token instead of a session
 	// (each checks the token itself), and phone pairing (the one-time code is the key).
-	/^\/api\/app\/(handshake|snapshot|alerts)$/,
+	/^\/api\/app\/(handshake|snapshot|alerts|changes)$/,
 	/^\/api\/app\/icons\//,
 	/^\/pair$/,
 ];

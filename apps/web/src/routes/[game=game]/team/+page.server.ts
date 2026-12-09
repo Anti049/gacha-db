@@ -6,7 +6,7 @@ import { compareInvestments, type InvestmentOption } from '@gp/engine';
 import { approvedInvestments, buildInput, currentPity } from '@gp/server';
 import { teamView } from '@gp/ui/data';
 import { fail } from '@sveltejs/kit';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { aiOffReason, decide, lastDecision, reviewQueue, undoLast } from '#lib/server/ai.ts';
 import { serverReader } from '#lib/server/reader.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -57,6 +57,7 @@ export const actions: Actions = {
 				profileId: locals.profileId,
 				game: params.game,
 				members,
+				updatedAt: new Date().toISOString(),
 				buddy: String(f.get('buddy') ?? '') || null,
 				score: Number(f.get('score')) || null,
 				// The mockup's "Assign to" sits beside Save team, so a new team can be assigned in the same step.
@@ -73,7 +74,12 @@ export const actions: Actions = {
 		if (!ASSIGN.test(value)) return fail(400, { error: 'Unknown assignment' });
 		getDb()
 			.update(t.savedTeams)
-			.set({ assignedTo: value || null })
+			// A new version (12C) so offline edits made before this one are detected.
+			.set({
+				assignedTo: value || null,
+				version: sql`${t.savedTeams.version} + 1`,
+				updatedAt: new Date().toISOString(),
+			})
 			.where(mine(locals.profileId, Number(f.get('id'))))
 			.run();
 		return { ok: true };

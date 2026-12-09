@@ -106,6 +106,13 @@
 			"when": 1796791030096,
 			"tag": "0014_native_apps",
 			"breakpoints": true
+		},
+		{
+			"idx": 15,
+			"version": "6",
+			"when": 1796792425465,
+			"tag": "0015_offline_edits",
+			"breakpoints": true
 		}
 	]
 }

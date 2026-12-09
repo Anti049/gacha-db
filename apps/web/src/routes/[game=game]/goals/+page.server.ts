@@ -108,6 +108,7 @@ export const actions: Actions = {
 				profileId: locals.profileId,
 				game: params.game,
 				target: { kind: 'character', id, level: 60 },
+				updatedAt: new Date().toISOString(),
 			})
 			.run();
 		backWhenPlainPost(request, url);

@@ -4,6 +4,7 @@
 // Tauri sql plugin (offline.db in the app's data folder) and the Tauri http plugin.
 import { type GameId, SNAPSHOT_SCHEMA, type Snapshot, type SnapshotIcon } from '@gp/core';
 import { type GameReader, snapshotReader } from '@gp/ui/data';
+import type { OutboxRow } from './outbox';
 
 /** Where the copy is kept: one snapshot per game, and icons by kind and id with their hash. */
 export interface CopyStore {
@@ -13,8 +14,16 @@ export interface CopyStore {
 	putIcon(kind: string, id: string, hash: string, base64: string): Promise<void>;
 	icons(): Promise<Map<string, string>>; // "kind/id" → base64 WebP
 	games(): Promise<{ game: GameId; builtAt: string }[]>;
+	// The outbox (12C.2): offline changes in the order they were made.
+	outbox(): Promise<OutboxRow[]>;
+	putOutbox(row: OutboxRow): Promise<void>; // insert, or replace the row with the same id in place
+	renameOutbox(id: string, newId: string): Promise<void>; // keeps its place in the order
+	dropOutbox(id: string): Promise<void>;
 }
-export type Fetch = (url: string, init?: { headers?: Record<string, string> }) => Promise<Response>;
+export type Fetch = (
+	url: string,
+	init?: { headers?: Record<string, string>; method?: 'GET' | 'POST'; body?: string },
+) => Promise<Response>;
 
 /** Bytes → base64 in chunks (a spread of a large array would overflow the argument limit). */
 export function toBase64(bytes: Uint8Array): string {
@@ -79,6 +88,7 @@ export async function readCopy(
 export function memoryStore(): CopyStore {
 	const snaps = new Map<GameId, { etag: string; schema: number; builtAt: string; body: string }>();
 	const icons = new Map<string, { hash: string; b64: string }>();
+	let outbox: OutboxRow[] = [];
 	return {
 		snapshot: async (game) => snaps.get(game) ?? null,
 		putSnapshot: async (game, etag, schema, builtAt, body) => {
@@ -90,6 +100,18 @@ export function memoryStore(): CopyStore {
 		},
 		icons: async () => new Map([...icons].map(([k, v]) => [k, v.b64])),
 		games: async () => [...snaps].map(([game, s]) => ({ game, builtAt: s.builtAt })),
+		outbox: async () => outbox.map((r) => ({ ...r })),
+		putOutbox: async (row) => {
+			const i = outbox.findIndex((r) => r.id === row.id);
+			if (i >= 0) outbox[i] = { ...row };
+			else outbox.push({ ...row });
+		},
+		renameOutbox: async (id, newId) => {
+			outbox = outbox.map((r) => (r.id === id ? { ...r, id: newId } : r));
+		},
+		dropOutbox: async (id) => {
+			outbox = outbox.filter((r) => r.id !== id);
+		},
 	};
 }
 
@@ -103,6 +125,24 @@ export async function sqlStore(): Promise<CopyStore> {
 	await db.execute(
 		'CREATE TABLE IF NOT EXISTS icons (kind TEXT NOT NULL, id TEXT NOT NULL, hash TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (kind, id))',
 	);
+	// 12C.2: one row per offline change; rowid keeps the order they were made in.
+	await db.execute(
+		`CREATE TABLE IF NOT EXISTS outbox (id TEXT PRIMARY KEY, game TEXT NOT NULL, kind TEXT NOT NULL,
+		 entity_id TEXT NOT NULL, op TEXT NOT NULL, body TEXT, base_version INTEGER, changed_at TEXT NOT NULL,
+		 status TEXT NOT NULL DEFAULT 'pending', result TEXT)`,
+	);
+	type Raw = {
+		id: string;
+		game: GameId;
+		kind: OutboxRow['kind'];
+		entity_id: string;
+		op: OutboxRow['op'];
+		body: string | null;
+		base_version: number | null;
+		changed_at: string;
+		status: OutboxRow['status'];
+		result: string | null;
+	};
 	return {
 		snapshot: async (game) => {
 			const [r] = await db.select<{ etag: string; schema: number; built_at: string; body: string }[]>(
@@ -141,13 +181,57 @@ export async function sqlStore(): Promise<CopyStore> {
 					'SELECT game, built_at FROM snapshot ORDER BY built_at DESC',
 				)
 			).map((r) => ({ game: r.game, builtAt: r.built_at })),
+		outbox: async () =>
+			(await db.select<Raw[]>('SELECT * FROM outbox ORDER BY rowid')).map((r) => ({
+				id: r.id,
+				game: r.game,
+				kind: r.kind,
+				entityId: r.entity_id,
+				op: r.op,
+				body: r.body ? JSON.parse(r.body) : null,
+				baseVersion: r.base_version,
+				changedAt: r.changed_at,
+				status: r.status,
+				result: r.result ? JSON.parse(r.result) : null,
+			})),
+		putOutbox: async (r) => {
+			// ON CONFLICT … DO UPDATE keeps the rowid (its place in the order); INSERT OR REPLACE would not.
+			await db.execute(
+				`INSERT INTO outbox VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+				 ON CONFLICT (id) DO UPDATE SET op = $5, body = $6, base_version = $7, changed_at = $8, status = $9, result = $10`,
+				[
+					r.id,
+					r.game,
+					r.kind,
+					r.entityId,
+					r.op,
+					r.body ? JSON.stringify(r.body) : null,
+					r.baseVersion,
+					r.changedAt,
+					r.status,
+					r.result ? JSON.stringify(r.result) : null,
+				],
+			);
+		},
+		renameOutbox: async (id, newId) => {
+			await db.execute('UPDATE outbox SET id = $2 WHERE id = $1', [id, newId]);
+		},
+		dropOutbox: async (id) => {
+			await db.execute('DELETE FROM outbox WHERE id = $1', [id]);
+		},
 	};
 }
 
 /** The Tauri http plugin's fetch (no CORS: it runs natively), typed as the plain Fetch above. */
 export async function tauriFetch(): Promise<Fetch> {
 	const { fetch } = await import('@tauri-apps/plugin-http');
-	return (url, init) => fetch(url, { headers: init?.headers ?? {}, connectTimeout: 10_000 });
+	return (url, init) =>
+		fetch(url, {
+			method: init?.method ?? 'GET',
+			headers: init?.headers ?? {},
+			...(init?.body !== undefined ? { body: init.body } : {}),
+			connectTimeout: 10_000,
+		});
 }
 
 /** Keys in the app's settings store (Tauri store plugin, settings.json). */
@@ -159,3 +243,5 @@ export const STORE_KEYS = {
 	shortcut: 'quickSearchShortcut',
 	notifications: 'notifications',
 } as const;
+
+export * from './outbox';

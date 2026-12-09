@@ -26,3 +26,5 @@ The ZZZ planner, end to end:
   custom title bar, tray summary, notifications, a global search shortcut, deep links, biometric lock,
   QR pairing for phones, a read-only local copy when the server is unreachable, and signed self-updates
   (docs/apps.md). The web app gets a phone tab bar.
+- Offline edits in the apps: wishlist, saved teams and goals change offline and are sent on the next Update,
+  with conflicts resolved newest-wins and reported.

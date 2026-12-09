@@ -19,7 +19,8 @@ import type {
 	WishRow,
 } from './index';
 
-export const SNAPSHOT_SCHEMA = 1;
+// 2: Phase 12C added `own` (row versions and goals), which offline edits need.
+export const SNAPSHOT_SCHEMA = 2;
 
 /** An icon the app downloads separately (/api/app/icons/<kind>/<id>.webp) when its hash changes. */
 export interface SnapshotIcon {
@@ -61,6 +62,63 @@ export interface Snapshot {
 	 */
 	pages?: {
 		pulls?: Record<string, unknown>;
-		team?: { saved: unknown[]; bangboo: { id: string; name: string }[] };
+		team?: { saved: SavedTeamRow[]; bangboo: { id: string; name: string }[] };
+	};
+	/** The profile's own editable data with row versions (12C), for offline edits. */
+	own?: {
+		/** "kind:entityId" → version (wishlist:<agent>, goal:<id>, saved_team:<id>, setting:<key>). */
+		versions: Record<string, number>;
+		goals: GoalRow[];
 	};
 }
+
+/** A saved team as the Team page and the copy hold it. Ids made offline are "c:<uuid>" until sent. */
+export interface SavedTeamRow {
+	id: number | string;
+	members: string[];
+	buddy: string | null;
+	assignedTo: string | null;
+	score: number | null;
+	version?: number;
+}
+/** A goal: reach `target` (level, skills, core) for an agent or W-Engine, optionally by `dueAt`. */
+export interface GoalRow {
+	id: number | string;
+	target: { kind: 'character' | 'weapon'; id: string; level?: number; skills?: number[]; core?: number };
+	dueAt: string | null;
+	version?: number;
+}
+
+// ── Offline edits (Phase 12C) ──
+
+/**
+ * What the offline app may change, and nothing else. Synergy rules are not here: in this planner they are
+ * shared data reviewed by an admin, not per-profile rows, so they stay online-only.
+ */
+export const OFFLINE_KINDS = ['wishlist', 'goal', 'saved_team', 'setting'] as const;
+export type OfflineKind = (typeof OFFLINE_KINDS)[number];
+
+/** One queued offline change (an outbox row), sent in the order it was made. */
+export interface OfflineChange {
+	id: string; // UUID made on the device; the server applies each id once
+	game: GameId;
+	kind: OfflineKind;
+	entityId: string; // agent id, row id, "c:<uuid>" for rows made offline, or setting key
+	op: 'put' | 'delete';
+	body: Record<string, unknown> | null; // the new row (null for delete)
+	baseVersion: number | null; // the row's version in the copy when edited; null for a new row
+	changedAt: string; // device clock (the server corrects it by the clock difference it sees)
+}
+
+/** The server's answer to one change. A conflict says which side was kept and shows the server's row. */
+export type ChangeAnswer =
+	| { id: string; status: 'applied'; version: number; serverId?: string }
+	| {
+			id: string;
+			status: 'conflict';
+			kept: 'yours' | 'server';
+			version: number | null;
+			server: unknown;
+			message: string;
+	  }
+	| { id: string; status: 'rejected'; message: string };

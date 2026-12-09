@@ -272,6 +272,11 @@ export const profiles = sqliteTable('profiles', {
 	settings: text('settings', { mode: 'json' })
 		.notNull()
 		.$defaultFn(() => ({})),
+	// Phase 12C: per setting key, its version and when it last changed ({ key: { v, at } }).
+	settingsMeta: text('settings_meta', { mode: 'json' })
+		.$type<Record<string, { v: number; at: string }>>()
+		.notNull()
+		.default({}),
 });
 
 export const accounts = sqliteTable('accounts', {
@@ -315,6 +320,9 @@ export const wishlist = sqliteTable(
 		wanted: integer('wanted', { mode: 'boolean' }).notNull(),
 		planned: integer('planned', { mode: 'boolean' }).notNull(),
 		withWeapon: integer('with_weapon', { mode: 'boolean' }).notNull().default(false),
+		// Phase 12C: bumped on every write; updated_at (ISO) decides "newest wins" for offline edits.
+		version: integer('version').notNull().default(1),
+		updatedAt: text('updated_at'),
 	},
 	(t) => [primaryKey({ columns: [t.profileId, t.game, t.characterId] })],
 );
@@ -340,6 +348,11 @@ export const goals = sqliteTable('goals', {
 	game: text('game').notNull(),
 	target: text('target', { mode: 'json' }).notNull(), // {kind:'character'|'weapon', id, level, skills, core}
 	dueAt: text('due_at'),
+	// Phase 12C: bumped on every write; updated_at (ISO) decides "newest wins" for offline edits.
+	version: integer('version').notNull().default(1),
+	updatedAt: text('updated_at'),
+	// Phase 12C: the id a device gave a goal it created offline, so later offline edits can find it.
+	clientId: text('client_id'),
 });
 
 export const inventory = sqliteTable(
@@ -362,6 +375,11 @@ export const savedTeams = sqliteTable('saved_teams', {
 	buddy: text('buddy'),
 	assignedTo: text('assigned_to'),
 	score: integer('score'),
+	// Phase 12C: bumped on every write; updated_at (ISO) decides "newest wins" for offline edits.
+	version: integer('version').notNull().default(1),
+	updatedAt: text('updated_at'),
+	// Phase 12C: the id a device gave a team it saved offline.
+	clientId: text('client_id'),
 });
 
 // ── Alerts and automation ──
@@ -966,4 +984,13 @@ export const pairingCodes = sqliteTable('pairing_codes', {
 	profileId: integer('profile_id').notNull(),
 	expiresAt: text('expires_at').notNull(),
 	usedAt: text('used_at'),
+});
+
+// Phase 12C: offline changes already applied, by the id the device gave each one, with the answer sent.
+// A retried batch gets the same answers and changes nothing. Rows older than 30 days are pruned.
+export const appliedChanges = sqliteTable('applied_changes', {
+	id: text('id').primaryKey(),
+	deviceId: integer('device_id').notNull(),
+	answer: text('answer', { mode: 'json' }).notNull(),
+	createdAt: text('created_at').notNull(),
 });

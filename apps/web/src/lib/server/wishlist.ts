@@ -1,7 +1,7 @@
 // Writes the user owns (wishlist toggles), then tells the engine its inputs changed.
 import { getDb, t } from '@gp/db';
 import { emit } from '@gp/db/events';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { runJob } from './worker.ts';
 
 export type WishField = 'wanted' | 'planned' | 'withWeapon';
@@ -20,11 +20,13 @@ export async function toggleWish(profileId: number, game: string, id: string, fi
 	if (field === 'planned' && next.planned) next.wanted = true;
 	if (field === 'withWeapon' && next.withWeapon) next.planned = next.wanted = true;
 	if (field === 'wanted' && !next.wanted) next.planned = next.withWeapon = false;
+	// Every write bumps the row's version (12C), so an offline edit made on an older copy is detected.
+	const updatedAt = new Date().toISOString();
 	db.insert(t.wishlist)
-		.values({ profileId, game, characterId: id, ...next })
+		.values({ profileId, game, characterId: id, ...next, updatedAt })
 		.onConflictDoUpdate({
 			target: [t.wishlist.profileId, t.wishlist.game, t.wishlist.characterId],
-			set: next,
+			set: { ...next, updatedAt, version: sql`${t.wishlist.version} + 1` },
 		})
 		.run();
 	emit(db, 'wishlist.changed', { profileId, game, characterId: id });

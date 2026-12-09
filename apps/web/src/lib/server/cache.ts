@@ -35,14 +35,17 @@ export function characterIndex(game: string) {
 /** Read-modify-write of one key in a profile's settings JSON. */
 export function updateSettings(profileId: number, fn: (s: Record<string, unknown>) => void) {
 	const db = getDb();
-	const settings = {
-		...((db.select().from(t.profiles).where(eq(t.profiles.id, profileId)).get()?.settings ?? {}) as Record<
-			string,
-			unknown
-		>),
-	};
+	const row = db.select().from(t.profiles).where(eq(t.profiles.id, profileId)).get();
+	const before = (row?.settings ?? {}) as Record<string, unknown>;
+	const settings = { ...before };
 	fn(settings);
-	db.update(t.profiles).set({ settings }).where(eq(t.profiles.id, profileId)).run();
+	// Each key that changed gets a new version and time (12C), so offline edits of settings resolve per key.
+	const meta = { ...(row?.settingsMeta ?? {}) };
+	const at = new Date().toISOString();
+	for (const key of new Set([...Object.keys(before), ...Object.keys(settings)]))
+		if (JSON.stringify(before[key]) !== JSON.stringify(settings[key]))
+			meta[key] = { v: (meta[key]?.v ?? 1) + 1, at };
+	db.update(t.profiles).set({ settings, settingsMeta: meta }).where(eq(t.profiles.id, profileId)).run();
 	return settings;
 }
 export const readSettings = (profileId: number) =>

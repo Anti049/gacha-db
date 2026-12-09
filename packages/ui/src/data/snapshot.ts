@@ -26,6 +26,8 @@ export interface SnapshotExtras {
 	engine: Record<string, unknown>;
 	icons: SnapshotIcon[];
 	pages?: Snapshot['pages'];
+	/** The profile's editable rows with versions (12C); part of the ETag, so an edit gives a new copy. */
+	own?: Snapshot['own'];
 	now?: Date;
 }
 
@@ -72,6 +74,7 @@ export async function buildSnapshot(r: GameReader, x: SnapshotExtras): Promise<S
 		announced: (await r.announced?.()) ?? [],
 		icons: x.icons,
 		...(x.pages ? { pages: x.pages } : {}),
+		...(x.own ? { own: x.own } : {}),
 	};
 	const etag = await sha256(JSON.stringify(content));
 	return { ...content, builtAt: (x.now ?? new Date()).toISOString(), etag };
