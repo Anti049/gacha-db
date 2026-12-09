@@ -18,9 +18,13 @@ const runner = new JobRunner(db, jobs);
 for (const job of jobs) {
 	if (!job.cron) continue;
 	// protect: skip a tick while the previous run is still going.
-	new Cron(job.cron, { name: job.name, protect: true, ...(process.env.TZ ? { timezone: process.env.TZ } : {}) }, async () => {
-		await runner.run(job.name);
-	});
+	new Cron(
+		job.cron,
+		{ name: job.name, protect: true, ...(process.env.TZ ? { timezone: process.env.TZ } : {}) },
+		async () => {
+			await runner.run(job.name);
+		},
+	);
 }
 
 // "ocr" has no schedule of its own: new events from the news job trigger it.
@@ -28,7 +32,7 @@ subscribers.push({
 	name: 'ocr-trigger',
 	handle: (e) => {
 		if (e.type === 'event.new' && !runner.isRunning('ocr')) void runner.run('ocr');
-	}
+	},
 });
 
 startEventLoop(db); // drains domain_events every 5 s

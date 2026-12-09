@@ -7,7 +7,13 @@ import type { JobRunner } from './runner';
 
 /** Latest run per job, from the jobs table. */
 export function jobStatus(db: Db, runner: JobRunner) {
-	const rows = db.select().from(t.jobs).where(like(t.jobs.name, 'job:%')).orderBy(desc(t.jobs.id)).limit(2000).all();
+	const rows = db
+		.select()
+		.from(t.jobs)
+		.where(like(t.jobs.name, 'job:%'))
+		.orderBy(desc(t.jobs.id))
+		.limit(2000)
+		.all();
 	return runner.jobs.map((j) => {
 		const last = rows.find((r) => r.name === `job:${j.name}`);
 		const lastOk = rows.find((r) => r.name === `job:${j.name}` && r.status === 'ok');
@@ -19,7 +25,7 @@ export function jobStatus(db: Db, runner: JobRunner) {
 			lastStartedAt: last?.startedAt ?? null,
 			lastFinishedAt: last?.finishedAt ?? null,
 			lastOkAt: lastOk?.finishedAt ?? null,
-			lastError: last?.status === 'error' ? last.error : null
+			lastError: last?.status === 'error' ? last.error : null,
 		};
 	});
 }
@@ -40,13 +46,15 @@ export function startHealthServer(db: Db, runner: JobRunner, port = Number(proce
 		port,
 		async fetch(req) {
 			const url = new URL(req.url);
-			if (req.method === 'GET' && url.pathname === '/health') return Response.json({ ok: true, jobs: jobStatus(db, runner) });
+			if (req.method === 'GET' && url.pathname === '/health')
+				return Response.json({ ok: true, jobs: jobStatus(db, runner) });
 			const m = url.pathname.match(/^\/run\/([\w-]+)$/);
 			if (req.method === 'POST' && m?.[1]) {
 				// No token configured means the run API is off, not open.
 				if (!token) return Response.json({ error: 'WORKER_TOKEN is not set' }, { status: 503 });
 				const auth = req.headers.get('authorization') ?? '';
-				if (!sameToken(auth, `Bearer ${token}`)) return Response.json({ error: 'unauthorized' }, { status: 401 });
+				if (!sameToken(auth, `Bearer ${token}`))
+					return Response.json({ error: 'unauthorized' }, { status: 401 });
 				const name = m[1];
 				if (!runner.find(name)) return Response.json({ error: `unknown job ${name}` }, { status: 404 });
 				if (runner.isRunning(name)) return Response.json({ job: name, status: 'busy' }, { status: 409 });
@@ -55,6 +63,6 @@ export function startHealthServer(db: Db, runner: JobRunner, port = Number(proce
 				return Response.json({ job: name, status: 'started' }, { status: 202 });
 			}
 			return new Response('not found', { status: 404 });
-		}
+		},
 	});
 }

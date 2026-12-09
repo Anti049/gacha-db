@@ -1,11 +1,11 @@
 // Phase 3: event loop retries, timers firing once, catch-up detection, backups and pruning, the run API
 // and log redaction. In-memory databases, no network.
 import { describe, expect, test } from 'bun:test';
-import { openDb, t } from '@gp/db';
-import { migrateDb } from '@gp/db/migrate';
 import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { openDb, t } from '@gp/db';
+import { migrateDb } from '@gp/db/migrate';
 import { missedJobs } from '../src/catchup';
 import { drainEvents, MAX_ATTEMPTS } from '../src/events';
 import { startHealthServer } from '../src/health';
@@ -29,7 +29,15 @@ describe('event loop', () => {
 		emit(db, 'b', { n: 2 });
 		const seen: string[] = [];
 		let failB = true;
-		const subs = [{ name: 't', handle: (e: { type: string }) => { if (e.type === 'b' && failB) throw new Error('boom'); seen.push(e.type); } }];
+		const subs = [
+			{
+				name: 't',
+				handle: (e: { type: string }) => {
+					if (e.type === 'b' && failB) throw new Error('boom');
+					seen.push(e.type);
+				},
+			},
+		];
 		expect(await drainEvents(db, subs)).toBe(1); // a done, b failed
 		expect(db.select().from(t.domainEvents).all()[1]?.attempts).toBe(1);
 		failB = false;
@@ -40,7 +48,14 @@ describe('event loop', () => {
 		const db = fresh();
 		emit(db, 'bad', {});
 		emit(db, 'good', {});
-		const subs = [{ name: 't', handle: (e: { type: string }) => { if (e.type === 'bad') throw new Error('always'); } }];
+		const subs = [
+			{
+				name: 't',
+				handle: (e: { type: string }) => {
+					if (e.type === 'bad') throw new Error('always');
+				},
+			},
+		];
 		for (let i = 0; i < MAX_ATTEMPTS; i++) await drainEvents(db, subs);
 		const rows = db.select().from(t.domainEvents).all();
 		expect(rows[0]).toMatchObject({ attempts: MAX_ATTEMPTS, lastError: 'Error: always' });
@@ -54,7 +69,21 @@ describe('timers', () => {
 	test('banner.live and banner.ending fire once each', () => {
 		const db = fresh();
 		const provenance = { source: 'x', fetchedAt: '', confidence: 'official' as const };
-		db.insert(t.banners).values({ game: 'zzz', id: '3.4:X', channelName: 'X', kind: 'character', featuredIds: ['1'], featuredA: [], startAt: '2026-12-01T00:00:00Z', endAt: '2026-12-09T12:00:00Z', isRerun: false, version: '3.4', provenance }).run();
+		db.insert(t.banners)
+			.values({
+				game: 'zzz',
+				id: '3.4:X',
+				channelName: 'X',
+				kind: 'character',
+				featuredIds: ['1'],
+				featuredA: [],
+				startAt: '2026-12-01T00:00:00Z',
+				endAt: '2026-12-09T12:00:00Z',
+				isRerun: false,
+				version: '3.4',
+				provenance,
+			})
+			.run();
 		const now = new Date('2026-12-08T12:00:00Z');
 		expect(runTimers(db, now).sort()).toEqual(['banner.ending 3.4:X', 'banner.live 3.4:X']);
 		expect(runTimers(db, now)).toEqual([]);
@@ -103,17 +132,38 @@ describe('run API', () => {
 		process.env.WORKER_TOKEN = 'secret-token';
 		const db = fresh();
 		let ran = 0;
-		const runner = new JobRunner(db, [{ name: 'demo', cron: '0 * * * *', run: async () => { ran++; return { ok: true }; } }]);
+		const runner = new JobRunner(db, [
+			{
+				name: 'demo',
+				cron: '0 * * * *',
+				run: async () => {
+					ran++;
+					return { ok: true };
+				},
+			},
+		]);
 		const server = startHealthServer(db, runner, 0);
 		const base = `http://localhost:${server.port}`;
 		try {
 			expect((await fetch(`${base}/run/demo`, { method: 'POST' })).status).toBe(401);
-			const res = await fetch(`${base}/run/demo?wait=1`, { method: 'POST', headers: { authorization: 'Bearer secret-token' } });
+			const res = await fetch(`${base}/run/demo?wait=1`, {
+				method: 'POST',
+				headers: { authorization: 'Bearer secret-token' },
+			});
 			expect(await res.json()).toEqual({ job: 'demo', status: 'ok' });
 			expect(ran).toBe(1);
-			const health = (await (await fetch(`${base}/health`)).json()) as { jobs: { name: string; lastStatus: string }[] };
+			const health = (await (await fetch(`${base}/health`)).json()) as {
+				jobs: { name: string; lastStatus: string }[];
+			};
 			expect(health.jobs[0]).toMatchObject({ name: 'demo', lastStatus: 'ok' });
-			expect((await fetch(`${base}/run/nope`, { method: 'POST', headers: { authorization: 'Bearer secret-token' } })).status).toBe(404);
+			expect(
+				(
+					await fetch(`${base}/run/nope`, {
+						method: 'POST',
+						headers: { authorization: 'Bearer secret-token' },
+					})
+				).status,
+			).toBe(404);
 		} finally {
 			server.stop();
 		}
@@ -121,9 +171,11 @@ describe('run API', () => {
 });
 
 test('redact masks secrets in objects and cookie strings', () => {
-	expect(redact({ cookie: 'x', nested: { ltoken: 'y', name: 'ok' }, note: 'ltoken_v2=abc; ltuid_v2=1' })).toEqual({
+	expect(
+		redact({ cookie: 'x', nested: { ltoken: 'y', name: 'ok' }, note: 'ltoken_v2=abc; ltuid_v2=1' }),
+	).toEqual({
 		cookie: '***',
 		nested: { ltoken: '***', name: 'ok' },
-		note: 'ltoken_v2=***; ltuid_v2=1'
+		note: 'ltoken_v2=***; ltuid_v2=1',
 	});
 });

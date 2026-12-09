@@ -1,8 +1,9 @@
 // Housekeeping jobs: nightly SQLite backups (keep 14) and pruning old raw snapshots.
-import { type Db, dbPath, t } from '@gp/db';
-import { and, lt, notInArray, sql } from 'drizzle-orm';
+
 import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { type Db, dbPath, t } from '@gp/db';
+import { and, lt, notInArray, sql } from 'drizzle-orm';
 
 export const backupDir = () => join(process.env.DATA_DIR ?? './data', 'backups');
 export const KEEP_BACKUPS = 14;
@@ -40,7 +41,9 @@ export function pruneSnapshots(db: Db, now = new Date(), days = 90): number {
 		.all();
 	if (doomed.length)
 		db.delete(t.snapshots)
-			.where(and(lt(t.snapshots.fetchedAt, cutoff), notInArray(t.snapshots.id, latest.length ? latest : [-1])))
+			.where(
+				and(lt(t.snapshots.fetchedAt, cutoff), notInArray(t.snapshots.id, latest.length ? latest : [-1])),
+			)
 			.run();
 	return doomed.length;
 }

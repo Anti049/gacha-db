@@ -16,7 +16,9 @@ export type Subscriber = { name: string; handle: (e: DomainEvent) => void | Prom
 export const MAX_ATTEMPTS = 5;
 
 /** Subscribers in call order. Phase 5 adds engine.refresh, Phase 7 the notifier, Phase 9 ai.queue. */
-export const subscribers: Subscriber[] = [{ name: 'logger', handle: (e) => log({ event: e.type, id: e.id, payload: e.payload }) }];
+export const subscribers: Subscriber[] = [
+	{ name: 'logger', handle: (e) => log({ event: e.type, id: e.id, payload: e.payload }) },
+];
 
 /** Processes up to `limit` events. Returns how many were completed (processed or marked dead). */
 export async function drainEvents(db: Db, subs: Subscriber[] = subscribers, limit = 200): Promise<number> {
@@ -29,10 +31,18 @@ export async function drainEvents(db: Db, subs: Subscriber[] = subscribers, limi
 		.all();
 	let done = 0;
 	for (const row of pending) {
-		const event: DomainEvent = { id: row.id, type: row.type, payload: row.payload as Record<string, unknown>, createdAt: row.createdAt };
+		const event: DomainEvent = {
+			id: row.id,
+			type: row.type,
+			payload: row.payload as Record<string, unknown>,
+			createdAt: row.createdAt,
+		};
 		try {
 			for (const s of subs) await s.handle(event);
-			db.update(t.domainEvents).set({ processedAt: new Date().toISOString(), lastError: null }).where(eq(t.domainEvents.id, row.id)).run();
+			db.update(t.domainEvents)
+				.set({ processedAt: new Date().toISOString(), lastError: null })
+				.where(eq(t.domainEvents.id, row.id))
+				.run();
 			done++;
 		} catch (e) {
 			const attempts = row.attempts + 1;
@@ -41,7 +51,10 @@ export async function drainEvents(db: Db, subs: Subscriber[] = subscribers, limi
 				.set({ attempts, lastError: String(e), ...(dead ? { processedAt: new Date().toISOString() } : {}) })
 				.where(eq(t.domainEvents.id, row.id))
 				.run();
-			logError(dead ? `event ${row.id} dead after ${attempts} attempts` : `event ${row.id} attempt ${attempts}`, e);
+			logError(
+				dead ? `event ${row.id} dead after ${attempts} attempts` : `event ${row.id} attempt ${attempts}`,
+				e,
+			);
 			if (dead) done++;
 			// Keep order: later events wait until this one succeeds or dies.
 			break;

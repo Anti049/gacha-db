@@ -22,7 +22,11 @@ async function syncAll(db: Db, sources: string[], only?: RecordKind[]) {
 		runs.push(...(await syncGame(db, adapter, { sources, ...(only ? { only } : {}) })));
 	const failed = runs.filter((r) => !r.ok);
 	if (failed.length) throw new Error(failed.map((r) => `${r.kind}/${r.source}: ${r.error}`).join('; '));
-	return { runs: runs.length, changed: runs.reduce((n, r) => n + r.changed, 0), events: runs.reduce((n, r) => n + r.events, 0) };
+	return {
+		runs: runs.length,
+		changed: runs.reduce((n, r) => n + r.changed, 0),
+		events: runs.reduce((n, r) => n + r.events, 0),
+	};
 }
 
 export const jobs: Job[] = [
@@ -31,15 +35,19 @@ export const jobs: Job[] = [
 	// Code lists → code.new (auto-redeem in Phase 4, alerts in Phase 7).
 	{ name: 'codes', cron: '5 * * * *', run: (db) => syncAll(db, ['hoyo-codes', 'ennead']) },
 	// Community tiers, team usage and the event schedule.
-	{ name: 'meta', cron: '20 */6 * * *', run: (db) => syncAll(db, ['zzz-build'], ['tiers', 'usage', 'events']) },
+	{
+		name: 'meta',
+		cron: '20 */6 * * *',
+		run: (db) => syncAll(db, ['zzz-build'], ['tiers', 'usage', 'events']),
+	},
 	// Static game data: agents, W-Engines (Enka + wiki), then builds and materials.
 	{
 		name: 'static',
 		cron: '0 4 * * *',
 		run: async (db) => ({
 			data: await syncAll(db, ['enka-store', 'hoyowiki'], ['characters', 'weapons']),
-			builds: await syncAll(db, ['zzz-build'], ['builds'])
-		})
+			builds: await syncAll(db, ['zzz-build'], ['builds']),
+		}),
 	},
 	// The wiki catalog (discs, Bangboo, materials, enemies) changes only with a version.
 	{ name: 'catalog', cron: '45 4 * * 1', run: (db) => syncAll(db, ['hoyowiki'], ['catalog']) },
@@ -48,5 +56,5 @@ export const jobs: Job[] = [
 	// Reward-box OCR; the event loop triggers it after news finds new events.
 	{ name: 'ocr', run: (db) => syncAll(db, ['ocr']) },
 	{ name: 'backup', cron: '0 3 * * *', run: async (db) => ({ file: backupDb(db) }) },
-	{ name: 'prune', cron: '0 5 * * 1', run: async (db) => ({ removed: pruneSnapshots(db) }) }
+	{ name: 'prune', cron: '0 5 * * 1', run: async (db) => ({ removed: pruneSnapshots(db) }) },
 ];

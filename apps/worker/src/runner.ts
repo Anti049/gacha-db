@@ -9,7 +9,7 @@ export class JobRunner {
 	private running = new Set<string>();
 	constructor(
 		private db: Db,
-		public jobs: Job[]
+		public jobs: Job[],
 	) {}
 
 	isRunning = (name: string) => this.running.has(name);
@@ -27,7 +27,8 @@ export class JobRunner {
 			const result = await job.run(this.db);
 			finishJob(this.db, id, result);
 			// The timers job runs every minute; only log it when it fired something.
-			if (name !== 'timers' || (result as { fired?: unknown[] })?.fired?.length) log({ job: name, ms: Date.now() - started, result });
+			if (name !== 'timers' || (result as { fired?: unknown[] })?.fired?.length)
+				log({ job: name, ms: Date.now() - started, result });
 			return 'ok';
 		} catch (e) {
 			finishJob(this.db, id, undefined, e);

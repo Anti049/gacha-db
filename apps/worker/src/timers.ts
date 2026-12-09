@@ -25,11 +25,35 @@ export function runTimers(db: Db, now = new Date()): string[] {
 		emit(db, type, payload);
 		fired.push(`${type} ${payload.id}`);
 	};
-	for (const b of db.select().from(t.banners).where(and(lte(t.banners.startAt, iso), gt(t.banners.endAt, iso))).all())
-		once('banner.live', { game: b.game, id: b.id, channelName: b.channelName, featuredIds: b.featuredIds, endAt: b.endAt });
-	for (const b of db.select().from(t.banners).where(and(gt(t.banners.endAt, iso), lte(t.banners.endAt, soon))).all())
-		once('banner.ending', { game: b.game, id: b.id, channelName: b.channelName, featuredIds: b.featuredIds, endAt: b.endAt });
-	for (const e of db.select().from(t.events).where(and(gt(t.events.endAt, iso), lte(t.events.endAt, soon))).all())
+	for (const b of db
+		.select()
+		.from(t.banners)
+		.where(and(lte(t.banners.startAt, iso), gt(t.banners.endAt, iso)))
+		.all())
+		once('banner.live', {
+			game: b.game,
+			id: b.id,
+			channelName: b.channelName,
+			featuredIds: b.featuredIds,
+			endAt: b.endAt,
+		});
+	for (const b of db
+		.select()
+		.from(t.banners)
+		.where(and(gt(t.banners.endAt, iso), lte(t.banners.endAt, soon)))
+		.all())
+		once('banner.ending', {
+			game: b.game,
+			id: b.id,
+			channelName: b.channelName,
+			featuredIds: b.featuredIds,
+			endAt: b.endAt,
+		});
+	for (const e of db
+		.select()
+		.from(t.events)
+		.where(and(gt(t.events.endAt, iso), lte(t.events.endAt, soon)))
+		.all())
 		once('event.ending', { game: e.game, id: e.id, name: e.name, endAt: e.endAt });
 	return fired;
 }
