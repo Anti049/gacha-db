@@ -182,6 +182,7 @@ describe('tools and caches', () => {
 	const team: TeamScore = {
 		ids: ['1311', '1561', '1191'],
 		total: 88,
+		raw: 88,
 		parts: [{ label: 'Disorder pair', pts: 20, kind: 'synergy' }],
 		clashes: [],
 		aaActive: [],
