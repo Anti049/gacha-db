@@ -6,6 +6,7 @@ import { ADAPTERS } from '@gp/server';
 import { pullsView } from '@gp/ui/data';
 import { fail } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
+import { aiOffReason } from '#lib/server/ai.ts';
 import { serverReader } from '#lib/server/reader.ts';
 import { runJob } from '#lib/server/worker.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,6 +15,7 @@ export const load: PageServerLoad = async ({ locals, params }) => ({
 	title: 'Pulls & Resources',
 	v: await pullsView(serverReader(locals.profileId, params.game as GameId)),
 	rules: (ADAPTERS[params.game] ?? ADAPTERS.zzz)?.pity ?? null,
+	ai: aiOffReason() === null, // Phase 9.6: "Ask your roster" shows only when AI assist is on
 });
 
 export const actions: Actions = {

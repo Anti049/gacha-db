@@ -1,5 +1,6 @@
 // Weekly digest (Sunday 18:00): one email per profile with next week's banners and your odds, events ending,
 // currency gained this week, check-in streak, new codes, meta changes for agents you own and pull priority.
+import { cachedPatch } from '@gp/ai';
 import { type Db, t } from '@gp/db';
 import { and, eq, gt, gte, lte } from 'drizzle-orm';
 import { sendEmail } from './channels';
@@ -113,6 +114,11 @@ export function digestText(db: Db, profileId: number, now = new Date()): { title
 			'PULL PRIORITY',
 			...prio.slice(0, 3).map((p, i) => `${i + 1}. ${name(p.id)} (+${p.gain})`),
 		);
+
+	// Phase 9.7: this week's patch impact, when AI wrote one (labelled, since a model wrote it).
+	const patch = cachedPatch(db, profileId);
+	if (patch && patch.createdAt >= lastWeek)
+		lines.push('', `WHAT ${patch.version} MEANS FOR YOU (AI summary)`, patch.markdown.replace(/\*\*/g, ''));
 
 	return { title: `Your gacha week · ${now.toISOString().slice(0, 10)}`, body: lines.join('\n') };
 }

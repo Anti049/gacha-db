@@ -1,0 +1,1 @@
+{"aaCondition": null, "tags": [], "pairs": [{"with": "Kafka", "points": 12, "why": "They are best friends", "quote": "Velina and Kafka are an unstoppable duo in every fight."}]}

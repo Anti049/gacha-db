@@ -4,6 +4,7 @@ import type { GameAdapter, RecordKind } from '@gp/core';
 import type { Db } from '@gp/db';
 import { ADAPTERS } from '@gp/server';
 import { checkinJob, endgameJob, hoyolabAccounts, mimoJob, notesJob, redeemJob, rosterJob } from './accounts';
+import { patchJob, rulesJob } from './ai';
 import { digestJob } from './alerts/digest';
 import { publishStates } from './alerts/mqtt';
 import { calendarSources } from './calendar';
@@ -139,6 +140,11 @@ export const jobs: Job[] = [
 	{ name: 'gaps', cron: '40 * * * *', run: async (db) => gapsJob(db) },
 	// Re-merge one kind after an admin saves a manual entry (run API with ?game=&kind=; Phase 8.8).
 	{ name: 'merge-manual', run: async (db, params) => mergeManual(db, params) },
+	// AI rule proposals from kits (Phase 9.3): after kit events, and daily to work through a backlog.
+	// Nothing happens while AI is off. ?ids=1191,1301 limits it; ?force=1 re-reads unchanged kits.
+	{ name: 'rules', cron: '20 5 * * *', run: async (db, params) => rulesJob(db, params) },
+	// Patch impact per profile (Phase 9.7): after version.update, or on demand with ?version=3.4.
+	{ name: 'patch', run: async (db, params) => patchJob(db, params) },
 	// Weekly digest email (Phase 7.7), Sunday evening.
 	{ name: 'digest', cron: '0 18 * * 0', run: digestJob },
 	// Home Assistant sensor states every 5 minutes (no-op without MQTT_URL).

@@ -213,6 +213,9 @@ export const rules = sqliteTable('rules', {
 	origin: text('origin').notNull(),
 	quote: text('quote'),
 	provenance: prov(),
+	// Phase 9: when a person approved or rejected it (the review panel's Undo reverts the latest one).
+	decidedAt: text('decided_at'),
+	decidedBy: integer('decided_by'),
 });
 
 // ── Pipeline bookkeeping ──
@@ -557,3 +560,35 @@ export const dataGaps = sqliteTable('data_gaps', {
 	detectedAt: text('detected_at').notNull(),
 	resolvedAt: text('resolved_at'),
 });
+
+// ── Phase 9: AI assist ──
+
+// Household-wide settings an admin controls (the AI provider, models and budget), one JSON value per key.
+export const appSettings = sqliteTable('app_settings', {
+	key: text('key').primaryKey(),
+	value: text('value', { mode: 'json' }).notNull(),
+	updatedAt: now(),
+});
+
+// Tokens used per calendar month (UTC), so the provider can refuse calls past the monthly budget.
+export const aiUsage = sqliteTable('ai_usage', {
+	month: text('month').primaryKey(), // 2026-12
+	inputTokens: integer('input_tokens').notNull().default(0),
+	outputTokens: integer('output_tokens').notNull().default(0),
+	calls: integer('calls').notNull().default(0),
+});
+
+// AI output cached by what it was made from: team summaries (key = team, hash = its score parts), patch
+// impact per profile and version, and the kit hash each agent's rules were last extracted from.
+export const aiCache = sqliteTable(
+	'ai_cache',
+	{
+		kind: text('kind').notNull(), // summary | patch | rules
+		key: text('key').notNull(),
+		hash: text('hash').notNull(),
+		data: text('data', { mode: 'json' }).notNull(),
+		model: text('model'),
+		createdAt: text('created_at').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.kind, t.key] })],
+);

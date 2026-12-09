@@ -1,0 +1,8 @@
+Here you go:
+```json
+{
+  "aaCondition": { "roles": ["Anomaly"], "quote": "When another character in your squad can trigger Disorder through a different Attribute Anomaly" },
+  "tags": [{ "tag": "needs:disorder", "why": "Restores Energy and gains damage from Disorder", "quote": "When an enemy suffers Disorder, Velina restores 10 Energy." }],
+  "pairs": [{ "with": "Kafka", "points": 35, "why": "Kafka's Shock triggers Disorder with Velina's Ether", "quote": "Her Ether Anomaly Buildup works well alongside Kafka's Shock." }]
+}
+```

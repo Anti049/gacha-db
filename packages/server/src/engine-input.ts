@@ -91,6 +91,8 @@ export function buildInput(db: Db, profileId: number, game = 'zzz'): EngineInput
 		.from(t.rules)
 		.where(and(eq(t.rules.game, game), eq(t.rules.status, 'approved')))
 		.all()
+		// Approved 'tag' and 'aa' proposals (Phase 9) live in character_tags and aa_overrides instead.
+		.filter((r) => r.kind === 'synergy' || r.kind === 'anti' || r.kind === 'lead')
 		.map((r) => ({ kind: r.kind as Rule['kind'], a: r.a, b: r.b, points: r.points, why: r.why }));
 	return {
 		game: adapter.game,

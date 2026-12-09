@@ -90,6 +90,7 @@
 		</table>
 		<form method="POST" action="?/channels" use:enhance class="channels">
 			<label>Discord webhook <input class="input" name="discordWebhook" type="url" placeholder={data.channels.discord ? 'Set (leave blank to keep, "-" to remove)' : 'https://discord.com/api/webhooks/…'} /></label>
+			{#if data.user?.role === 'admin'}<label>Admin alerts webhook (optional) <input class="input" name="adminDiscordWebhook" type="url" placeholder={data.channels.adminDiscord ? 'Set (leave blank to keep, "-" to remove)' : 'Defaults to the webhook above'} /></label>{/if}
 			<label>Email <input class="input" name="email" type="email" value={data.channels.email} /></label>
 			<label class="row"><input type="checkbox" name="mqtt" checked={data.channels.mqtt} /> Publish to Home Assistant (MQTT)</label>
 			<button class="btn">Save channels</button>
@@ -116,6 +117,22 @@
 			{/each}
 			<form method="POST" action="?/addProfile" use:enhance class="row"><input class="input grow" name="name" placeholder="New profile name" aria-label="New profile name" /><button class="btn">Add</button></form>
 		</section>
+		{#if data.ai}
+			<section class="card pad">
+				<h2 class="display h2">AI assist</h2>
+				<p class="small muted">Proposes team rules for you to approve, explains team scores, answers questions about your roster and summarises patches. Scores and odds never come from the model. {#if data.ai.off}<b>Off now: {data.ai.off}.</b>{:else}<b class="ok">On.</b>{/if}</p>
+				<form method="POST" action="?/ai" use:enhance class="aiform">
+					<label>Provider <select class="input" name="provider" value={data.ai.config.provider}><option value="off">Off</option><option value="claude">Claude (needs ANTHROPIC_API_KEY{data.ai.hasKey ? ', set' : ', not set'})</option><option value="ollama">Ollama (local)</option></select></label>
+					<label>Claude model for summaries and rules <input class="input" name="claudeSmall" value={data.ai.config.claudeSmall} /></label>
+					<label>Claude model for "Ask your roster" <input class="input" name="claudeLarge" value={data.ai.config.claudeLarge} /></label>
+					<label>Ollama model (tool-capable) <input class="input" name="ollamaModel" value={data.ai.config.ollamaModel} /></label>
+					<label>Ollama URL <input class="input" name="ollamaUrl" value={data.ai.config.ollamaUrl} placeholder={data.ai.envOllama || 'http://192.168.1.20:11434'} /></label>
+					<label>Monthly token budget (0 = no limit) <input class="input" name="monthlyTokens" type="number" min="0" step="100000" value={data.ai.config.monthlyTokens} /></label>
+					<button class="btn">Save</button>
+				</form>
+				<p class="small muted">This month: {(data.ai.usage.input + data.ai.usage.output).toLocaleString()} tokens in {data.ai.usage.calls} calls{data.ai.config.monthlyTokens ? ` of ${data.ai.config.monthlyTokens.toLocaleString()}` : ''}. Model ids are listed at <a class="link" href="https://docs.claude.com/en/docs/about-claude/models" rel="noreferrer" target="_blank">docs.claude.com</a>.</p>
+			</section>
+		{/if}
 		{#if data.user?.role === 'admin'}
 			<section class="card pad">
 				<h2 class="display h2">Users</h2>
@@ -154,4 +171,8 @@
 	.channels label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; }
 	@media (max-width: 800px) { .channels { grid-template-columns: 1fr; } }
 	.err { color: var(--bad); }
+	.ok { color: var(--good); }
+	.aiform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+	.aiform label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; }
+	@media (max-width: 800px) { .aiform { grid-template-columns: 1fr; } }
 </style>

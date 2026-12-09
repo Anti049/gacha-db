@@ -58,6 +58,23 @@ setInterval(() => {
 	void runner.run('engine');
 }, 10_000);
 
+// ai.queue (Phase 9): new or changed kits mark the rules job due (it skips unchanged kits itself);
+// a version update writes each profile's patch impact. Both are no-ops while AI is off.
+let rulesDue = false;
+subscribers.push({
+	name: 'ai.queue',
+	handle: (e) => {
+		if (e.type === 'character.new' || e.type === 'character.kit') rulesDue = true;
+		if (e.type === 'version.update' && e.payload.version)
+			void runner.run('patch', { version: String(e.payload.version) });
+	},
+});
+setInterval(() => {
+	if (!rulesDue || runner.isRunning('rules')) return;
+	rulesDue = false;
+	void runner.run('rules');
+}, 30_000);
+
 // Phase 7: alerts on Discord, email, push and Home Assistant.
 subscribers.push(notifier(db));
 publishDiscovery(db);

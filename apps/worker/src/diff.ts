@@ -8,6 +8,7 @@ import { emit } from './store';
 /** The event types this module emits (banner.live / banner.ending / event.ending come from Phase 3 timers). */
 export type SyncEvent =
 	| 'character.new'
+	| 'character.kit'
 	| 'character.announced'
 	| 'banner.scheduled'
 	| 'event.new'
@@ -36,6 +37,9 @@ export function emitDiff(
 		switch (kind) {
 			case 'characters':
 				if (!old) out('character.new', { id: rec.id, name: rec.name });
+				// Phase 9: a changed kit (new skills text, a beta kit going live) is re-read for rule proposals.
+				else if (rec.kit && JSON.stringify(rec.kit) !== JSON.stringify(old.kit))
+					out('character.kit', { id: rec.id, name: rec.name });
 				break;
 			case 'announcements':
 				if (!old && rec.kind === 'character')

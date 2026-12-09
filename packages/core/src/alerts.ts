@@ -27,5 +27,13 @@ export const ALERT_TYPES = {
 	'checkin.failed': { label: 'Check-in failed or needs a captcha', channels: ['discord', 'email'] },
 	'account.reauth': { label: 'Account needs sign-in again', channels: ['discord', 'email'] },
 	'source.down': { label: 'Data source broken for 24 h', channels: ['email'] },
+	// Admin alerts (Phase 8.10): sent only to profiles owned by admins (to every profile before sign-in
+	// exists), through the admin Discord webhook when one is set.
+	'admin.source.failed': { label: 'Admin: a source failed 3 runs in a row', channels: ['discord', 'email'] },
+	'admin.source.recovered': { label: 'Admin: a failing source works again', channels: ['discord'] },
+	'admin.data.gap': { label: 'Admin: data is missing', channels: ['discord'] },
+	'admin.manual.superseded': { label: 'Admin: a source replaced a manual entry', channels: ['discord'] },
+	// Phase 9.3: optional, off by default (no channels until you pick some in Settings).
+	'admin.rule.proposed': { label: 'Admin: AI proposed team rules to review', channels: [] },
 } as const satisfies Record<string, { label: string; channels: Channel[] }>;
 export type AlertType = keyof typeof ALERT_TYPES;

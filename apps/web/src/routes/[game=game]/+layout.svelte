@@ -16,7 +16,7 @@
 <svelte:head><title>{title}</title></svelte:head>
 
 <div class="shell">
-	<Rail game={data.game} base={data.base} profiles={data.profiles} profileId={data.profileId} />
+	<Rail game={data.game} base={data.base} profiles={data.profiles} profileId={data.profileId} pendingRules={data.pendingRules} />
 	<main id="main">
 		{#if data.enabled}
 			{@render children()}

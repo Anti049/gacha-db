@@ -7,6 +7,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	// One .env at the repo root serves the web app, the worker and the CLI.
 	envDir: '../..',
+	// Loaded from node_modules at run time instead of bundled: the Anthropic SDK has optional imports
+	// (OpenTelemetry) a bundle cannot resolve, and sharp is a native module.
+	ssr: { external: ['@anthropic-ai/sdk', 'sharp'] },
 	plugins: [
 		tailwindcss(),
 		sveltekit({

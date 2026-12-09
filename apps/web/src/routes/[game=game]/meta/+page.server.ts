@@ -1,10 +1,14 @@
 // Meta & Patch: tier moves between the two latest snapshots, the most used teams, your own tier list,
 // and beta rows (only when the profile opted into beta data).
 
+import { cachedPatch } from '@gp/ai';
 import { getDb, t } from '@gp/db';
 import { fail } from '@sveltejs/kit';
 import { desc, eq } from 'drizzle-orm';
+import { requireAdmin } from '#lib/server/admin.ts';
+import { aiOffReason } from '#lib/server/ai.ts';
 import { characterIndex, readSettings, updateSettings } from '#lib/server/cache.ts';
+import { runJob } from '#lib/server/worker.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals, params }) => {
@@ -38,11 +42,21 @@ export const load: PageServerLoad = ({ locals, params }) => {
 		myTiers: (settings.myTiers ?? {}) as Record<string, string>,
 		beta: settings.beta === true,
 		chars: characterIndex(params.game),
+		// Phase 9.7: what the latest version means for this profile, when AI wrote it.
+		ai: aiOffReason() === null,
+		patch: cachedPatch(db, locals.profileId),
+		isAdmin: locals.user?.role === 'admin',
 	};
 };
 
 const TIERS = ['', 'T0', 'T0.5', 'T1', 'T1.5', 'T2', 'T3'];
 export const actions: Actions = {
+	/** Admins can ask for the patch impact again (e.g. after the notice was edited or AI was turned on). */
+	patch: async ({ locals }) => {
+		requireAdmin(locals.user);
+		const r = await runJob('patch', true);
+		return r.ok ? { ok: true } : fail(502, { error: r.status });
+	},
 	myTier: async ({ request, locals }) => {
 		const f = await request.formData();
 		const id = String(f.get('id') ?? '');

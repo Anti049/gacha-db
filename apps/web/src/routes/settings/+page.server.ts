@@ -1,12 +1,14 @@
 // Settings: data sources (health, last run, sync now), beta data, profiles, automation, income sources,
 // and the iCal link. Everything here writes profile settings or profiles; the worker reads them.
 
+import { readAiConfig, usageThisMonth, writeAiConfig } from '@gp/ai';
 import { ALERT_TYPES, type AlertType, CHANNELS, type Channel } from '@gp/core';
 import { getDb, t } from '@gp/db';
 import { open, seal } from '@gp/db/secrets';
 import { ZZZ_RECURRING } from '@gp/engine';
 import { fail, redirect } from '@sveltejs/kit';
 import { and, desc, eq, like } from 'drizzle-orm';
+import { aiOffReason } from '#lib/server/ai.ts';
 import { createUser } from '#lib/server/auth.ts';
 import { readSettings, updateSettings } from '#lib/server/cache.ts';
 import { runJob } from '#lib/server/worker.ts';
@@ -65,17 +67,21 @@ export const load: PageServerLoad = async ({ locals }) => {
 				ZZZ_RECURRING.filter((s) => s.enabledByDefault).map((s) => s.id)) as string[],
 		},
 		recurring: ZZZ_RECURRING,
-		alerts: Object.entries(ALERT_TYPES).map(([type, def]) => {
-			const rule = rules.find((r) => r.eventType === type);
-			return {
-				type,
-				label: def.label,
-				channels: rule ? (rule.enabled ? (rule.channels as Channel[]) : []) : [...def.channels],
-			};
-		}),
+		// Admin alert types (sources, gaps, reviews) are listed only for admins.
+		alerts: Object.entries(ALERT_TYPES)
+			.filter(([type]) => !type.startsWith('admin.') || locals.user?.role === 'admin')
+			.map(([type, def]) => {
+				const rule = rules.find((r) => r.eventType === type);
+				return {
+					type,
+					label: def.label,
+					channels: rule ? (rule.enabled ? (rule.channels as Channel[]) : []) : [...def.channels],
+				};
+			}),
 		channels: {
 			// The webhook is a secret: show only whether one is set.
 			discord: !!channels.discordWebhook,
+			adminDiscord: !!(channels as { adminDiscordWebhook?: string }).adminDiscordWebhook,
 			email: channels.email ?? '',
 			mqtt: settings.mqtt === true,
 		},
@@ -85,6 +91,17 @@ export const load: PageServerLoad = async ({ locals }) => {
 			.from(t.pushSubscriptions)
 			.where(eq(t.pushSubscriptions.profileId, locals.profileId))
 			.all().length,
+		// Phase 9.2: AI assist settings and this month's usage (admins only).
+		ai:
+			locals.user?.role === 'admin'
+				? {
+						config: readAiConfig(db),
+						usage: usageThisMonth(db),
+						off: aiOffReason(),
+						hasKey: Boolean(process.env.ANTHROPIC_API_KEY),
+						envOllama: process.env.OLLAMA_URL ?? '',
+					}
+				: null,
 	};
 };
 
@@ -123,9 +140,22 @@ export const actions: Actions = {
 			return fail(400, { error: 'That is not a Discord webhook URL' });
 		if (email && !/^[^@\s]+@[^@\s]+$/.test(email))
 			return fail(400, { error: 'That is not an email address' });
-		const current = await readChannels(readSettings(locals.profileId));
+		// Admins can send admin.* alerts (sources, gaps, reviews) to a separate webhook (Phase 8.10).
+		const adminHook = locals.user?.role === 'admin' ? String(f.get('adminDiscordWebhook') ?? '').trim() : '';
+		if (
+			adminHook &&
+			adminHook !== '-' &&
+			!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(adminHook)
+		)
+			return fail(400, { error: 'The admin webhook is not a Discord webhook URL' });
+		const current = (await readChannels(readSettings(locals.profileId))) as {
+			discordWebhook?: string;
+			adminDiscordWebhook?: string;
+		};
+		const keepAdmin = adminHook === '-' ? undefined : adminHook || current.adminDiscordWebhook;
 		const next = {
 			...(webhook === '-' ? {} : { discordWebhook: webhook || current.discordWebhook }),
+			...(keepAdmin ? { adminDiscordWebhook: keepAdmin } : {}),
 			...(email ? { email } : {}),
 		};
 		const sealed = Buffer.from(await seal(next)).toString('base64');
@@ -227,6 +257,30 @@ export const actions: Actions = {
 		redirect(303, request.headers.get('referer') ?? '/');
 	},
 	/** Admins add household members (each gets their own profiles on first sign-in). */
+	/** AI assist provider, models, Ollama URL and monthly token budget (the API key stays in .env). */
+	ai: async ({ request, locals }) => {
+		if (locals.user?.role !== 'admin') return fail(403, { error: 'Admins only' });
+		const f = await request.formData();
+		const provider = String(f.get('provider'));
+		if (!['claude', 'ollama', 'off'].includes(provider)) return fail(400, { error: 'Unknown provider' });
+		const str = (k: string) =>
+			String(f.get(k) ?? '')
+				.trim()
+				.slice(0, 200);
+		const budget = Number(f.get('monthlyTokens'));
+		const url = str('ollamaUrl');
+		if (url && !/^https?:\/\//.test(url))
+			return fail(400, { error: 'The Ollama URL starts with http:// or https://' });
+		writeAiConfig(getDb(), {
+			provider: provider as 'claude' | 'ollama' | 'off',
+			...(str('claudeSmall') ? { claudeSmall: str('claudeSmall') } : {}),
+			...(str('claudeLarge') ? { claudeLarge: str('claudeLarge') } : {}),
+			...(str('ollamaModel') ? { ollamaModel: str('ollamaModel') } : {}),
+			ollamaUrl: url,
+			monthlyTokens: Number.isFinite(budget) && budget >= 0 ? Math.round(budget) : 2_000_000,
+		});
+		return { ok: true };
+	},
 	addUser: async ({ request, locals }) => {
 		if (locals.user?.role !== 'admin') return fail(403, { error: 'Admins only' });
 		const f = await request.formData();

@@ -5,7 +5,13 @@
 	import { GAMES, gameUrl, rootUrl } from '#lib/hosts.ts';
 	import type { GameId } from '@gp/core';
 
-	let { game, base, profiles, profileId }: { game: GameId; base: string; profiles: { id: number; name: string }[]; profileId: number } = $props();
+	let {
+		game,
+		base,
+		profiles,
+		profileId,
+		pendingRules = 0
+	}: { game: GameId; base: string; profiles: { id: number; name: string }[]; profileId: number; pendingRules?: number } = $props();
 	const LINKS = [
 		['', 'Dashboard', '⌂'],
 		['/today', 'Today', '☑'],
@@ -29,7 +35,7 @@
 	<ul>
 		{#each LINKS as [p, label, icon], i (p)}
 			<li class:extra={i >= 5} class:open={more}>
-				<a href="{base}{p}" aria-current={active(p) ? 'page' : undefined}><span aria-hidden="true" class="ico">{icon}</span><span class="txt">{label}</span></a>
+				<a href="{base}{p}" aria-current={active(p) ? 'page' : undefined}><span aria-hidden="true" class="ico">{icon}</span><span class="txt">{label}</span>{#if p === '/team' && pendingRules}<span class="badge" title="{pendingRules} rule proposals to review">{pendingRules}</span>{/if}</a>
 			</li>
 		{/each}
 		<li class="more-btn"><button type="button" onclick={() => (more = !more)} aria-expanded={more}><span aria-hidden="true" class="ico">⋯</span><span class="txt">More</span></button></li>
@@ -58,6 +64,8 @@
 	li a:hover, li button:hover { color: var(--ink); background: var(--surface); }
 	li a[aria-current='page'] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 	.ico { width: 18px; text-align: center; }
+	/* Rule proposals waiting for review (Phase 9.4). */
+	.badge { margin-left: auto; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-size: 0.7rem; font-weight: 700; text-align: center; }
 	.more-btn { display: none; }
 	.foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
 	@media (max-width: 720px) {

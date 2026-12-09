@@ -1,0 +1,19 @@
+{
+	"name": "@gp/ai",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "^1.18.0",
+		"@gp/core": "workspace:*",
+		"@gp/db": "workspace:*",
+		"@gp/engine": "workspace:*",
+		"@gp/server": "workspace:*",
+		"drizzle-orm": "^0.45.4",
+		"zod": "^4.6.7",
+		"@gp/adapter-zzz": "workspace:*"
+	}
+}

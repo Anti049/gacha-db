@@ -23,6 +23,9 @@
 			"path": "packages/adapters/zzz"
 		},
 		{
+			"path": "packages/ai"
+		},
+		{
 			"path": "apps/worker"
 		}
 	]

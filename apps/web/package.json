@@ -32,6 +32,8 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@anthropic-ai/sdk": "^1.18.0",
+		"@gp/ai": "workspace:*",
 		"@gp/core": "workspace:*",
 		"@gp/db": "workspace:*",
 		"@gp/engine": "workspace:*",

@@ -5,6 +5,7 @@ import { getDb, t } from '@gp/db';
 import { teamView } from '@gp/ui/data';
 import { fail } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
+import { aiOffReason, decide, lastDecision, reviewQueue, undoLast } from '#lib/server/ai.ts';
 import { serverReader } from '#lib/server/reader.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -26,6 +27,12 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			.all()
 			.sort((a, b) => a.name.localeCompare(b.name)),
 		initial: (url.searchParams.get('ids') ?? '').split(',').filter(Boolean),
+		// Phase 9: AI panels show only when AI is on; the review queue only for admins.
+		ai: aiOffReason() === null,
+		review:
+			locals.user?.role === 'admin'
+				? { proposals: reviewQueue(params.game), last: lastDecision(params.game) }
+				: null,
 	};
 };
 
@@ -62,6 +69,25 @@ export const actions: Actions = {
 			.set({ assignedTo: value || null })
 			.where(mine(locals.profileId, Number(f.get('id'))))
 			.run();
+		return { ok: true };
+	},
+	// Rule review (Phase 9.4): admin only; decide() and undoLast() check the role again.
+	approveRule: async ({ request, locals }) => {
+		const f = await request.formData();
+		const points = f.get('points');
+		const why = f.get('why');
+		const ok = decide(locals.user, Number(f.get('id')), 'approved', {
+			...(points !== null && points !== '' ? { points: Number(points) } : {}),
+			...(typeof why === 'string' ? { why } : {}),
+		});
+		return ok ? { ok: true } : fail(404, { error: 'That proposal was already decided' });
+	},
+	rejectRule: async ({ request, locals }) => {
+		const ok = decide(locals.user, Number((await request.formData()).get('id')), 'rejected');
+		return ok ? { ok: true } : fail(404, { error: 'That proposal was already decided' });
+	},
+	undoRule: async ({ locals, params }) => {
+		undoLast(locals.user, params.game);
 		return { ok: true };
 	},
 	delete: async ({ request, locals }) => {

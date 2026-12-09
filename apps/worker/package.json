@@ -19,7 +19,8 @@
 		"drizzle-orm": "^0.45.4",
 		"mqtt": "^5.17.0",
 		"nodemailer": "^10.6.5",
-		"web-push": "^4.0.0"
+		"web-push": "^4.0.0",
+		"@gp/ai": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/nodemailer": "^8.0.2",

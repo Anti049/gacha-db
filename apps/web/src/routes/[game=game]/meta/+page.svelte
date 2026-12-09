@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { rootUrl } from '#lib/hosts.ts';
+	import SafeMarkdown from '#lib/ui/ai/SafeMarkdown.svelte';
 	import { Icon } from '@gp/ui';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -10,6 +11,19 @@
 </script>
 
 <h1 class="display">Meta &amp; Patch</h1>
+{#if data.ai || data.patch}
+	<section class="card pad">
+		<div class="row">
+			<h2 class="display h2">{data.patch ? `What ${data.patch.version} means for you` : 'Patch impact'} <span class="ai-tag">AI</span></h2>
+			<span class="grow"></span>
+			{#if data.isAdmin && data.ai}<form method="POST" action="?/patch" use:enhance><button class="btn btn-ghost small">{data.patch ? 'Write again' : 'Write it now'}</button></form>{/if}
+		</div>
+		{#if data.patch}
+			<SafeMarkdown text={data.patch.markdown} />
+			<p class="small muted">Written by {data.patch.model} on {new Date(data.patch.createdAt).toLocaleDateString()} · tools used: {data.patch.tools.join(', ') || 'none'}</p>
+		{:else}<p class="muted">Written automatically when the next version is announced.</p>{/if}
+	</section>
+{/if}
 <div class="grid">
 	<section class="card pad">
 		<h2 class="display h2">Tier moves</h2>
@@ -38,6 +52,8 @@
 </section>
 
 <style>
+	.ai-tag { font-family: var(--font-mono, monospace); font-size: 0.7rem; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; vertical-align: middle; }
+	.grow { flex: 1; }
 	h1 { font-size: 2.6rem; margin: 0 0 12px; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; margin-bottom: 12px; }
 	.pad { padding: 16px; display: flex; flex-direction: column; gap: 6px; }

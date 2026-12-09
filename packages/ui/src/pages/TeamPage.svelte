@@ -3,6 +3,7 @@
      unless asked for; saved teams with an endgame assignment. -->
 <script lang="ts">
 	import type { TeamListEntry } from '@gp/core';
+	import type { Snippet } from 'svelte';
 	import type { Action } from 'svelte/action';
 	import Icon from '../components/Icon.svelte';
 	import ScoreBreakdown from '../components/ScoreBreakdown.svelte';
@@ -16,8 +17,21 @@
 		bangboo,
 		base,
 		initial = [],
-		enhance = () => {}
-	}: { v: View; saved: Saved[]; bangboo: { id: string; name: string }[]; base: string; initial?: string[]; enhance?: Action<HTMLFormElement> } = $props();
+		enhance = () => {},
+		teamExtra,
+		after
+	}: {
+		v: View;
+		saved: Saved[];
+		bangboo: { id: string; name: string }[];
+		base: string;
+		initial?: string[];
+		enhance?: Action<HTMLFormElement>;
+		/** Optional extras the host app adds (Phase 9: the AI summary under the live score). */
+		teamExtra?: Snippet<[TeamListEntry]>;
+		/** Optional panels after the builder (Phase 9: rule review, "Ask your roster"). */
+		after?: Snippet;
+	} = $props();
 
 	const byId = $derived(new Map(v.characters.map((c) => [c.id, c])));
 	const name = (id: string) => byId.get(id)?.name ?? id;
@@ -89,6 +103,7 @@
 		{#if live}
 			<div class="total"><span class="display big">{live.total}</span><span class="label">Team score</span></div>
 			<ScoreBreakdown parts={live.parts} />
+			{#if teamExtra}{@render teamExtra(live)}{/if}
 			<div class="row">
 				<button class="btn-ghost btn" type="button" onclick={autoOrder}>Auto-order</button>
 				<form method="POST" action="?/save" use:enhance>
@@ -103,6 +118,8 @@
 		{/if}
 	</div>
 </section>
+
+{#if after}{@render after()}{/if}
 
 <section class="card list">
 	<div class="list-head">

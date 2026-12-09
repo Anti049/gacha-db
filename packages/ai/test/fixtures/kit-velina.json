@@ -1,0 +1,13 @@
+{
+	"id": "1561",
+	"name": "Velina",
+	"role": "Anomaly",
+	"attribute": "Ether",
+	"faction": "Spook Shack",
+	"kit": {
+		"additionalAbility": "When another character in your squad can trigger Disorder through a different Attribute Anomaly: Velina's Disorder DMG increases by 30%.",
+		"skills": [
+			{ "group": "Core Skill", "name": "Core Passive: Lantern Wake", "text": "When an enemy suffers Disorder, Velina restores 10 Energy. Her Ether Anomaly Buildup works well alongside Kafka's Shock." }
+		]
+	}
+}

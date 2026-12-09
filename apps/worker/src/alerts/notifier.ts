@@ -39,6 +39,26 @@ const allProfiles = (db: Db) =>
 		.from(t.profiles)
 		.all()
 		.map((p) => p.id);
+/**
+ * Profiles that hear admin alerts: every profile owned by an admin user, or every profile while no users
+ * exist yet (before anyone has signed in).
+ */
+export function adminProfiles(db: Db): number[] {
+	const admins = db
+		.select({ id: t.users.id })
+		.from(t.users)
+		.where(eq(t.users.role, 'admin'))
+		.all()
+		.map((u) => u.id);
+	if (!db.select({ id: t.users.id }).from(t.users).get()) return allProfiles(db);
+	if (!admins.length) return [];
+	return db
+		.select({ id: t.profiles.id })
+		.from(t.profiles)
+		.where(inArray(t.profiles.ownerUserId, admins))
+		.all()
+		.map((r) => r.id);
+}
 const names = (db: Db, ids: string[]) =>
 	ids.map(
 		(id) =>
@@ -189,6 +209,64 @@ export function route(db: Db, e: DomainEvent): Routed[] {
 				'Sign in to HoYoLAB again',
 				`Your ${p.game} account ${p.uid} was signed out. Link it again on the Accounts page.`,
 				{ url: `${base()}/accounts` },
+			);
+			break;
+		// Admin alerts (Phase 8.10 and 9.3): only admins hear about sources, gaps and reviews.
+		case 'source.failed':
+			add(
+				adminProfiles(db),
+				'admin.source.failed',
+				String(p.source),
+				`failed:${p.failures ?? 3}`,
+				`Source failing: ${p.source}`,
+				`Failed ${p.failures ?? 3} runs in a row. Last error: ${p.error ?? 'unknown'}. The app keeps its last good data.`,
+				{ url: `${base()}/admin` },
+			);
+			break;
+		case 'source.recovered':
+			add(
+				adminProfiles(db),
+				'admin.source.recovered',
+				String(p.source),
+				`ok:${at.slice(0, 13)}`,
+				`Source working again: ${p.source}`,
+				'The last run succeeded.',
+				{ url: `${base()}/admin` },
+			);
+			break;
+		case 'data.gap':
+			add(
+				adminProfiles(db),
+				'admin.data.gap',
+				String(p.key),
+				'open',
+				`Missing data: ${p.kind}${p.entityId ? ` ${p.entityId}` : ''}`,
+				String(p.reason ?? ''),
+				{ url: `${base()}/admin` },
+			);
+			break;
+		case 'manual.superseded':
+			add(
+				adminProfiles(db),
+				'admin.manual.superseded',
+				`${p.kind}:${p.entityId}`,
+				`superseded:${at}`,
+				`A source now has ${p.kind} ${p.entityId}`,
+				p.matched
+					? 'Your fallback was retired; the synced values match what you entered.'
+					: 'Your fallback was retired; the synced values differ from what you entered. Check them.',
+				{ url: `${base()}/admin` },
+			);
+			break;
+		case 'rule.proposed':
+			add(
+				adminProfiles(db),
+				'admin.rule.proposed',
+				`${p.characterId}:${at.slice(0, 10)}`,
+				'proposed',
+				`New rule proposals: ${p.name ?? p.characterId}`,
+				`${p.count} proposal(s) to review on the Team Builder.`,
+				{ url: `${base()}/zzz/team` },
 			);
 			break;
 		case 'source.down':

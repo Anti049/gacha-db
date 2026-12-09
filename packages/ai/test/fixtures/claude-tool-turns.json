@@ -1,0 +1,23 @@
+[
+	{
+		"id": "msg_1",
+		"type": "message",
+		"role": "assistant",
+		"model": "claude-sonnet-5-5",
+		"stop_reason": "tool_use",
+		"content": [
+			{ "type": "text", "text": "Let me check your endgame picks." },
+			{ "type": "tool_use", "id": "toolu_1", "name": "endgame_picks", "input": { "mode": "deadly-assault" } }
+		],
+		"usage": { "input_tokens": 900, "output_tokens": 40 }
+	},
+	{
+		"id": "msg_2",
+		"type": "message",
+		"role": "assistant",
+		"model": "claude-sonnet-5-5",
+		"stop_reason": "end_turn",
+		"content": [{ "type": "text", "text": "Your best Deadly Assault set totals 412 [endgame_picks]." }],
+		"usage": { "input_tokens": 1200, "output_tokens": 30 }
+	}
+]
