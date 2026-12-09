@@ -12,6 +12,8 @@ export interface Provenance {
 	fetchedAt: string; // ISO timestamp
 	confidence: Confidence;
 	url?: string;
+	/** Which source set each field, written by the merge step so the next merge knows whom a value came from. */
+	fieldSources?: Record<string, string>;
 }
 
 export interface Character {
@@ -25,7 +27,22 @@ export interface Character {
 	faction?: string;
 	iconUrl?: string;
 	released: boolean; // false for announced-but-unreleased (e.g. Cecilia, Hugie in Dec 2026)
+	kit?: CharacterKit;
 	provenance: Provenance;
+}
+
+/** Official kit details from the wiki. Plain text only; the UI adds highlights. */
+export interface CharacterKit {
+	fullName?: string; // the wiki's full name when it differs ("Severian Lowell")
+	version?: string; // version the character was released in
+	signatureWeapon?: string; // weapon name
+	additionalAbility?: string; // the condition text the team builder parses
+	coreName?: string;
+	skills?: { group: string; name: string; text: string }[];
+	mindscapes?: { name: string; text: string }[];
+	stats?: Record<string, string>; // max-level stats, label → value
+	videos?: { group: string; title: string; url: string; img: string }[];
+	tags?: string[];
 }
 
 export interface Weapon {
@@ -36,6 +53,11 @@ export interface Weapon {
 	role: string;
 	signatureFor?: string; // character id
 	iconUrl?: string;
+	version?: string;
+	effectName?: string;
+	effect?: string; // effect text as the wiki shows it (R1, or all ranks inline)
+	refinements?: string[]; // the same text resolved for R1–R5, when the wiki lists all five values
+	stats?: { label: string; value: string }[]; // max-level stats
 	provenance: Provenance;
 }
 
@@ -122,3 +144,37 @@ export interface Announcement {
 	postedAt: string;
 	provenance: Provenance;
 }
+
+/** A game version's update time; banners whose start reads "after the version update" take it as their start. */
+export interface GameVersion {
+	game: GameId;
+	version: string;
+	updateAt: string; // ISO, UTC
+	provenance: Provenance;
+}
+
+/** Wiki items the Database page lists besides characters and weapons. */
+export type CatalogKind = 'disc' | 'bangboo' | 'material' | 'enemy';
+export interface CatalogItem {
+	game: GameId;
+	kind: CatalogKind;
+	id: string;
+	name: string;
+	rarity?: string;
+	iconUrl?: string;
+	/** Kind-specific fields: disc {twoPiece, fourPiece}, bangboo {skills}, material {obtain}. */
+	data: Record<string, unknown>;
+	provenance: Provenance;
+}
+
+/** Community build recommendation for one character: item names and counts only, never prose. */
+export interface Build {
+	game: GameId;
+	characterId: string;
+	weapons: string[]; // best first
+	discSets: { four?: string; two?: string[] };
+	materials: { name: string; count: number }[]; // full build (level 60, skills, core)
+	provenance: Provenance;
+}
+
+export * from './adapter';

@@ -1,0 +1,289 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"page": {
+			"id": "1192",
+			"name": "[Lunar] Semiluna",
+			"desc": "A cost-effective choice for newcomers exploring Hollows.",
+			"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/71c983de5a017aa0db8ce31eb34b0b6f_7903427934390292371.png",
+			"header_img_url": "",
+			"modules": [
+				{
+					"name": "Attributes",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "baseInfo",
+							"layout": "",
+							"data": "{\"list\":[{\"key\":\"Name\",\"value\":[\"[Lunar] Semiluna\"],\"id\":\"baseInfo63578\"},{\"key\":\"Version Released\",\"value\":[\"\u003cp\u003e3.2\u003c/p\u003e\"],\"id\":\"baseInfo40875\"},{\"key\":\"Base Stats\",\"value\":[\"Base DEF\"],\"id\":\"baseInfo61784\"},{\"key\":\"Advanced Stats\",\"value\":[\"DEF\"],\"id\":\"baseInfo93031\"},{\"key\":\"W-Engine Effect\",\"value\":[\"\u003cp\u003eFor characters with the \u003cspan style=\\\"color: rgba(255,174,44,1)\\\"\u003eArmorer \u003c/span\u003especialty, the following effects can be triggered:\u003c/p\u003e\"],\"id\":\"baseInfo61869\"}]}",
+							"style": ""
+						},
+						{
+							"component_id": "equipment_skill",
+							"layout": "",
+							"data": "{\"skill_name\":\"Default TiKnight's Ritetle\",\"skill_desc\":\"\u003cp\u003eWhen using an \u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003eEX Special Attack\u003c/span\u003e, Basic Attack DMG increases by \u003cspan style=\\\"color: rgb(43, 173, 0)\\\"\u003e18%\u003c/span\u003e/\u003cspan style=\\\"color: rgb(43, 173, 0)\\\"\u003e21%\u003c/span\u003e/\u003cspan style=\\\"color: rgb(43, 173, 0)\\\"\u003e24%\u003c/span\u003e/\u003cspan style=\\\"color: rgb(43, 173, 0)\\\"\u003e27%\u003c/span\u003e/\u003cspan style=\\\"color: rgb(43, 173, 0)\\\"\u003e30%\u003c/span\u003e for 10s. Repeated triggers reset the duration.\u003c/p\u003e\"}",
+							"style": ""
+						}
+					],
+					"id": "24",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Breakthrough",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "ascension",
+							"layout": "",
+							"data": "{\"list\":[{\"key\":\"0\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"-\",\"19\"]},{\"key\":\"DEF\",\"values\":[\"-\",\"12.8%\"]}],\"materials\":[],\"id\":\"ascension84761\"},{\"key\":\"10\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"48\",\"65\"]},{\"key\":\"DEF\",\"values\":[\"12.8%\",\"16.6%\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":7200,\\\"nickname\\\":\\\"Denique\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1196,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png\\\",\\\"amount\\\":2,\\\"nickname\\\":\\\"Componente armero\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"20\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"95\",\"112\"]},{\"key\":\"DEF\",\"values\":[\"16.6%\",\"20.5%\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":16800,\\\"nickname\\\":\\\"Denique\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1197,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\\\",\\\"amount\\\":7,\\\"nickname\\\":\\\"Componente armero potenciado\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"30\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"142\",\"159\"]},{\"key\":\"DEF\",\"values\":[\"20.5%\",\"24.3%\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":36000,\\\"nickname\\\":\\\"Denique\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1197,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\\\",\\\"amount\\\":12,\\\"nickname\\\":\\\"Componente armero potenciado\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"40\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"189\",\"205\"]},{\"key\":\"DEF\",\"values\":[\"24.3%\",\"28.2%\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":60000,\\\"nickname\\\":\\\"Denique\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1198,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\\\",\\\"amount\\\":6,\\\"nickname\\\":\\\"Componente armero especializado\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"50\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"235\",\"252\"]},{\"key\":\"DEF\",\"values\":[\"28.2%\",\"32%\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":120000,\\\"nickname\\\":\\\"Denique\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1198,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\\\",\\\"amount\\\":12,\\\"nickname\\\":\\\"Componente armero especializado\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"60\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"Base DEF\",\"values\":[\"-\",\"282\"]},{\"key\":\"DEF\",\"values\":[\"-\",\"32%\"]}],\"materials\":[]}]}",
+							"style": ""
+						}
+					],
+					"id": "25",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Gallery",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "gallery_character",
+							"layout": "",
+							"data": "{\"pic\":\"\",\"list\":[{\"key\":\"[Lunar] Semiluna\",\"img\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/542f9313a36e0a9ba041f0237f00060b_1149729342041900188.png\",\"imgDesc\":\"\",\"id\":\"gallery_character71685\"},{\"key\":\"Interface Animation\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/24/19629685/a44bc78ab4ea5187258704e24c77af1b_8947943845390827611.gif\",\"imgDesc\":\"\",\"id\":\"gallery_character40056\"},{\"key\":\"W-Engine Animation\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/24/19629685/441c89d0cea242c5ca764afc5cbe6c43_1987851819406947807.gif\",\"imgDesc\":\"\",\"id\":\"gallery_character42292\"}]}",
+							"style": ""
+						}
+					],
+					"id": "26",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Video Collection",
+					"is_poped": false,
+					"components": [{ "component_id": "video_collection", "layout": "", "data": "", "style": "" }],
+					"id": "146",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Additional Information",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "textual_research",
+							"layout": "",
+							"data": "{\"list\":[{\"title\":\"Details\",\"desc\":\"\u003cp\u003eA W-Engine improved upon the first three generations of the \u0026#34;Lunar\u0026#34; series, offering advantages in output power, noise reduction, and energy capacity.\u003cbr\u003eUnfortunately, each individual metric is slightly weaker than its predecessors, making it a precisely balanced \u0026#34;jack-of-all-trades\u0026#34; product that inspires both love and hate.\u003c/p\u003e\",\"audios\":[]}]}\n",
+							"style": ""
+						}
+					],
+					"id": "95",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "27",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "28",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "29",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "147",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				}
+			],
+			"filter_values": {
+				"filter_key_13": {
+					"values": ["Armorer"],
+					"value_types": [
+						{
+							"id": "149",
+							"value": "Armorer",
+							"mi18n_key": "filter_custom_103",
+							"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+							"enum_string": ""
+						}
+					],
+					"key": {
+						"key": "filter_key_13",
+						"text": "Agent Specialty",
+						"values": [],
+						"mi18n_key": "filter_custom_31",
+						"is_multi_select": false,
+						"id": "13",
+						"is_hidden": false,
+						"updated_at": "1743404170"
+					}
+				},
+				"w_engine_rarity": {
+					"values": ["B"],
+					"value_types": [
+						{ "id": "24", "value": "B", "mi18n_key": "filter_custom_46", "icon": "", "enum_string": "b" }
+					],
+					"key": {
+						"key": "w_engine_rarity",
+						"text": "Rank",
+						"values": [],
+						"mi18n_key": "filter_custom_45",
+						"is_multi_select": false,
+						"id": "6",
+						"is_hidden": false,
+						"updated_at": "1715150520"
+					}
+				}
+			},
+			"menu_id": "11",
+			"menu_name": "W-Engines",
+			"version": "1795511528",
+			"langs": [],
+			"template_layout": null,
+			"edit_lock_status": "Unlock",
+			"correct_lock_status": "Unlock",
+			"menus": [],
+			"template_id": "68b509c851b6d37261184640",
+			"ext": {
+				"fe_ext": "",
+				"post_ext": {
+					"post_id": "",
+					"post_user_name": "",
+					"post_time": "0",
+					"post_avatar_url": "",
+					"url": ""
+				},
+				"server_ext": "",
+				"personalized_color": "",
+				"scrolling_text": "",
+				"corner_mark": "None"
+			},
+			"alias_name": "",
+			"lang": "",
+			"beta": false,
+			"page_type": "Default",
+			"menu_style": "w_engine",
+			"status": "Online",
+			"enable_staff_online": false
+		}
+	}
+}

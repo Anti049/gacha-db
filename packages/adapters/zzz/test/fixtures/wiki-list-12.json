@@ -1,0 +1,605 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"list": [
+			{
+				"entry_page_id": "1244",
+				"name": "Monument of the Star",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/2234b899087c700a611290300860ece2_2861559523749609754.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1243",
+				"name": "Bloodwing Nocturne",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/86b5561c4638fd65629f1c6278211865_5728127005619106840.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1177",
+				"name": "Thorned Rose",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/28/c06b0fd130882fb22b422dc29c980734_562194368361393519.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1070",
+				"name": "Notes From the Chained",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/03/23/ee7ad206fe6089cb283ddce94cf13ae2_1035147875814816092.png",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eIce DMG +10%.\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen the equipper triggers \u003cstrong\u003eAbloom\u003c/strong\u003e, their Anomaly Proficiency increases by 48 for 30s; repeated triggers reset the duration. When the equipper triggers a \u003cstrong\u003eFreeze \u003c/strong\u003eeffect, their All-Attribute Anomaly DMG and \u003cstrong\u003eDisorder \u003c/strong\u003eDMG increase by 16% for 30s; repeated triggers reset the duration.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1069",
+				"name": "Bunny in Wonderland",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/03/23/7acf3d7763f83142dae00ec3d72382a6_4137210704565935097.png",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eHP +10%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen the equipper is a Defense character: When the equipper launches an \u003cstrong\u003eEX Special Attack\u003c/strong\u003e or any squad member triggers a \u003cstrong\u003eDefensive Assist\u003c/strong\u003e or \u003cstrong\u003eEvasive Assist\u003c/strong\u003e, all squad members' DMG increases by 6%, stacking up to 3 times, lasting 25s. Stacks decay one at a time, and duration refreshes when gained or decayed. Passive effects of the same name do not stack.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "993",
+				"name": "Shining Aria",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/30/6d165e695769274d3a1ffd9ef9890d13_2947659962052074212.png",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: rgb(254, 67, 126)\"\u003eEther DMG\u003c/span\u003e +10%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen the equipper's Basic Attack hits an enemy, their Anomaly Proficiency increases by 36, lasting 8s. Repeated triggers reset the duration. When any enemy on the field is Stunned, the equipper's DMG increases by 25% for 18s. Repeated triggers reset the duration.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "992",
+				"name": "White Water Ballad",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/30/2467e415780b5f1b5c7ca57b91577dc5_6713105246471323838.png",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: rgb(240, 209, 43)\"\u003ePhysical DMG \u003c/span\u003eby 10%.\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen the equipper is within any \u003cstrong\u003eEther Veil\u003c/strong\u003e, their CRIT Rate increases by 10%. After leaving the \u003cstrong\u003eEther Veil\u003c/strong\u003e, this buff remains for 15s. If the equipper is an \u003cstrong\u003eAttack \u003c/strong\u003echaracter, activating an \u003cstrong\u003eEther Veil\u003c/strong\u003e or extending an \u003cstrong\u003eEther Veil\u003c/strong\u003e's duration increases their CRIT Rate by 10% and ATK by 30% for 10s. Repeated triggers reset the duration.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "914",
+				"name": "Moonlight Lullaby",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/10/02/167256510/dfbd4ae42007e0c57e7656beb4ad5756_8780217968931350558.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eWhen the equipper is a Support character and uses an \u003cstrong\u003eEX Special Attack\u003c/strong\u003e or \u003cstrong\u003eUltimate\u003c/strong\u003e, the DMG dealt by all squad members increases by 18% for 25s.\u003c/p\u003e\u003cp\u003eRepeated triggers reset the duration. Passive effects of the same name do not stack.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eEnergy Regen +20%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "913",
+				"name": "Dawn's Bloom",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/04/98205622/1b2c821ed5493d3eaca50abb0640c8e9_4814866374698943593.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eIncreases Basic Attack DMG by 20%.\u003c/p\u003e\u003cp\u003eWhen equipped by an Attack Character, using an \u003cstrong\u003eEX Special Attack\u003c/strong\u003e or \u003cstrong\u003eUltimate \u003c/strong\u003ewill further increase \u003cstrong\u003eBasic Attack\u003c/strong\u003e DMG by 20% for 25s.\u003c/p\u003e\u003cp\u003eRepeated triggers reset the duration.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eIncreases \u003cstrong\u003eBasic Attack\u003c/strong\u003e DMG by 15%.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "790",
+				"name": "King of the Summit",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/03e35db16c441db2b763b50adcf9d448_1014276643398274270.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eWhen the equipper is a Stun character and uses an \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eEX Special Attack\u003c/span\u003e\u003c/strong\u003e or \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eChain Attack\u003c/span\u003e\u003c/strong\u003e, increases CRIT DMG of all squad members by 15%, and when the equipper's CRIT Rate is more than or equal to 50%, further increases CRIT DMG by 15%, lasting 15s. Repeated triggers reset the duration. Passive effects of the same name do not stack.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eIncreases Daze of attacks by 6%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "789",
+				"name": "Yunkui Tales",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/e3c186b09bc8bbcd036df27f37c93ebc_1652881950707921869.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eWhen using \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eEX Special Attack\u003c/span\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eChain Attack\u003c/span\u003e\u003c/strong\u003e, or \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eUltimate\u003c/span\u003e\u003c/strong\u003e, CRIT Rate increases by 4%, stacking up to 3 times and lasting 15s. Repeated triggers reset the duration. When having 3 stacks of this effect, Sheer DMG increases by 10%.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eHP +10%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "625",
+				"name": "Shadow Harmony",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/03/20/167256510/df1b8e9153a4ca865d0b3efd0109bd06_5324657028554962803.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eUpon hitting an enemy with an Aftershock or Dash Attack, if the DMG dealt aligns with the equipper's attribute, the equipper gains 1 stack of a buff effect, at most once per use of a skill. For each stack, the equipper's ATK increases by 4%, and CRIT Rate increases by 4%. The effect can stack up to 3 times and lasts for 15s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eThe DMG of Aftershocks and Dash Attacks is increased by 15%.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "624",
+				"name": "Phaethon's Melody",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/03/20/167256510/b38ce526744d80bf400e7ff77884edac_5947468527169581813.gif",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eAnomaly Mastery +8%.\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen any squad member uses an EX Special Attack, the equipper's Anomaly Proficiency increases by 45 for 8s. If the character using the EX Special Attack is not the equipper, the equipper's \u003cspan style=\"color: #fe437e\"\u003eEther DMG\u003c/span\u003e is increased by 25%.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "547",
+				"name": "Branch \u0026 Blade Song",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/01/22/167256510/aedbaa2cd626e28e2d70ef0451b64915_4762267513704923291.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eCRIT DMG +16%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen Anomaly Mastery exceeds or equals 115 points, the equipper's CRIT DMG increases by 30%. When any squad member applies \u003cspan style=\"color: #98eff0\"\u003eFreeze\u003c/span\u003e or triggers the \u003cspan style=\"color: #98eff0\"\u003eShatter\u003c/span\u003e effect on an enemy, the equipper's CRIT Rate increases by 12%, lasting 15s.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "546",
+				"name": "Astral Voice",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/01/22/167256510/aa0d06348dcfd19109a63c66c73163fa_4685114499277849246.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eATK +10%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhenever any squad member enters the field using a \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eQuick Assist\u003c/span\u003e\u003c/strong\u003e, all squad members gain 1 stack of \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eAstral\u003c/span\u003e\u003c/strong\u003e, up to a maximum of 3 stacks, and lasting 15s. Repeated triggers reset the duration. Each stack of \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eAstral\u003c/span\u003e\u003c/strong\u003e increases the DMG dealt by the character entering the field using a \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eQuick Assist\u003c/span\u003e\u003c/strong\u003e by 8%. Only one of this effect can be active at a time in the same squad.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "392",
+				"name": "Chaos Jazz",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/c4db29107f72bcd072951ab70046624d_5909400312436892725.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eAnomaly Proficiency +30\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003e\u003cspan style=\"color: #ff5521\"\u003eFire DMG\u003c/span\u003e and \u003cspan style=\"color: #2eb6ff\"\u003eElectric DMG\u003c/span\u003e increases by 15%. While off-field, \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eEX Special Attack\u003c/span\u003e\u003c/strong\u003e and \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eAssist Attack\u003c/span\u003e\u003c/strong\u003e DMG increases by 20%. When switching on-field, this buff continues for 5s, and this continuation effect can trigger once every 7.5s.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "391",
+				"name": "Proto Punk",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/cb7a2f89ad9f169a582ed22857253bb7_4601415075055058390.gif",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eIncreases Shield effect by 15%.\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eWhen any squad member triggers a \u003cstrong\u003e\u003cspan style=\"color: rgb(255, 255, 255)\"\u003eDefensive Assist\u003c/span\u003e\u003c/strong\u003e or \u003cstrong\u003e\u003cspan style=\"color: rgb(255, 255, 255)\"\u003eEvasive Assist\u003c/span\u003e\u003c/strong\u003e, all squad members deal 15% increased DMG, lasting 10s. Passive effects of the same name do not stack.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "137",
+				"name": "Fanged Metal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/ef67c0f5bab288b25087667915e33978_5287986488053111436.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eWhenever a squad member inflicts \u003cspan style=\"color: #f0d12b\"\u003eAssault\u003c/span\u003e on an enemy, the equipper deals 35% additional DMG to the target for 12s.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: #f0d12b\"\u003ePhysical DMG\u003c/span\u003e +10%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "136",
+				"name": "Polar Metal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/a98bb716877a4d2ae51e5b43e2c33935_7769095131909597514.gif",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: #98eff0\"\u003eIce DMG\u003c/span\u003e +10%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eIncrease the DMG of \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eBasic Attack\u003c/span\u003e\u003c/strong\u003e and \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eDash Attack\u003c/span\u003e\u003c/strong\u003e by 20%. When any squad member inflicts \u003cspan style=\"color: #98eff0\"\u003eFreeze\u003c/span\u003e or \u003cspan style=\"color: #98eff0\"\u003eShatter\u003c/span\u003e, this effect increases by an additional 20% for 12s.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "135",
+				"name": "Thunder Metal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/d205ff13ed4efdaefd255e0d35ce84c8_9127759118529396852.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eAs long as an enemy in combat is \u003cspan style=\"color: #2eb6ff\"\u003eShocked\u003c/span\u003e, the equipper's ATK is increased by 28%.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: #2eb6ff\"\u003eElectric DMG\u003c/span\u003e +10%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "134",
+				"name": "Chaotic Metal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/6acf6b038355e69e936c6f4e55fc4c4d_7945369959925830209.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eThe equipper's CRIT DMG increases by 20%. When any character in the squad triggers \u003cspan style=\"color: #fe437e\"\u003eCorruption's\u003c/span\u003e additional DMG, this effect further increases by 5.5% for 8s, stacking up to 6 times. Repeated triggers reset the duration.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: #fe437e\"\u003eEther DMG\u003c/span\u003e +10%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "133",
+				"name": "Inferno Metal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/d2ce9e1ff315ded58ab16ed2cfa84f2a_4044102365688650935.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003e\u003cspan style=\"color: #ff5521\"\u003eFire DMG\u003c/span\u003e +10%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eUpon hitting a \u003cspan style=\"color: #ff5521\"\u003eBurning\u003c/span\u003e enemy, the equipper's CRIT Rate is increased by 28% for 8s.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "132",
+				"name": "Soul Rock",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/ce2b97e1827de13b48d335bb66d31e29_569635907811962340.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eDEF +16%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eUpon receiving an enemy attack and losing HP, the equipper takes 40% less DMG for 2.5s. This effect can trigger once every 15s.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "131",
+				"name": "Hormone Punk",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/b4626613b20d36ff9ffe65066c33c750_5533428923269780855.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eATK +10%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eUpon entering combat or switching in, its user's ATK increases by 25% for 10s. This effect can trigger once every 20s.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "130",
+				"name": "Freedom Blues",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/dacff1d572ed106da8d660a3e8b28093_3263487487240376235.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003eWhen an \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eEX Special Attack\u003c/span\u003e\u003c/strong\u003e hits an enemy, reduce the target's Anomaly Buildup RES to the equipper's Attribute by 20% for 8s. This effect does not stack with others of the same attribute.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eAnomaly Proficiency +30\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "129",
+				"name": "Shockstar Disco",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/807be6a6c4e9394f860951b623bf853c_3961135046918267392.gif",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eImpact +6%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003e\u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eBasic Attacks\u003c/span\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eDash Attacks\u003c/span\u003e\u003c/strong\u003e, and \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eDodge Counters\u003c/span\u003e\u003c/strong\u003e inflict 20% more Daze to the main target.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "128",
+				"name": "Puffer Electro",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/2da2727debb92eea9e6698cc5662605d_8075414670087536637.gif",
+				"display_field": {
+					"four_set_effect": "\u003cp\u003e\u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eUltimate\u003c/span\u003e\u003c/strong\u003e DMG increases by 20%. Launching an \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eUltimate\u003c/span\u003e\u003c/strong\u003e increases the equipper's ATK by 15% for 12s.\u003c/p\u003e",
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003ePEN Ratio +8%\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "127",
+				"name": "Woodpecker Electro",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/26/99550110/d488aa12dd51bfbdb36c35f9b9bb1bd5_8591069711701292667.gif",
+				"display_field": {
+					"two_set_effect": "\u003cp\u003eCRIT Rate +8%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eLanding a critical hit on an enemy with a \u003cstrong\u003e\u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBasic Attack\u003c/span\u003e\u003c/strong\u003e, \u003cstrong\u003e\u003cspan style=\"color: rgb(255, 255, 255)\"\u003eDodge Counter\u003c/span\u003e\u003c/strong\u003e, or \u003cstrong\u003e\u003cspan style=\"color: rgb(255, 255, 255)\"\u003eEX Special Attack\u003c/span\u003e\u003c/strong\u003e increases the equipper's ATK by 9% for 6s. The buff duration for different skills are calculated separately.\u003c/p\u003e",
+					"single_set_effect": ""
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "5",
+				"name": "Swing Jazz",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/12/23/99550110/a3fe70baab62afe89fc2e658e8a93c44_5993773253658341150.gif",
+				"display_field": {
+					"single_set_effect": "",
+					"two_set_effect": "\u003cp\u003eEnergy Regen increases +20%\u003c/p\u003e",
+					"four_set_effect": "\u003cp\u003eLaunching a \u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003eChain Attack\u003c/span\u003e\u003c/strong\u003e or\u003cstrong\u003e\u003cspan style=\"color: #FFFFFF\"\u003e Ultimate\u003c/span\u003e\u003c/strong\u003e increases all squad members' DMG by 15% for 12s. Passive effects of the same name do not stack.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"drivedisc_rarity": {
+						"values": ["S", "A", "B"],
+						"value_types": [
+							{ "id": "35", "value": "S", "mi18n_key": "filter_custom_62", "icon": "", "enum_string": "s" },
+							{ "id": "36", "value": "A", "mi18n_key": "filter_custom_61", "icon": "", "enum_string": "a" },
+							{ "id": "37", "value": "B", "mi18n_key": "filter_custom_60", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			}
+		],
+		"total": "29"
+	}
+}

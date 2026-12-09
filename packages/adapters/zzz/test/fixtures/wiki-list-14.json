@@ -1,0 +1,564 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"list": [
+			{
+				"entry_page_id": "1240",
+				"name": "Doomsday Blade",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/d28fd3c708ef061a53a193a3ee91c199_9014847247317579835.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1239",
+				"name": "Higher Dimensional Data: Tattered Dreamveil",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/a3f7756c1661f87cb2ae7dd2d4c67c60_8299800418352188675.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1200",
+				"name": "Counterfeit Nucleus",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/2394880cddf6634d5426d54f13a12487_1084594580303178960.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1198",
+				"name": "Specialized Armorer Component",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1197",
+				"name": "Reinforced Armorer Component",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1196",
+				"name": "Armorer Component",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1195",
+				"name": "Bladebearer Certification Seal",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/eb1a82a7010c55e3096a275c664ac0a1_3711205590510905091.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1194",
+				"name": "Advanced Armorer Certification Seal",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/c9cd7f09ad15de61cf872a962bbd7adc_3938424588620882007.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1193",
+				"name": "Basic Armorer Certification Seal",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/81f78ca6d4738a8375949c37ba4d8bc3_4262927454248521511.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1014",
+				"name": "Higher Dimensional Data: Bloodstained Miasma Feather",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/04/16/98205622/743d26f03ae37816b123e4447412bdb9_6215118680382672788.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1011",
+				"name": "Resonating Core",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/19/87ce3abea9bcc39b78bb0676ca8564a9_509015408008934249.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "981",
+				"name": "Higher Dimensional Data: Spiked Corruption Core",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/01/13/98205622/d9e067299735d98cbe3d4a6b25b20877_8400819569052869679.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "980",
+				"name": "Clouded Crystalline Substance",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/01/13/98205622/53b44c4d03f7608168a21456e1524191_5029999226608386353.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "78", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "931",
+				"name": "Higher Dimensional Data: Corrupted Dreamsteel",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/09/0618f403da3dcfdd067cfe1ae4418e6d_4148346302029508658.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "930",
+				"name": "Crimson Miasma Spike",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/10/19/98205622/a48f8fd2a6242573d075294228f60d33_1363624828956683017.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "78", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "879",
+				"name": "Higher Dimensional Data: Toxic Edge",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/29/167256510/a36758b429ecc40610fbd7273ee1b18c_2521004784306122169.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "781",
+				"name": "Higher Dimensional Data: Miasmic Elytron",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/b733faec61d589f438cc9c080588efc8_6730342316801410857.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "780",
+				"name": "Exuvia of Refinement",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/248c7d7913d13a58f730b4d4214d5ddf_4570408889811353976.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "78", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["Agent Talent Unlock Materials"],
+						"value_types": [
+							{
+								"id": "108",
+								"value": "Agent Talent Unlock Materials",
+								"mi18n_key": "filter_custom_83",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "779",
+				"name": "Specialized Rupture Component",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/2fe54ae01a23340e266578f4f887e0ab_3920168201493695572.png",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["W-Engine Modification Materials"],
+						"value_types": [
+							{
+								"id": "110",
+								"value": "W-Engine Modification Materials",
+								"mi18n_key": "filter_custom_85",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "778",
+				"name": "Reinforced Rupture Component",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/f8f22b85ff6becb05de9bf2966e39f3c_5315093850304083196.png",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["W-Engine Modification Materials"],
+						"value_types": [
+							{
+								"id": "110",
+								"value": "W-Engine Modification Materials",
+								"mi18n_key": "filter_custom_85",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["B"],
+						"value_types": [
+							{ "id": "80", "value": "B", "mi18n_key": "filter_custom_46", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "777",
+				"name": "Rupture Component",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/b9c844f174b4308651480c76cd77e910_5729749159679348816.png",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["W-Engine Modification Materials"],
+						"value_types": [
+							{
+								"id": "110",
+								"value": "W-Engine Modification Materials",
+								"mi18n_key": "filter_custom_85",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["C"],
+						"value_types": [
+							{ "id": "81", "value": "C", "mi18n_key": "filter_custom_77", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "776",
+				"name": "Arbiter Certification Seal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/3f8c849e92347d296b2bc5801b1da153_7405554932264990123.png",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["Agent Promotion Materials"],
+						"value_types": [
+							{
+								"id": "39",
+								"value": "Agent Promotion Materials",
+								"mi18n_key": "filter_custom_82",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "775",
+				"name": "Advanced Rupture Certification Seal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/0917e78705d1e694a6b1f783dd169f14_1088332161461497307.png",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["Agent Promotion Materials"],
+						"value_types": [
+							{
+								"id": "39",
+								"value": "Agent Promotion Materials",
+								"mi18n_key": "filter_custom_82",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["B"],
+						"value_types": [
+							{ "id": "80", "value": "B", "mi18n_key": "filter_custom_46", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "774",
+				"name": "Basic Rupture Certification Seal",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/9c93ac1b99dd9bc7dfe1a49b916c50d7_752371866208823555.png",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_15": {
+						"values": ["C"],
+						"value_types": [
+							{ "id": "81", "value": "C", "mi18n_key": "filter_custom_77", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					},
+					"filter_key_10": {
+						"values": ["Agent Promotion Materials"],
+						"value_types": [
+							{
+								"id": "39",
+								"value": "Agent Promotion Materials",
+								"mi18n_key": "filter_custom_82",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "623",
+				"name": "Higher Dimensional Data: Mortal Cleave",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/03/21/167256510/77b6615acb56120872e9ac62734f1756_5548799359631132361.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["Agent Promotion Materials"],
+						"value_types": [
+							{
+								"id": "39",
+								"value": "Agent Promotion Materials",
+								"mi18n_key": "filter_custom_82",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "545",
+				"name": "Higher Dimensional Data: Thunderous Dragon",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/17/22cb054ba9fa18b8145daac348883d6c_7778097297833421982.gif",
+				"display_field": {},
+				"filter_values": {
+					"filter_key_10": {
+						"values": ["Agent Promotion Materials"],
+						"value_types": [
+							{
+								"id": "39",
+								"value": "Agent Promotion Materials",
+								"mi18n_key": "filter_custom_82",
+								"icon": "",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"filter_key_15": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "79", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "544",
+				"name": "Sycophant's Refinement",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/17/ec7c2f9f0d7f9f23f5d5682a197d742e_162623931675133086.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "394",
+				"name": "Scarlet Engine",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/25/4ec2d30ad9581d56e498819bff6e05f1_859515348956115661.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "393",
+				"name": "Higher Dimensional Data: Stealth Phantom",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/25/e8e8113749b0e63fd52d099fc953c723_8962634971249733097.gif",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "376",
+				"name": "Molded Plating Agent",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/02/2bd7a968ceeabb2a3c1aa3e9720ffb44_3272458478661223189.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			}
+		],
+		"total": "104"
+	}
+}

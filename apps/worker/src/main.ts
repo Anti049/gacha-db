@@ -1,2 +1,41 @@
-// Worker entry point: runs schedules, sync jobs and the notifier from Phase 3 on.
-console.log('worker up');
+// Worker entry point. Runs migrations, registers every job, catches up on missed runs, then stays alive.
+// The worker writes synced data; the web app (Phase 6) writes only user-owned rows. WAL + busy_timeout
+// lets both share the file.
+import { getDb } from '@gp/db';
+import { migrateDb } from '@gp/db/migrate';
+import { Cron } from 'croner';
+import { missedJobs } from './catchup';
+import { startEventLoop, subscribers } from './events';
+import { startHealthServer } from './health';
+import { jobs } from './jobs';
+import { log } from './log';
+import { JobRunner } from './runner';
+
+const db = getDb();
+migrateDb(db);
+const runner = new JobRunner(db, jobs);
+
+for (const job of jobs) {
+	if (!job.cron) continue;
+	// protect: skip a tick while the previous run is still going.
+	new Cron(job.cron, { name: job.name, protect: true, ...(process.env.TZ ? { timezone: process.env.TZ } : {}) }, async () => {
+		await runner.run(job.name);
+	});
+}
+
+// "ocr" has no schedule of its own: new events from the news job trigger it.
+subscribers.push({
+	name: 'ocr-trigger',
+	handle: (e) => {
+		if (e.type === 'event.new' && !runner.isRunning('ocr')) void runner.run('ocr');
+	}
+});
+
+startEventLoop(db); // drains domain_events every 5 s
+const server = startHealthServer(db, runner);
+log({ msg: 'worker up', port: server.port, jobs: jobs.map((j) => j.name) });
+
+// Catch up one job at a time, after the server is listening so health checks pass meanwhile.
+const missed = missedJobs(db, jobs);
+if (missed.length) log({ msg: 'catch-up', jobs: missed });
+for (const name of missed) await runner.run(name);

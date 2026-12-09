@@ -1,0 +1,2233 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"list": [
+			{
+				"entry_page_id": "1229",
+				"name": "Robin",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/addeffee67edba936baa1a27b2220007_9106634717303182576.png",
+				"display_field": {
+					"attr_level_10": "{\"dynamic\":{}}",
+					"attr_level_1": "{\"dynamic\":{\"type\":\"base_energy_reg\"}}",
+					"attr_level_60": "{\"dynamic\":{}}",
+					"attr_level_50": "{\"dynamic\":{}}",
+					"attr_level_40": "{\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f236dc092175e2743647a6f9ba5461dd_2684123874761730239.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5f5406b11307933bae237d46a78f01ee_8307121271576093655.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c6065a9977f8382a792e91dc03869e15_2797368955912608534.png\"]",
+					"attr_level_30": "{\"dynamic\":{}}",
+					"attr_level_20": "{\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "8",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_3",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/4b33b2be46b732ab987c6b12903bc8c4_6165206938504838110.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike", "Pierce"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							},
+							{
+								"id": "14",
+								"value": "Pierce",
+								"mi18n_key": "filter_custom_10",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/8d73540a22fd463a1f70942fca93ee9b_5768967548377443146.png",
+								"enum_string": "pierce"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1228",
+				"name": "Kafka",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/8a9bf4662588b971e8834f7a053a29bd_1951052881765405853.png",
+				"display_field": {
+					"attr_level_50": "{\"dynamic\":{}}",
+					"attr_level_40": "{\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]",
+					"attr_level_30": "{\"dynamic\":{}}",
+					"attr_level_20": "{\"dynamic\":{}}",
+					"attr_level_10": "{\"dynamic\":{}}",
+					"attr_level_1": "{\"dynamic\":{\"type\":\"base_energy_reg\"}}",
+					"attr_level_60": "{\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "12",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_8",
+								"icon": "\thttps://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/23f0846bd60219d09ab419b831ce2de7_2106359761671844521.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Unknown Realm"],
+						"value_types": [
+							{
+								"id": "152",
+								"value": "Unknown Realm",
+								"mi18n_key": "filter_custom_105",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/f4053a0c525f3fab25a1609563e3b871_6274633818646216001.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1227",
+				"name": "Sunbringer",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/00ec4d70ff0aeddf8aab1041a33377d8_6311602903093627699.gif",
+				"display_field": {
+					"attr_level_50": "{\"dynamic\":{}}",
+					"attr_level_40": "{\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/81f78ca6d4738a8375949c37ba4d8bc3_4262927454248521511.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/c9cd7f09ad15de61cf872a962bbd7adc_3938424588620882007.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/eb1a82a7010c55e3096a275c664ac0a1_3711205590510905091.png\"]",
+					"attr_level_30": "{\"dynamic\":{}}",
+					"attr_level_20": "{\"dynamic\":{}}",
+					"attr_level_10": "{\"dynamic\":{}}",
+					"attr_level_1": "{\"dynamic\":{\"type\":\"base_energy_reg\"}}",
+					"attr_level_60": "{\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_specialties": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "148",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": "armero"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Fire"],
+						"value_types": [
+							{
+								"id": "9",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_4",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+								"enum_string": "fire"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Roscaelifer"],
+						"value_types": [
+							{
+								"id": "153",
+								"value": "Roscaelifer",
+								"mi18n_key": "filter_custom_106",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/171bcecdebdbbc2d0b627fb9b8f15985_7894107602547933447.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1202",
+				"name": "Severian Lowell",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/19/2cec2fcbccf6c48d0f5d1b434a5014a0_4396611614739467481.png",
+				"display_field": {
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,401\",\"base_atk\":\"516\",\"base_def\":\"340\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,115\",\"base_atk\":\"386\",\"base_def\":\"241\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,829\",\"base_atk\":\"255\",\"base_def\":\"141\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"629\",\"base_atk\":\"134\",\"base_def\":\"49\",\"base_imp\":\"94\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"1.2\"}}",
+					"attr_level_60": "{\"base_hp\":\"7,826\",\"base_atk\":\"858\",\"base_def\":\"606\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,972\",\"base_atk\":\"776\",\"base_def\":\"540\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,686\",\"base_atk\":\"646\",\"base_def\":\"441\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Wind"],
+						"value_types": [
+							{
+								"id": "142",
+								"value": "Wind",
+								"mi18n_key": "filter_custom_99",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/07/ca1380b043acf79edd88488daa8f684f_9103230267957946619.png",
+								"enum_string": "wind"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Public Security: Metropolitan Order Division"],
+						"value_types": [
+							{
+								"id": "134",
+								"value": "Public Security: Metropolitan Order Division",
+								"mi18n_key": "filter_custom_96",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/02/13/4d16bf9d4550e4521c33dc690a27709e_7250336648216425794.png",
+								"enum_string": "metropolitan_order_division"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1201",
+				"name": "Phoenix Reffaella",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/21/03e76332f05325fce0ca1edde792507f_7242397893670331759.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4,314\",\"base_atk\":\"479\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,054\",\"base_atk\":\"360\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,793\",\"base_atk\":\"239\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"617\",\"base_atk\":\"126\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,673\",\"base_atk\":\"797\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,836\",\"base_atk\":\"721\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,576\",\"base_atk\":\"600\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]"
+				},
+				"filter_values": {
+					"agent_faction": {
+						"values": ["Krampus Compliance Authority"],
+						"value_types": [
+							{
+								"id": "128",
+								"value": "Krampus Compliance Authority",
+								"mi18n_key": "filter_custom_93",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/36c0ae6242c2013b3184a6fd7ff38362_5585390077567488613.png",
+								"enum_string": "krampus_compliance_authority"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Fire"],
+						"value_types": [
+							{
+								"id": "9",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_4",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+								"enum_string": "fire"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1186",
+				"name": "Roxy Ifrita Pryce",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/69d82d41bf57407c1d18d181d5c8842f_5489981853866788342.png",
+				"display_field": {
+					"attr_level_40": "{\"base_hp\":\"6,110\",\"base_atk\":\"502\",\"base_def\":\"467\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_hp\":\"4,730\",\"base_atk\":\"402\",\"base_def\":\"360\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,350\",\"base_atk\":\"302\",\"base_def\":\"255\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,970\",\"base_atk\":\"201\",\"base_def\":\"149\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/23c79797ed3e364dfef5e196eb860f61_4399773773777481263.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/a2d4493657ff303da71940ba46b03ea6_7661709044224439326.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/d0f8434bb231c28e6d884c9c240ce8e6_8332097865723549952.png\"]",
+					"attr_level_1": "{\"base_hp\":\"683\",\"base_atk\":\"107\",\"base_def\":\"51\",\"base_imp\":\"100\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"1.2\"}}",
+					"attr_level_60": "{\"base_hp\":\"8,418\",\"base_atk\":\"666\",\"base_def\":\"641\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,491\",\"base_atk\":\"603\",\"base_def\":\"572\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_faction": {
+						"values": ["Flint Workshop"],
+						"value_types": [
+							{
+								"id": "150",
+								"value": "Flint Workshop",
+								"mi18n_key": "filter_custom_104",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/14/b27dce222bf49811ff16edd58c432da7_6777937935476534018.png",
+								"enum_string": "flint_workshop"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "4",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a798cde5543596aae302d7fc037df2d5_4111998480888596222.png",
+								"enum_string": "breakthrough"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Wind"],
+						"value_types": [
+							{
+								"id": "142",
+								"value": "Wind",
+								"mi18n_key": "filter_custom_99",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/07/ca1380b043acf79edd88488daa8f684f_9103230267957946619.png",
+								"enum_string": "wind"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1185",
+				"name": "Claret Flint",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/12/327628065/721022d8313d88c5b118e20c869127b0_9088682284252791620.png",
+				"display_field": {
+					"attr_level_50": "{\"base_hp\":\"5,034\",\"base_atk\":\"567\",\"base_def\":\"392\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"4,107\",\"base_atk\":\"473\",\"base_def\":\"319\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_hp\":\"3,178\",\"base_atk\":\"378\",\"base_def\":\"247\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"2,249\",\"base_atk\":\"284\",\"base_def\":\"175\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,321\",\"base_atk\":\"189\",\"base_def\":\"102\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/81f78ca6d4738a8375949c37ba4d8bc3_4262927454248521511.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/c9cd7f09ad15de61cf872a962bbd7adc_3938424588620882007.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/eb1a82a7010c55e3096a275c664ac0a1_3711205590510905091.png\"]",
+					"attr_level_1": "{\"base_hp\":\"454\",\"base_atk\":\"101\",\"base_def\":\"35\",\"base_imp\":\"93\",\"dynamic\":{\"type\":\"base_pen_ratio\",\"value\":\"0%\"}}",
+					"attr_level_60": "{\"base_hp\":\"5,651\",\"base_atk\":\"626\",\"base_def\":\"441\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_faction": {
+						"values": ["Flint Workshop"],
+						"value_types": [
+							{
+								"id": "150",
+								"value": "Flint Workshop",
+								"mi18n_key": "filter_custom_104",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/14/b27dce222bf49811ff16edd58c432da7_6777937935476534018.png",
+								"enum_string": "flint_workshop"
+							}
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "148",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": "armero"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "12",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_8",
+								"icon": "\thttps://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/23f0846bd60219d09ab419b831ce2de7_2106359761671844521.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash", "Strike"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							},
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1113",
+				"name": "Sigrid de L'Azur",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/28/eebf970fae3bbfe7e1700609300f80c5_6738457060287477693.png\n",
+				"display_field": {
+					"attr_level_20": "{\"base_hp\":\"3,099\",\"base_atk\":\"387\",\"base_def\":\"241\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,820\",\"base_atk\":\"257\",\"base_def\":\"141\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]",
+					"attr_level_1": "{\"base_hp\":\"626\",\"base_atk\":\"135\",\"base_def\":\"49\",\"base_imp\":\"93\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"1.2\"}}",
+					"attr_level_60": "{\"base_hp\":\"7,788\",\"base_atk\":\"863\",\"base_def\":\"606\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,938\",\"base_atk\":\"780\",\"base_def\":\"540\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,659\",\"base_atk\":\"650\",\"base_def\":\"441\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_hp\":\"4,379\",\"base_atk\":\"519\",\"base_def\":\"340\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "10",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_5",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a99ef1d28678ab2e82b25099416e2802_8886922862138996075.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Pierce"],
+						"value_types": [
+							{
+								"id": "14",
+								"value": "Pierce",
+								"mi18n_key": "filter_custom_10",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/8d73540a22fd463a1f70942fca93ee9b_5768967548377443146.png",
+								"enum_string": "pierce"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Airspace Patrol Department"],
+						"value_types": [
+							{
+								"id": "144",
+								"value": "Airspace Patrol Department",
+								"mi18n_key": "filter_custom_101",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/22/89cd3a3fad6fec78a0ad5b1d5604ab66_5091524925841026106.png",
+								"enum_string": "airspace_patrol_department"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1112",
+				"name": "Remielle Dan",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/28/0d0cd5b5fc60173dc78d2e4002e3d2b5_1703442180172243134.png",
+				"display_field": {
+					"attr_level_40": "{\"base_hp\":\"5,436\",\"base_atk\":\"567\",\"base_def\":\"436\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_hp\":\"4,208\",\"base_atk\":\"454\",\"base_def\":\"337\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"2,976\",\"base_atk\":\"342\",\"base_def\":\"238\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,749\",\"base_atk\":\"229\",\"base_def\":\"139\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]",
+					"attr_level_1": "{\"base_hp\":\"602\",\"base_atk\":\"124\",\"base_def\":\"48\",\"base_imp\":\"83\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"1.2\"}}",
+					"attr_level_60": "{\"base_hp\":\"7,482\",\"base_atk\":\"748\",\"base_def\":\"600\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,666\",\"base_atk\":\"680\",\"base_def\":\"535\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Covenant of Dayat"],
+						"value_types": [
+							{
+								"id": "143",
+								"value": "Covenant of Dayat",
+								"mi18n_key": "filter_custom_100",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/22/1966124429974329265802bb86cac046_4781179928706718909.png",
+								"enum_string": "covenant_of_dayat"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Lumiflux"],
+						"value_types": [
+							{
+								"id": "147",
+								"value": "Lumiflux",
+								"mi18n_key": "filter_custom_102",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/23/3434f5b56f2731a96cac79a625037150_8140029120562329519.png",
+								"enum_string": "light"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1085",
+				"name": "Norma Hollowell",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/07/77a584948e350cb38bed686895a934d8_1035892473153194484.png",
+				"display_field": { "materials": "[]" },
+				"filter_values": {
+					"agent_faction": {
+						"values": ["External Strategy Department"],
+						"value_types": [
+							{
+								"id": "138",
+								"value": "External Strategy Department",
+								"mi18n_key": "filter_custom_98",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/04/29/68e7a029711d89003907a08bd7248abd_5167992600714159990.png",
+								"enum_string": "foreign_affairs_planning_office"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Fire"],
+						"value_types": [
+							{
+								"id": "9",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_4",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+								"enum_string": "fire"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1084",
+				"name": "Velina Airgid",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/16/d1c0912271a744a242ba3836e3ad7515_6009918991675379943.png",
+				"display_field": {
+					"attr_level_20": "{\"base_hp\":\"3,099\",\"base_atk\":\"360\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,820\",\"base_atk\":\"239\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]",
+					"attr_level_1": "{\"base_hp\":\"626\",\"base_atk\":\"126\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,788\",\"base_atk\":\"797\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,938\",\"base_atk\":\"721\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,659\",\"base_atk\":\"600\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_hp\":\"4,379\",\"base_atk\":\"479\",\"base_def\":\"343\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Wind"],
+						"value_types": [
+							{
+								"id": "142",
+								"value": "Wind",
+								"mi18n_key": "filter_custom_99",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/07/ca1380b043acf79edd88488daa8f684f_9103230267957946619.png",
+								"enum_string": "wind"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["External Strategy Department"],
+						"value_types": [
+							{
+								"id": "138",
+								"value": "External Strategy Department",
+								"mi18n_key": "filter_custom_98",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/04/29/68e7a029711d89003907a08bd7248abd_5167992600714159990.png",
+								"enum_string": "foreign_affairs_planning_office"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1082",
+				"name": "Pyrois",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/16/69723b34e8b9cf4f5b7b98e6dff8d202_2315549761560555071.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4,314\",\"base_atk\":\"510\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,054\",\"base_atk\":\"382\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,793\",\"base_atk\":\"253\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]",
+					"attr_level_1": "{\"base_hp\":\"617\",\"base_atk\":\"133\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,673\",\"base_atk\":\"849\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,836\",\"base_atk\":\"767\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,576\",\"base_atk\":\"639\",\"base_def\":\"444\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Phaethon"],
+						"value_types": [
+							{
+								"id": "136",
+								"value": "Phaethon",
+								"mi18n_key": "filter_custom_97",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/04/28/b325f6dea3e6b239c4faac2f599d92f8_5420731732609792251.png",
+								"enum_string": "phaethon"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "8",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_3",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/4b33b2be46b732ab987c6b12903bc8c4_6165206938504838110.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1073",
+				"name": "Starlight - Billy",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/25/66bde33390ceb352ccdba3182eb78f2c_2857724575942802582.png",
+				"display_field": {
+					"attr_level_20": "{\"base_hp\":\"3,382\",\"base_atk\":\"353\",\"base_def\":\"177\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,986\",\"base_atk\":\"235\",\"base_def\":\"104\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"683\",\"base_atk\":\"124\",\"base_def\":\"36\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8,497\",\"base_atk\":\"784\",\"base_def\":\"445\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,570\",\"base_atk\":\"710\",\"base_def\":\"397\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"6,173\",\"base_atk\":\"591\",\"base_def\":\"323\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/9c93ac1b99dd9bc7dfe1a49b916c50d7_752371866208823555.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/0917e78705d1e694a6b1f783dd169f14_1088332161461497307.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/3f8c849e92347d296b2bc5801b1da153_7405554932264990123.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,778\",\"base_atk\":\"472\",\"base_def\":\"251\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "11",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_7",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/b34f33a07ddfae7bbd014a5e36443ea4_127526883819084638.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Cunning Hares"],
+						"value_types": [
+							{
+								"id": "16",
+								"value": "Cunning Hares",
+								"mi18n_key": "filter_custom_34",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/31645d75c2009b667abc29bfda9c4e0e_3135215487461325630.png",
+								"enum_string": "cunning_hares"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "121",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/c0757d3edb6fe9a706a2d0431def51e6_8085324341880460509.png",
+								"enum_string": "rupture"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1072",
+				"name": "Promeia",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/06/407610f2b368894b3c803bc399dcac3e_1869311111116973024.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4,379\",\"base_atk\":\"479\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,009\",\"base_atk\":\"360\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,820\",\"base_atk\":\"239\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"626\",\"base_atk\":\"126\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,788\",\"base_atk\":\"797\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,938\",\"base_atk\":\"721\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,659\",\"base_atk\":\"600\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]"
+				},
+				"filter_values": {
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Krampus Compliance Authority"],
+						"value_types": [
+							{
+								"id": "128",
+								"value": "Krampus Compliance Authority",
+								"mi18n_key": "filter_custom_93",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/36c0ae6242c2013b3184a6fd7ff38362_5585390077567488613.png",
+								"enum_string": "krampus_compliance_authority"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "10",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_5",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a99ef1d28678ab2e82b25099416e2802_8886922862138996075.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1039",
+				"name": "Cissia",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/04/16/98205622/418ab5f4aacd1e4d2ee2ae006e634b82_6037623770585483857.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4,314\",\"base_atk\":\"519\",\"base_def\":\"340\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"617\",\"base_atk\":\"135\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,793\",\"base_atk\":\"257\",\"base_def\":\"141\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,576\",\"base_atk\":\"650\",\"base_def\":\"441\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,054\",\"base_atk\":\"387\",\"base_def\":\"241\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,673\",\"base_atk\":\"863\",\"base_def\":\"606\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,836\",\"base_atk\":\"780\",\"base_def\":\"540\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]"
+				},
+				"filter_values": {
+					"agent_faction": {
+						"values": ["Public Security: Metropolitan Order Division"],
+						"value_types": [
+							{
+								"id": "134",
+								"value": "Public Security: Metropolitan Order Division",
+								"mi18n_key": "filter_custom_96",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/02/13/4d16bf9d4550e4521c33dc690a27709e_7250336648216425794.png",
+								"enum_string": "metropolitan_order_division"
+							}
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "12",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_8",
+								"icon": "\thttps://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/23f0846bd60219d09ab419b831ce2de7_2106359761671844521.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1038",
+				"name": "Nangong Yu",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/02/13/98205622/d56138a233f0ef0d82fd32131b690560_839676230122995037.png",
+				"display_field": {
+					"attr_level_40": "{\"base_hp\":\"6,084\",\"base_atk\":\"506\",\"base_def\":\"451\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,333\",\"base_atk\":\"303\",\"base_def\":\"248\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8,373\",\"base_atk\":\"671\",\"base_def\":\"622\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,460\",\"base_atk\":\"608\",\"base_def\":\"554\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/23c79797ed3e364dfef5e196eb860f61_4399773773777481263.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/a2d4493657ff303da71940ba46b03ea6_7661709044224439326.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/d0f8434bb231c28e6d884c9c240ce8e6_8332097865723549952.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,708\",\"base_atk\":\"405\",\"base_def\":\"349\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"673\",\"base_atk\":\"107\",\"base_def\":\"50\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,957\",\"base_atk\":\"201\",\"base_def\":\"145\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "8",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_3",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/4b33b2be46b732ab987c6b12903bc8c4_6165206938504838110.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Angels of Delusion"],
+						"value_types": [
+							{
+								"id": "132",
+								"value": "Angels of Delusion",
+								"mi18n_key": "filter_custom_95",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/05/c93defa8bd7240b8ab05dd78db73303d_5494040979777328036.png",
+								"enum_string": "angels_of_delusion"
+							}
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "4",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a798cde5543596aae302d7fc037df2d5_4111998480888596222.png",
+								"enum_string": "breakthrough"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "998",
+				"name": "Aria",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/03/11/98205622/0cbe8be1e94acd93a0acd7e17ccaa463_7277427519249992321.png",
+				"display_field": {
+					"attr_level_50": "{\"base_hp\":\"6,904\",\"base_atk\":\"713\",\"base_def\":\"552\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,358\",\"base_atk\":\"474\",\"base_def\":\"348\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"623\",\"base_atk\":\"124\",\"base_def\":\"50\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,811\",\"base_atk\":\"235\",\"base_def\":\"144\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,630\",\"base_atk\":\"593\",\"base_def\":\"450\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,084\",\"base_atk\":\"355\",\"base_def\":\"246\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,749\",\"base_atk\":\"788\",\"base_def\":\"619\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "8",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_3",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/4b33b2be46b732ab987c6b12903bc8c4_6165206938504838110.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Angels of Delusion"],
+						"value_types": [
+							{
+								"id": "132",
+								"value": "Angels of Delusion",
+								"mi18n_key": "filter_custom_95",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/05/c93defa8bd7240b8ab05dd78db73303d_5494040979777328036.png",
+								"enum_string": "angels_of_delusion"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "995",
+				"name": "Sunna",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/02/13/98205622/fca35fd54bd8fe6704d24f46edb11f4c_8987503635924009836.png",
+				"display_field": {
+					"attr_level_60": "{\"base_hp\":\"8,477\",\"base_atk\":\"675\",\"base_def\":\"600\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,552\",\"base_atk\":\"612\",\"base_def\":\"535\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/69ed7f75f0b803f4f2d77e2077841cd0_2424329342631275705.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4db164430abeab5f7590c70c23114bb2_8015121763135205409.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/a797b1edbc18fd8af6eb2d88afd5cb29_3491349215653496962.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,766\",\"base_atk\":\"408\",\"base_def\":\"337\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"681\",\"base_atk\":\"108\",\"base_def\":\"48\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,981\",\"base_atk\":\"204\",\"base_def\":\"139\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"6,159\",\"base_atk\":\"509\",\"base_def\":\"436\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,374\",\"base_atk\":\"305\",\"base_def\":\"238\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Angels of Delusion"],
+						"value_types": [
+							{
+								"id": "132",
+								"value": "Angels of Delusion",
+								"mi18n_key": "filter_custom_95",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/05/c93defa8bd7240b8ab05dd78db73303d_5494040979777328036.png",
+								"enum_string": "angels_of_delusion"
+							}
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Support"],
+						"value_types": [
+							{
+								"id": "6",
+								"value": "Support",
+								"mi18n_key": "filter_custom_53",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/e1ce1ff7a8c3debf3235b2bbd94bd4c0_2060958246427347333.png",
+								"enum_string": "support"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "11",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_7",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/b34f33a07ddfae7bbd014a5e36443ea4_127526883819084638.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "961",
+				"name": "Ye Shunguang",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/12/21/98205622/567b6d9975cec0cb335c09ead8e7720a_2419621509819474216.png",
+				"display_field": {
+					"attr_level_50": "{\"base_hp\":\"6,836\",\"base_atk\":\"780\",\"base_def\":\"540\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,314\",\"base_atk\":\"519\",\"base_def\":\"340\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"617\",\"base_atk\":\"135\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,793\",\"base_atk\":\"257\",\"base_def\":\"141\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,576\",\"base_atk\":\"650\",\"base_def\":\"441\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,054\",\"base_atk\":\"387\",\"base_def\":\"241\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,673\",\"base_atk\":\"863\",\"base_def\":\"606\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_faction": {
+						"values": ["Yunkui Summit"],
+						"value_types": [
+							{
+								"id": "122",
+								"value": "Yunkui Summit",
+								"mi18n_key": "filter_custom_90",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/d8403daf6d7d07d2fd024651b2ce5cc8_5629357280864609873.png",
+								"enum_string": "yunkui_summit"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Honed Edge"],
+						"value_types": [
+							{
+								"id": "131",
+								"value": "Honed Edge",
+								"mi18n_key": "filter_custom_94",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/19/829a5c02fb05e9e2b62fa85948ce2622_6316062390428861082.png",
+								"enum_string": "honed_edge"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "960",
+				"name": "Zhao",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/12/21/98205622/1340550c86a14e14274ebded5cf4ba3b_8816198011613527824.png",
+				"display_field": {
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f236dc092175e2743647a6f9ba5461dd_2684123874761730239.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5f5406b11307933bae237d46a78f01ee_8307121271576093655.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c6065a9977f8382a792e91dc03869e15_2797368955912608534.png\"]",
+					"attr_level_30": "{\"base_hp\":\"5,126\",\"base_atk\":\"416\",\"base_def\":\"394\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"733\",\"base_atk\":\"110\",\"base_def\":\"56\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"2,131\",\"base_atk\":\"207\",\"base_def\":\"163\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"6,624\",\"base_atk\":\"520\",\"base_def\":\"509\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,629\",\"base_atk\":\"312\",\"base_def\":\"278\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"9,117\",\"base_atk\":\"690\",\"base_def\":\"701\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"8,122\",\"base_atk\":\"625\",\"base_def\":\"626\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "10",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_5",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a99ef1d28678ab2e82b25099416e2802_8886922862138996075.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Krampus Compliance Authority"],
+						"value_types": [
+							{
+								"id": "128",
+								"value": "Krampus Compliance Authority",
+								"mi18n_key": "filter_custom_93",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/36c0ae6242c2013b3184a6fd7ff38362_5585390077567488613.png",
+								"enum_string": "krampus_compliance_authority"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Defense"],
+						"value_types": [
+							{
+								"id": "7",
+								"value": "Defense",
+								"mi18n_key": "filter_custom_54",
+								"icon": "\thttps://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/ba974570d0627f78131b5c09ffb630f2_1224778078231447651.png",
+								"enum_string": "defensive"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "934",
+				"name": "Banyue",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/15/79249c6bb979ef74183b364665e2c9f2_4668793547251365206.png",
+				"display_field": {
+					"attr_level_1": "{\"base_hp\":\"683\",\"base_atk\":\"124\",\"base_def\":\"36\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,986\",\"base_atk\":\"235\",\"base_def\":\"104\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"6,173\",\"base_atk\":\"591\",\"base_def\":\"323\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,382\",\"base_atk\":\"353\",\"base_def\":\"177\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8,497\",\"base_atk\":\"784\",\"base_def\":\"445\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,570\",\"base_atk\":\"710\",\"base_def\":\"397\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/9c93ac1b99dd9bc7dfe1a49b916c50d7_752371866208823555.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/0917e78705d1e694a6b1f783dd169f14_1088332161461497307.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/3f8c849e92347d296b2bc5801b1da153_7405554932264990123.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,778\",\"base_atk\":\"472\",\"base_def\":\"251\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_specialties": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "121",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/c0757d3edb6fe9a706a2d0431def51e6_8085324341880460509.png",
+								"enum_string": "rupture"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Fire"],
+						"value_types": [
+							{
+								"id": "9",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_4",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+								"enum_string": "fire"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Krampus Compliance Authority"],
+						"value_types": [
+							{
+								"id": "128",
+								"value": "Krampus Compliance Authority",
+								"mi18n_key": "filter_custom_93",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/36c0ae6242c2013b3184a6fd7ff38362_5585390077567488613.png",
+								"enum_string": "krampus_compliance_authority"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "932",
+				"name": "Dialyn",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/02/22/59155606/21ee54598e5ea637ef9e8e5eaf348a3b_113085182898010062.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4639\",\"base_atk\":\"412\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"663\",\"base_atk\":\"109\",\"base_def\":\"49\",\"base_imp\":\"110\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"1.2\"}}",
+					"attr_level_10": "{\"base_hp\":\"1928\",\"base_atk\":\"205\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5995\",\"base_atk\":\"515\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,284\",\"base_atk\":\"309\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8250\",\"base_atk\":\"683\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7350\",\"base_atk\":\"618\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/23c79797ed3e364dfef5e196eb860f61_4399773773777481263.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/a2d4493657ff303da71940ba46b03ea6_7661709044224439326.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/d0f8434bb231c28e6d884c9c240ce8e6_8332097865723549952.png\"]"
+				},
+				"filter_values": {
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "4",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a798cde5543596aae302d7fc037df2d5_4111998480888596222.png",
+								"enum_string": "breakthrough"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "11",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_7",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/b34f33a07ddfae7bbd014a5e36443ea4_127526883819084638.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Krampus Compliance Authority"],
+						"value_types": [
+							{
+								"id": "128",
+								"value": "Krampus Compliance Authority",
+								"mi18n_key": "filter_custom_93",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/36c0ae6242c2013b3184a6fd7ff38362_5585390077567488613.png",
+								"enum_string": "krampus_compliance_authority"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "909",
+				"name": "Yidhari",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/30/167256510/6e12b5f5f69717b69173aaeb3991cc27_9086004094844506373.png",
+				"display_field": {
+					"attr_level_40": "{\"base_hp\":\"6,173\",\"base_atk\":\"591\",\"base_def\":\"325\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,382\",\"base_atk\":\"353\",\"base_def\":\"177\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8,497\",\"base_atk\":\"784\",\"base_def\":\"448\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,570\",\"base_atk\":\"710\",\"base_def\":\"399\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/9c93ac1b99dd9bc7dfe1a49b916c50d7_752371866208823555.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/0917e78705d1e694a6b1f783dd169f14_1088332161461497307.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/3f8c849e92347d296b2bc5801b1da153_7405554932264990123.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,778\",\"base_atk\":\"472\",\"base_def\":\"251\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"683\",\"base_atk\":\"124\",\"base_def\":\"36\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,986\",\"base_atk\":\"235\",\"base_def\":\"105\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "10",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_5",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/a99ef1d28678ab2e82b25099416e2802_8886922862138996075.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Spook Shack"],
+						"value_types": [
+							{
+								"id": "126",
+								"value": "Spook Shack",
+								"mi18n_key": "filter_custom_92",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/07/15/199c7c03ea3f0a84ff593d5c3a475d89_402696562446580722.png",
+								"enum_string": "spook_shack"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "121",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/c0757d3edb6fe9a706a2d0431def51e6_8085324341880460509.png",
+								"enum_string": "rupture"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "908",
+				"name": "Komano Manato",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/30/167256510/4a5806a43ea0eeeaab0379a9f66cc3fe_1144062803272780699.png",
+				"display_field": {
+					"attr_level_1": "{\"base_hp\":\"621\",\"base_atk\":\"109\",\"base_def\":\"36\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,805\",\"base_atk\":\"205\",\"base_def\":\"103\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,613\",\"base_atk\":\"513\",\"base_def\":\"322\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,074\",\"base_atk\":\"308\",\"base_def\":\"176\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,724\",\"base_atk\":\"680\",\"base_def\":\"443\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,881\",\"base_atk\":\"616\",\"base_def\":\"395\",\"dynamic\":{}}",
+					"materials": "[\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/9c93ac1b99dd9bc7dfe1a49b916c50d7_752371866208823555.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/0917e78705d1e694a6b1f783dd169f14_1088332161461497307.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/3f8c849e92347d296b2bc5801b1da153_7405554932264990123.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,344\",\"base_atk\":\"410\",\"base_def\":\"249\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "1", "value": "A", "mi18n_key": "filter_custom_41", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "121",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/c0757d3edb6fe9a706a2d0431def51e6_8085324341880460509.png",
+								"enum_string": "rupture"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Fire"],
+						"value_types": [
+							{
+								"id": "9",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_4",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+								"enum_string": "fire"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Spook Shack"],
+						"value_types": [
+							{
+								"id": "126",
+								"value": "Spook Shack",
+								"mi18n_key": "filter_custom_92",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/07/15/199c7c03ea3f0a84ff593d5c3a475d89_402696562446580722.png",
+								"enum_string": "spook_shack"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "907",
+				"name": "Lucia",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/30/167256510/52a136e457486551ff1c13ca87e70748_4258459588883535483.png",
+				"display_field": {
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/69ed7f75f0b803f4f2d77e2077841cd0_2424329342631275705.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4db164430abeab5f7590c70c23114bb2_8015121763135205409.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/a797b1edbc18fd8af6eb2d88afd5cb29_3491349215653496962.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,766\",\"base_atk\":\"412\",\"base_def\":\"334\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"681\",\"base_atk\":\"109\",\"base_def\":\"48\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,981\",\"base_atk\":\"205\",\"base_def\":\"139\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"6,159\",\"base_atk\":\"515\",\"base_def\":\"431\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,374\",\"base_atk\":\"309\",\"base_def\":\"237\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8,477\",\"base_atk\":\"683\",\"base_def\":\"594\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,552\",\"base_atk\":\"618\",\"base_def\":\"529\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Support"],
+						"value_types": [
+							{
+								"id": "6",
+								"value": "Support",
+								"mi18n_key": "filter_custom_53",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/e1ce1ff7a8c3debf3235b2bbd94bd4c0_2060958246427347333.png",
+								"enum_string": "support"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "8",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_3",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/4b33b2be46b732ab987c6b12903bc8c4_6165206938504838110.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Spook Shack"],
+						"value_types": [
+							{
+								"id": "126",
+								"value": "Spook Shack",
+								"mi18n_key": "filter_custom_92",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/07/15/199c7c03ea3f0a84ff593d5c3a475d89_402696562446580722.png",
+								"enum_string": "spook_shack"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "902",
+				"name": "Orphie Magnusson \u0026 \"Magus\"",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/08/23/98205622/7473503f9af622d85b799c76838b9c4b_1727596446556141867.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4,379\",\"base_atk\":\"568\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"626\",\"base_atk\":\"189\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,820\",\"base_atk\":\"310\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,659\",\"base_atk\":\"698\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,099\",\"base_atk\":\"439\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,788\",\"base_atk\":\"909\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6,938\",\"base_atk\":\"828\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]"
+				},
+				"filter_values": {
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Fire"],
+						"value_types": [
+							{
+								"id": "9",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_4",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+								"enum_string": "fire"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash", "Pierce"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							},
+							{
+								"id": "14",
+								"value": "Pierce",
+								"mi18n_key": "filter_custom_10",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/8d73540a22fd463a1f70942fca93ee9b_5768967548377443146.png",
+								"enum_string": "pierce"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Defense Force - Obol Squad"],
+						"value_types": [
+							{
+								"id": "19",
+								"value": "Defense Force - Obol Squad",
+								"mi18n_key": "filter_custom_38",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5d8267a1f12bdb48fb4f8974ab755ffe_464325563450413858.png",
+								"enum_string": "obol_squad"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "901",
+				"name": "Seed",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/04/98205622/47a51ea9f05bd537d1b753de532c38aa_6990039374884142105.png",
+				"display_field": {
+					"attr_level_60": "{\"base_hp\":\"7673\",\"base_atk\":\"854\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"6836\",\"base_atk\":\"773\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/04/47449b9cc8b89a453bd9661122f6171b_5277307156110687389.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6cc1582b87998a232e7fa755b3bd1a4d_7771819376607340364.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/dc1fdc6dafe9395dc04b52b0fd582b50_8652605842310987484.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4314\",\"base_atk\":\"513\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"617\",\"base_atk\":\"134\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1793\",\"base_atk\":\"255\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5576\",\"base_atk\":\"643\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3054\",\"base_atk\":\"384\",\"base_def\":\"244\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_attack_type": {
+						"values": ["Slash", "Strike"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							},
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "3",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/78d407e2839038da13d26ad84b99a6b8_8151225937174652019.png",
+								"enum_string": "attack"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "12",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_8",
+								"icon": "\thttps://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/23f0846bd60219d09ab419b831ce2de7_2106359761671844521.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Defense Force - Obol Squad"],
+						"value_types": [
+							{
+								"id": "19",
+								"value": "Defense Force - Obol Squad",
+								"mi18n_key": "filter_custom_38",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5d8267a1f12bdb48fb4f8974ab755ffe_464325563450413858.png",
+								"enum_string": "obol_squad"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "838",
+				"name": "Alice Thymefield",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/10/98205622/b7397cf4067fe7fac83e020ca498fbb4_7578825757561467819.png",
+				"display_field": {
+					"attr_level_50": "{\"base_hp\":\"6,836\",\"base_atk\":\"728\",\"base_def\":\"540\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/b29b33a5257e2326dc48025a93c9e55a_4899842006690034982.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/51832d367971abd8d7402696a1cd6f9a_1942695034022917500.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4ee7ad12993352862043b1a5dd7bc8c3_4650426539960257671.png\"]",
+					"attr_level_30": "{\"base_hp\":\"4,314\",\"base_atk\":\"485\",\"base_def\":\"340\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"617\",\"base_atk\":\"127\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,793\",\"base_atk\":\"241\",\"base_def\":\"141\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,576\",\"base_atk\":\"607\",\"base_def\":\"441\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,054\",\"base_atk\":\"362\",\"base_def\":\"241\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,673\",\"base_atk\":\"805\",\"base_def\":\"606\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "11",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_7",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/b34f33a07ddfae7bbd014a5e36443ea4_127526883819084638.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Slash"],
+						"value_types": [
+							{
+								"id": "13",
+								"value": "Slash",
+								"mi18n_key": "filter_custom_9",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/333341ebb77e06ae4d2cbd05fae62ffe_7490361135098707504.png",
+								"enum_string": "slash"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Spook Shack"],
+						"value_types": [
+							{
+								"id": "126",
+								"value": "Spook Shack",
+								"mi18n_key": "filter_custom_92",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/07/15/199c7c03ea3f0a84ff593d5c3a475d89_402696562446580722.png",
+								"enum_string": "spook_shack"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "5",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/55982d13c3284d382a9a59ce9f5e5d50_2052082579823154975.png",
+								"enum_string": "anomaly"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "837",
+				"name": "Ukinami Yuzuha",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/10/12/59155606/7a65124559c82ec0fea6dc7747537f44_8917161941957372704.png",
+				"display_field": {
+					"attr_level_30": "{\"base_hp\":\"4,964\",\"base_atk\":\"412\",\"base_def\":\"343\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"710\",\"base_atk\":\"109\",\"base_def\":\"49\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"2,063\",\"base_atk\":\"205\",\"base_def\":\"143\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"6,415\",\"base_atk\":\"515\",\"base_def\":\"444\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,514\",\"base_atk\":\"309\",\"base_def\":\"244\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"8,829\",\"base_atk\":\"683\",\"base_def\":\"612\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,866\",\"base_atk\":\"618\",\"base_def\":\"545\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/69ed7f75f0b803f4f2d77e2077841cd0_2424329342631275705.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/4db164430abeab5f7590c70c23114bb2_8015121763135205409.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/a797b1edbc18fd8af6eb2d88afd5cb29_3491349215653496962.png\"]"
+				},
+				"filter_values": {
+					"agent_stats": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "11",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_7",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/b34f33a07ddfae7bbd014a5e36443ea4_127526883819084638.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"agent_attack_type": {
+						"values": ["Strike"],
+						"value_types": [
+							{
+								"id": "15",
+								"value": "Strike",
+								"mi18n_key": "filter_custom_11",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/5968cd96bfaa65d8d30e6d2275c4fa4e_1934106277785949805.png",
+								"enum_string": "strike"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Spook Shack"],
+						"value_types": [
+							{
+								"id": "126",
+								"value": "Spook Shack",
+								"mi18n_key": "filter_custom_92",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/07/15/199c7c03ea3f0a84ff593d5c3a475d89_402696562446580722.png",
+								"enum_string": "spook_shack"
+							}
+						],
+						"key": null
+					},
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Support"],
+						"value_types": [
+							{
+								"id": "6",
+								"value": "Support",
+								"mi18n_key": "filter_custom_53",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/e1ce1ff7a8c3debf3235b2bbd94bd4c0_2060958246427347333.png",
+								"enum_string": "support"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "752",
+				"name": "Yixuan",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/e6eceb709a7e39e22c09c94ec190fb42_3993513732551662280.png",
+				"display_field": {
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"\",\"\",\"\"]",
+					"attr_level_30": "{\"base_hp\":\"4,502\",\"base_atk\":\"516\",\"base_def\":\"247\",\"dynamic\":{}}",
+					"attr_level_1": "{\"base_hp\":\"673\",\"base_atk\":\"126\",\"base_def\":\"35\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_hp\":\"1,893\",\"base_atk\":\"250\",\"base_def\":\"102\",\"dynamic\":{}}",
+					"attr_level_40": "{\"base_hp\":\"5,806\",\"base_atk\":\"650\",\"base_def\":\"319\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_hp\":\"3,197\",\"base_atk\":\"384\",\"base_def\":\"175\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_hp\":\"7,953\",\"base_atk\":\"872\",\"base_def\":\"441\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_hp\":\"7,111\",\"base_atk\":\"784\",\"base_def\":\"392\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"agent_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"agent_specialties": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "121",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/c0757d3edb6fe9a706a2d0431def51e6_8085324341880460509.png",
+								"enum_string": "rupture"
+							}
+						],
+						"key": null
+					},
+					"agent_stats": {
+						"values": ["Auric Ink"],
+						"value_types": [
+							{
+								"id": "123",
+								"value": "Auric Ink",
+								"mi18n_key": "filter_custom_91",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/28/6f078ae60e8befb6c81a1940b2d2f23e_7885190983294402190.png",
+								"enum_string": "auricink"
+							}
+						],
+						"key": null
+					},
+					"agent_faction": {
+						"values": ["Yunkui Summit"],
+						"value_types": [
+							{
+								"id": "122",
+								"value": "Yunkui Summit",
+								"mi18n_key": "filter_custom_90",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/05/26/d8403daf6d7d07d2fd024651b2ce5cc8_5629357280864609873.png",
+								"enum_string": "yunkui_summit"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			}
+		],
+		"total": "65"
+	}
+}

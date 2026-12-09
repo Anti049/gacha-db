@@ -8,7 +8,8 @@
 			"!services",
 			"!**/*.svelte",
 			"!docs",
-			"!**/*.md"
+			"!**/*.md",
+			"!**/test/fixtures"
 		]
 	},
 	"formatter": {
@@ -29,5 +30,17 @@
 		"enabled": true,
 		"clientKind": "git",
 		"useIgnoreFile": true
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["**/test/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noNonNullAssertion": "off"
+					}
+				}
+			}
+		}
+	]
 }

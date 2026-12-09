@@ -1,7 +1,7 @@
 // Database schema. Synced data (game_*), account data (profile-scoped) and app state live together
 // in one SQLite file under DATA_DIR. Every synced table has a provenance column.
 
-import type { Provenance } from '@gp/core';
+import type { CharacterKit, Provenance } from '@gp/core';
 import { blob, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
 const prov = () => text('provenance', { mode: 'json' }).$type<Provenance>().notNull();
@@ -24,11 +24,8 @@ export const characters = sqliteTable(
 		faction: text('faction'),
 		iconUrl: text('icon_url'),
 		released: integer('released', { mode: 'boolean' }).notNull(),
-		kit: text('kit', { mode: 'json' }).$type<{
-			additionalAbility?: string;
-			skills?: unknown;
-			tags?: string[];
-		}>(),
+		// Official kit details from the wiki (skills, Additional Ability, Mindscapes, stats).
+		kit: text('kit', { mode: 'json' }).$type<CharacterKit>(),
 		provenance: prov(),
 		updatedAt: now(),
 	},
@@ -45,6 +42,12 @@ export const weapons = sqliteTable(
 		role: text('role').notNull(),
 		signatureFor: text('signature_for'),
 		iconUrl: text('icon_url'),
+		// Wiki details (Phase 2.6): effect text, per-refinement text R1–R5 and max-level stats.
+		version: text('version'),
+		effectName: text('effect_name'),
+		effect: text('effect'),
+		refinements: text('refinements', { mode: 'json' }).$type<string[]>(),
+		stats: text('stats', { mode: 'json' }).$type<{ label: string; value: string }[]>(),
 		provenance: prov(),
 		updatedAt: now(),
 	},
@@ -115,16 +118,21 @@ export const tiers = sqliteTable(
 	(t) => [primaryKey({ columns: [t.game, t.characterId, t.asOf] })],
 );
 
-export const teamUsage = sqliteTable('team_usage', {
-	game: text('game').notNull(),
-	mode: text('mode').notNull(),
-	stage: text('stage').notNull(),
-	members: text('members', { mode: 'json' }).$type<string[]>().notNull(), // sorted character ids
-	appearance: real('appearance').notNull(),
-	avgScore: integer('avg_score'),
-	asOf: text('as_of').notNull(),
-	provenance: prov(),
-});
+export const teamUsage = sqliteTable(
+	'team_usage',
+	{
+		game: text('game').notNull(),
+		mode: text('mode').notNull(),
+		stage: text('stage').notNull(),
+		members: text('members', { mode: 'json' }).$type<string[]>().notNull(), // sorted character ids
+		appearance: real('appearance').notNull(),
+		avgScore: integer('avg_score'),
+		asOf: text('as_of').notNull(),
+		provenance: prov(),
+	},
+	// One row per team per stage per stats snapshot, so a re-sync updates instead of duplicating.
+	(t) => [primaryKey({ columns: [t.game, t.mode, t.stage, t.members, t.asOf] })],
+);
 
 export const codes = sqliteTable(
 	'codes',
@@ -134,9 +142,57 @@ export const codes = sqliteTable(
 		rewards: text('rewards').notNull(),
 		firstSeen: text('first_seen').notNull(),
 		expiredAt: text('expired_at'),
+		// Consecutive syncs in which no code source listed this code; two in a row marks it expired.
+		missedRuns: integer('missed_runs').notNull().default(0),
 		provenance: prov(),
 	},
 	(t) => [primaryKey({ columns: [t.game, t.code] })],
+);
+
+// Version update times; banners that start "after the version update" take their start from here.
+export const versions = sqliteTable(
+	'versions',
+	{
+		game: text('game').notNull(),
+		version: text('version').notNull(),
+		updateAt: text('update_at').notNull(),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.version] })],
+);
+
+// Wiki items besides characters and weapons: Drive Disc sets, Bangboo, materials, enemies.
+// One table keyed by kind keeps the Database page's queries uniform; `data` holds kind-specific fields.
+export const catalog = sqliteTable(
+	'catalog',
+	{
+		game: text('game').notNull(),
+		kind: text('kind').notNull(), // disc | bangboo | material | enemy
+		id: text('id').notNull(),
+		name: text('name').notNull(),
+		rarity: text('rarity'),
+		iconUrl: text('icon_url'),
+		data: text('data', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.kind, t.id] })],
+);
+
+// Community build recommendations: item names and counts only.
+export const builds = sqliteTable(
+	'builds',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		weapons: text('weapons', { mode: 'json' }).$type<string[]>().notNull(),
+		discSets: text('disc_sets', { mode: 'json' }).$type<{ four?: string; two?: string[] }>().notNull(),
+		materials: text('materials', { mode: 'json' }).$type<{ name: string; count: number }[]>().notNull(),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId] })],
 );
 
 export const rules = sqliteTable('rules', {
@@ -191,6 +247,9 @@ export const domainEvents = sqliteTable('domain_events', {
 	payload: text('payload', { mode: 'json' }).notNull(),
 	createdAt: text('created_at').notNull(),
 	processedAt: text('processed_at'),
+	// Event-loop retries (Phase 3): a subscriber error bumps attempts; after 5 the event is marked dead.
+	attempts: integer('attempts').notNull().default(0),
+	lastError: text('last_error'),
 });
 
 // ── People and their accounts ──

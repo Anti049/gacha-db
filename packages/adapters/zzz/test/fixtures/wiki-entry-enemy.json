@@ -1,0 +1,214 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"page": {
+			"id": "1234",
+			"name": "Integrated - Girtablullu - Stagnant Aberrant",
+			"desc": "During the combat, Girtablullu - Stagnant Aberrant will activate the Corruptive Barrier multiple times and wield a variety of weapons. During its first activation, it won't be Dazed, so break through and force it into a Stun state as quickly as possible. When the barrier is activated again, it will continuously charge, enhancing its Corruptive Barrier. Keep dealing massive damage to suppress its charge may give you the upper hand.",
+			"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/6d4ecd65bfa01f3e8b753da15fc56357_4591607579560828664.png",
+			"header_img_url": "",
+			"modules": [
+				{
+					"name": "Attributes",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "baseInfo",
+							"layout": "",
+							"data": "{\"list\":[{\"key\":\"Name\",\"value\":[\"Integrated - Girtablullu - Stagnant Aberrant\"]}]}\n",
+							"style": ""
+						}
+					],
+					"id": "36",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Loot",
+					"is_poped": false,
+					"components": [{ "component_id": "drop_material", "layout": "", "data": "", "style": "" }],
+					"id": "37",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Gallery",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "gallery_character",
+							"layout": "",
+							"data": "{\"pic\":\"\",\"list\":[{\"key\":\"Integrated - Girtablullu - Stagnant Aberrant\",\"img\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/c1d93312ebfa0f7815dee9249993f027_4805320278854058391.png\",\"imgDesc\":\"\"}]}\n",
+							"style": ""
+						}
+					],
+					"id": "38",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Video Collection",
+					"is_poped": false,
+					"components": [{ "component_id": "video_collection", "layout": "", "data": "", "style": "" }],
+					"id": "108",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Additional Information",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "textual_research",
+							"layout": "",
+							"data": "{\"list\":[{\"title\":\"Current Intel\",\"desc\":\"A High-Risk simulation unit modeled from real combat data. Through deep reconstruction and overfitting of its original combat logic, certain units have surpassed standard performance limits, presenting an extremely high level of combat threat.\\n\\nA beast standing at the edge of the abyss, its burning desire laid bare, sought to devour the seed of ultimate evil and ascend as the abyss\u0026#39;s chosen Messenger.\\n\\nThe Enchainer larvae known as \u0026#34;Girtablullu\u0026#34; attempted to consume the \u0026#34;Karma Core\u0026#34; within Dracaene Sunbringer, but failed to complete its ascension. The \u0026#34;Stagnant Aberrant\u0026#34; was the result of that failed transformation. Its Ether-Sculpted body could no longer withstand the power of the \u0026#34;Karma Core,\u0026#34; spiraling into uncontrollable mutation. Its grotesque form now lashes out with a malice born from twisted ambition and sheer greed.\\n\\n\u0026#34;You can\u0026#39;t just eat everything you see. It\u0026#39;s not good for you.\u0026#34;\u003cbr\u003e\u003cbr\u003e— An Ethereal ecologist, whose latest research interest is maintaining a balanced diet\",\"audios\":null}]}\n",
+							"style": ""
+						}
+					],
+					"id": "39",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [{ "component_id": "customize", "layout": "", "data": "", "style": "" }],
+					"id": "40",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [{ "component_id": "customize", "layout": "", "data": "", "style": "" }],
+					"id": "41",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [{ "component_id": "customize", "layout": "", "data": "", "style": "" }],
+					"id": "42",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				}
+			],
+			"filter_values": {
+				"enemy_weakness": { "values": [], "value_types": [], "key": null },
+				"enemy_resistance": { "values": [], "value_types": [], "key": null }
+			},
+			"menu_id": "13",
+			"menu_name": "Enemies",
+			"version": "0",
+			"langs": [],
+			"template_layout": null,
+			"edit_lock_status": "Unlock",
+			"correct_lock_status": "Unlock",
+			"menus": [],
+			"template_id": "66f8c5a0c1182e4e739598ce",
+			"ext": {
+				"fe_ext": "",
+				"post_ext": {
+					"post_id": "",
+					"post_user_name": "",
+					"post_time": "0",
+					"post_avatar_url": "",
+					"url": ""
+				},
+				"server_ext": "",
+				"personalized_color": "",
+				"scrolling_text": "",
+				"corner_mark": "None"
+			},
+			"alias_name": "",
+			"lang": "",
+			"beta": false,
+			"page_type": "Default",
+			"menu_style": "enemy",
+			"status": "Online",
+			"enable_staff_online": false
+		}
+	}
+}

@@ -1,0 +1,1120 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"list": [
+			{
+				"entry_page_id": "1238",
+				"name": "Iridescent Starsong",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/9bf876fda88f424ac807fd3a0b83e562_1177136832578166192.png",
+				"display_field": {},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1237",
+				"name": "Dragonfire Mirage",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/03/eb6f7b488b2bead8a70c32d4f0e475fd_2802081423455169351.png",
+				"display_field": {},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1226",
+				"name": "Incarcerating Grip",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/11/09/bdb9af2863d29e7368e4be8c769c1be5_8038824535061574548.png",
+				"display_field": {
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"15.4%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"9.6%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5c4ad5b6f1c1fb6e2084a6c4f86d9378_199025115640696142.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5241db6304c121feda2141ae326bf70a_3184362103749807022.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/e870272323f5403e3e2c927c11c79545_5611387632475354925.png\"]",
+					"equipment_skill": "Sleepless Eternal Night\u003cp\u003eThe equipper's CRIT Rate increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e23%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e26%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e29%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e32%\u003c/span\u003e. When the equipper's \u003cspan style=\"color: rgba(255,255,255,1)\"\u003eBasic Attack\u003c/span\u003e hits an enemy, their ATK increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e13%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e14.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e16%\u003c/span\u003e, and their DMG ignores \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e17.3%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e19.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e21.8%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e24%\u003c/span\u003e of the target's \u003cspan style=\"color: rgba(166,197,253,1)\"\u003eWind RES\u003c/span\u003e for 16s.\u003c/p\u003e",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"18.2%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"12.5%\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"21.1%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"24%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"24%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "48",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/78d407e2839038da13d26ad84b99a6b8_2409576953869346295.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1225",
+				"name": "Candlelit Scheme",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/1b406ae96f8a24085aa78c32edb407b7_8676079867265469541.png",
+				"display_field": {
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"20.8%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"25.6%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"16%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"30.4%\"}}",
+					"equipment_skill": "Moment of Fright\u003cp\u003eWhen using an \u003cspan style=\"color: rgba(255,255,255,1)\"\u003eEX Special Attack\u003c/span\u003e, the equipper's CRIT Rate is increased by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e8%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e9.2%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10.4%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11.6%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e12.8%\u003c/span\u003e for 40s. The equipper deals \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e17.3%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e19.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e21.8%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e24%\u003c/span\u003e more DMG to enemies whose current HP is below 50% of their Max HP.\u003c/p\u003e",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"40%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\"]",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"35.2%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"40%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "23", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "149",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1224",
+				"name": "Plume of Rebirth",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/19/26e73e3b289b19fdc39609f39b8e4e89_3986980882654091712.png",
+				"display_field": {
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"26.4%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/cc480b364cd4a14edb32a461c3288c2a_8627904871926670787.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c42230c34d597029c72bd0b16869e960_512646076671511906.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6f6998fe1fdea9aafcb7c9fcb5fb1553_8438117255271343051.png\"]",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"22.8%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"19.2%\"}}",
+					"equipment_skill": "Hatching Day\u003cp\u003eThe equipper's Anomaly Proficiency increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e90\u003c/span\u003e. When Anomaly DMG dealt by any squad member to an enemy triggers a critical hit, the equipper's \u003cspan style=\"color: rgba(255,85,32,1)\"\u003eFire DMG\u003c/span\u003e increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e40%\u003c/span\u003e for 20s. \u003c/p\u003e\u003cp\u003eRepeated triggers reset the duration.\u003c/p\u003e",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"15.6%\"}}",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"12%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "50",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/55982d13c3284d382a9a59ce9f5e5d50_7976795354363068654.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1209",
+				"name": "Crimson Moon Casket",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/d0b9026b4bd2641c63dcebe0bb53d3ab_3998106390675837827.png",
+				"display_field": {
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"24%\"}}",
+					"equipment_skill": "Sleepless Eternal Night\u003cp\u003eThe equipper's CRIT Rate increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e24%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e26% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e28% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e30% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e32%\u003c/span\u003e. DMG dealt ignores \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e17.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e19.5% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e21.7% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e24 %\u003c/span\u003e of the target's \u003cspan style=\"color: rgb(166, 197, 253)\"\u003eWind RES\u003c/span\u003e. When the equipper uses an \u003cspan style=\"color: rgba(255,255,255,1)\"\u003eEX Special Attack\u003c/span\u003e to deal \u003cspan style=\"color: rgb(166, 197, 253)\"\u003eWind DMG\u003c/span\u003e, Daze dealt increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e16% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e18.4% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20.8% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e23.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e25.6%\u003c/span\u003e, and DMG dealt by all other squad members increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e23% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e26% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e29% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e32%\u003c/span\u003e, for 50s. Repeated triggers reset the duration. Only one instance of the DMG increase effect can exist in the same squad.\u003c/p\u003e",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"38.4%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/fe3d9b3df343190aaa4ca2dbed091abf_663204191702084506.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/62b5480180321b8a3acc1de450257ed7_5289654393386347030.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/076d8c01e0fceff14e934348342b0acc_5068642522965979385.png\"]",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"31.2%\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"52.8%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"45.6%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "49",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a798cde5543596aae302d7fc037df2d5_6696096499966637552.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1192",
+				"name": "[Lunar] Semiluna",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/71c983de5a017aa0db8ce31eb34b0b6f_7903427934390292371.png",
+				"display_field": {
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"12.8%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"32%\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"28.2%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\"]",
+					"equipment_skill": "Default TiKnight's Ritetle\u003cp\u003eWhen using an \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eEX Special Attack\u003c/span\u003e, Basic Attack DMG increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e18%\u003c/span\u003e/\u003cspan style=\"color: rgb(43, 173, 0)\"\u003e21%\u003c/span\u003e/\u003cspan style=\"color: rgb(43, 173, 0)\"\u003e24%\u003c/span\u003e/\u003cspan style=\"color: rgb(43, 173, 0)\"\u003e27%\u003c/span\u003e/\u003cspan style=\"color: rgb(43, 173, 0)\"\u003e30%\u003c/span\u003e for 10s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"20.5%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"32%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"24.3%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"16.6%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["B"],
+						"value_types": [
+							{ "id": "24", "value": "B", "mi18n_key": "filter_custom_46", "icon": "", "enum_string": "b" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "149",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1191",
+				"name": "Catty Luck",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/2c68c678991ac488d13406040a592ac0_752684910477222200.png",
+				"display_field": {
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"20.8%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"16%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"30.4%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\"]",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"40%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"25.6%\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"35.2%\"}}",
+					"equipment_skill": "Default TitlKnight's Ritee\u003cp\u003eDEF increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e8%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e9%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e12%\u003c/span\u003e. When using \u003cspan style=\"color: rgba(255,255,255,1)\"\u003eEX Special Attack\u003c/span\u003e, DEF increases by an additional \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e8%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e9%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e12%\u003c/span\u003e for 40s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"40%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "149",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "23", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1190",
+				"name": "Bloodmarrow Coffer",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/6a2dea1da0c2e91d81cf5404c09c4c37_6328444763173501190.png",
+				"display_field": {
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"15.2%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"20%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"8%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\"]",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"10.4%\"}}",
+					"equipment_skill": "Knight's Rite\u003cp\u003eWhen the equipper's CRIT Rate exceeds \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e100%\u003c/span\u003e, each 1% of CRIT Rate above 100% increases DMG dealt by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e0.48%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e0.56%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e0.64%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e0.72%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e0.8%\u003c/span\u003e, up to a maximum increase of \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e24%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e28%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e32%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e36%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e40%\u003c/span\u003e.\u003c/p\u003e",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"12.8%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"20%\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"17.6%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "149",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "23", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1189",
+				"name": "Crimson Thirst",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/e9605e02014490ccd77fe37d186a3321_2000221660626143366.png",
+				"display_field": {
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"48%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/540c3fe5cd0ace5628ed6ad9dd94a366_7936322303413614757.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/bfb5565935848cd4e47e02873b6da9be_6483126875148070880.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/edfab8816e731c818cec250e31755a3c_8312235824695023527.png\"]",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"42.2%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"48%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"25%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"30.7%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"36.5%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_def\",\"value\":\"19.2%\"}}",
+					"equipment_skill": "Knight's Rite\u003cp\u003eThe equipper's CRIT Rate increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e25%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e27.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e30%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e32.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e35%\u003c/span\u003e, and \u003cspan style=\"color: rgba(46,181,255,1)\"\u003eElectric DMG\u003c/span\u003e increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e17.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e23%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e25%\u003c/span\u003e. When the equipper uses an \u003cspan style=\"color: rgba(255,255,255,1)\"\u003eEX Special Attack\u003c/span\u003e or triggers \u003cspan style=\"color: rgba(255,255,255,1)\"\u003eMaim\u003c/span\u003e, \u003cspan style=\"color: rgba(46,181,255,1)\"\u003eElectric Sharp DMG\u003c/span\u003e dealt increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e13%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e14.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e16%\u003c/span\u003e for 40s. Repeated triggers reset the duration.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Armorer"],
+						"value_types": [
+							{
+								"id": "149",
+								"value": "Armorer",
+								"mi18n_key": "filter_custom_103",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1188",
+				"name": "Knight's Extolment",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/18/beb9c0f5d73b740fd403226248819f4a_8509978474068620298.png",
+				"display_field": {
+					"equipment_skill": "Knight's Rite\u003cp\u003eWhen the equipper's \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBasic Attack\u003c/span\u003e or \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eEX Special Attack\u003c/span\u003e's heavy attack hits an enemy, they gain 1 stack of \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBattle Edge\u003c/span\u003e, increasing CRIT DMG by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e32%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e36.8%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e41.6%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e46.4%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e51.2%\u003c/span\u003e for 25s. \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBattle Edge\u003c/span\u003e can stack up to 2 times, and each skill type can provide up to 1 stack. Repeated triggers refresh the duration of all \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBattle Edge\u003c/span\u003e.\u003cbr\u003eAt 2 stacks of \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBattle Edge\u003c/span\u003e, the equipper gains \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eBonechill\u003c/span\u003e: Their DMG ignores \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e20%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e23%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e26%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e29%\u003c/span\u003e / \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e32%\u003c/span\u003e of the target's \u003cspan style=\"color: rgb(151, 239, 239)\"\u003eIce RES\u003c/span\u003e.\u003c/p\u003e",
+					"attr_level_30": "{\"dynamic\":{}}",
+					"attr_level_10": "{\"dynamic\":{}}",
+					"attr_level_60": "{\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5c4ad5b6f1c1fb6e2084a6c4f86d9378_199025115640696142.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5241db6304c121feda2141ae326bf70a_3184362103749807022.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/e870272323f5403e3e2c927c11c79545_5611387632475354925.png\"]",
+					"attr_level_20": "{\"dynamic\":{}}",
+					"attr_level_40": "{\"dynamic\":{}}",
+					"attr_level_50": "{\"dynamic\":{}}",
+					"attr_level_0": "{\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "48",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/78d407e2839038da13d26ad84b99a6b8_2409576953869346295.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1174",
+				"name": "Ode of Resurrected Wings",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/29/271ad1f8718223b2e7f2f3dceb889026_424376648326416318.png",
+				"display_field": {
+					"equipment_skill": "Paradise Lost\u003cp\u003eIncreases Anomaly Proficiency by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e96\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e105\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e115\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e125\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e135\u003c/span\u003e. When the equipper triggers a \u003cspan style=\"color: rgba(252,169,221,1)\"\u003eRefringe \u003c/span\u003ereaction, they gain \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e20%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e23%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e26%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e29%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e32%\u003c/span\u003e increased Anomaly DMG, and all squad members gain \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e30%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e34.5%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e39%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e43.5%\u003c/span\u003e/\u003cspan style=\"color: rgba(43,173,0,1)\"\u003e48%\u003c/span\u003e increased DMG dealt. Both effects last 30s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"attr_level_40": "{\"base_atk\":\"31.7%\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_atk\":\"36%\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_atk\":\"23%\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_atk\":\"36%\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_atk\":\"18.7%\",\"dynamic\":{}}",
+					"attr_level_0": "{\"base_atk\":\"14.4%\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_atk\":\"27.4%\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/cc480b364cd4a14edb32a461c3288c2a_8627904871926670787.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c42230c34d597029c72bd0b16869e960_512646076671511906.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6f6998fe1fdea9aafcb7c9fcb5fb1553_8438117255271343051.png\"]"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "50",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/55982d13c3284d382a9a59ce9f5e5d50_7976795354363068654.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1106",
+				"name": "Boisterous Echoes",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/24/19629685/9129659d9eb94bb3fbe787fbb180d642_184449794986633632.png",
+				"display_field": {
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"39\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"48\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"66\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"75\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"75\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"57\"}}",
+					"equipment_skill": "Resounding Drum\u003cp\u003eWhen the equipper triggers the \u003cspan style=\"color: rgb(255, 255, 255)\"\u003eVortex\u003c/span\u003e effect, they gain \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e2\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e2.3\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e2.6\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e2.9\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e3.2\u003c/span\u003e Energy. This effect can trigger once every 10s. When attacking enemies afflicted with an Attribute Anomaly, the equipper deals \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e13.2%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e17%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e18.4%\u003c/span\u003e increased DMG.\u003c/p\u003e",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/cc480b364cd4a14edb32a461c3288c2a_8627904871926670787.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c42230c34d597029c72bd0b16869e960_512646076671511906.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6f6998fe1fdea9aafcb7c9fcb5fb1553_8438117255271343051.png\"]",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_pro\",\"value\":\"30\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "23", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "50",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/55982d13c3284d382a9a59ce9f5e5d50_7976795354363068654.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1105",
+				"name": "Sol Exuvia",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/16/cd295c7495bda6f3569e4123edb0b3ca_6601808833878136532.png",
+				"display_field": {
+					"attr_level_40": "{\"base_atk\":\"26.4%\",\"dynamic\":{}}",
+					"attr_level_50": "{\"base_atk\":\"30%\",\"dynamic\":{}}",
+					"attr_level_60": "{\"base_atk\":\"30%\",\"dynamic\":{}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5c4ad5b6f1c1fb6e2084a6c4f86d9378_199025115640696142.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5241db6304c121feda2141ae326bf70a_3184362103749807022.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/e870272323f5403e3e2c927c11c79545_5611387632475354925.png\"]",
+					"equipment_skill": "Eclipse Effect\u003cp\u003eCRIT Rate increases by 20%. When the equipper is Pyrois, using an Ultimate grants the Eclipse effect. When the Eclipse effect is active, DMG dealt by the equipper ignores \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e16% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e17.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e19% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20.5%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e22%\u003c/span\u003e of \u003cspan style=\"color: rgba(254,66,125,1)\"\u003eEther RES\u003c/span\u003e, lasting 45s. Repeated triggers reset the duration. When the equipper enters combat, they gain the Eclipse effect.\u003c/p\u003e",
+					"attr_level_0": "{\"base_atk\":\"12%\",\"dynamic\":{}}",
+					"attr_level_30": "{\"base_atk\":\"22.8%\",\"dynamic\":{}}",
+					"attr_level_20": "{\"base_atk\":\"19.2%\",\"dynamic\":{}}",
+					"attr_level_10": "{\"base_atk\":\"15.6%\",\"dynamic\":{}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "48",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/78d407e2839038da13d26ad84b99a6b8_2409576953869346295.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1104",
+				"name": "Joyau Dore",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/16/46300e97a90161a412f9e1fcd9dded33_5112513643100390394.png",
+				"display_field": {
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/cc480b364cd4a14edb32a461c3288c2a_8627904871926670787.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c42230c34d597029c72bd0b16869e960_512646076671511906.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6f6998fe1fdea9aafcb7c9fcb5fb1553_8438117255271343051.png\"]",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"45.6%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"31.2%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"38.4%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"24%\"}}",
+					"equipment_skill": "Flawless Etiquette\u003cp\u003eThe equipper's Anomaly Proficiency increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e70 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e80 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e90 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e100 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e110\u003c/span\u003e. When the equipper's EX Special Attack deals \u003cspan style=\"color: rgba(166,197,253,1)\"\u003eWind DMG\u003c/span\u003e, the DMG dealt by their \u003cstrong\u003eVortex \u003c/strong\u003eand \u003cspan style=\"color: rgba(166,197,253,1)\"\u003eWindswept \u003c/span\u003eincreases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e7%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e8%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e9%\u003c/span\u003e / \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11%\u003c/span\u003e for 40s, stacking up to 2 times. Repeated triggers reset the duration. This effect can trigger once per skill use. At 2 stacks, all squad members gain \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e60 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e69 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e78 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e87 \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e96\u003c/span\u003e Anomaly Proficiency. Only one instance of this effect can exist in the same squad.\u003c/p\u003e",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"52.8%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "50",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/55982d13c3284d382a9a59ce9f5e5d50_7976795354363068654.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1088",
+				"name": "Starlight Rider Faceplate",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/25/8fba6fca9b4ffacbb9838d5f03f54979_1085789925640683655.png",
+				"display_field": {
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22.8%\"}}",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"equipment_skill": "Knight's Morale\u003cp\u003eIncreases CRIT Rate by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e20%\u003c/span\u003e. When the equipper launches a Special Attack, their \u003cspan style=\"color: rgba(239,208,43,1)\"\u003ePhysical Sheer DMG\u003c/span\u003e increases by 10%, stacking up to 2 times and lasting 30s. Repeated triggers reset the duration.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"15.6%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/b9c844f174b4308651480c76cd77e910_5729749159679348816.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/f8f22b85ff6becb05de9bf2966e39f3c_5315093850304083196.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/2fe54ae01a23340e266578f4f887e0ab_3920168201493695572.png\"]",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"12%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"26.4%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19.2%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "124",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/06/c0757d3edb6fe9a706a2d0431def51e6_7206813413712283171.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1087",
+				"name": "Frostfall Sickle",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/06/8225136d9d3436f3b92211ac1a6635f7_4904353841212928551.png",
+				"display_field": {
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"19.2%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"22.8%\"}}",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"12%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/cc480b364cd4a14edb32a461c3288c2a_8627904871926670787.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c42230c34d597029c72bd0b16869e960_512646076671511906.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6f6998fe1fdea9aafcb7c9fcb5fb1553_8438117255271343051.png\"]",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"equipment_skill": "Terminating Verdict\u003cp\u003eWhen an \u003cspan style=\"color: rgba(151,239,239,1)\"\u003eIce attribute\u003c/span\u003e equipper uses a Special Attack or EX Special Attack, their \u003cspan style=\"color: rgba(151,239,239,1)\"\u003eIce DMG\u003c/span\u003e is increased by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e20%\u003c/span\u003e for 40s, stacking up to 2 times, once per use of a skill. Repeated triggers refresh the duration. At 2 stacks, the equipper's Abloom DMG dealt is increased by an additional \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e35%\u003c/span\u003e.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"26.4%\"}}",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"15.6%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "50",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/55982d13c3284d382a9a59ce9f5e5d50_7976795354363068654.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1078",
+				"name": "Serpentine Seeker",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/04/13/f568435d8661907dda9d6dcc2f236b0e_7200420645611878871.png",
+				"display_field": {
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"24%\"}}",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"45.6%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"52.8%\"}}",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"31.2%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5c4ad5b6f1c1fb6e2084a6c4f86d9378_199025115640696142.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5241db6304c121feda2141ae326bf70a_3184362103749807022.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/e870272323f5403e3e2c927c11c79545_5611387632475354925.png\"]",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}",
+					"equipment_skill": "Bioengineered Venom\u003cp\u003eCRIT Rate increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e25%\u003c/span\u003e. When the equipper consumes at least 20 Energy in a single instance, every 20 Energy consumed grants 3s of a buff: when dealing \u003cspan style=\"color: rgba(46,181,255,1)\"\u003eElectric DMG\u003c/span\u003e, ignore \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e28%\u003c/span\u003e of the target's DEF. Repeated triggers extend the duration, up to a maximum of 30s. When entering combat, gain 10s of this buff. While the equipper is not the active character, the duration no longer decreases.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"38.4%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "48",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/78d407e2839038da13d26ad84b99a6b8_2409576953869346295.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1068",
+				"name": "The Simmering Pot",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/03/25/d486af68e7c3655083310604704d889a_7830640007843564499.png",
+				"display_field": {
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"6%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"9.6%\"}}",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"15%\"}}",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"13.2%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"7.8%\"}}",
+					"equipment_skill": "Red Chili Oil Hot Pot\u003cp\u003eWhen activating an Assist Follow-Up, the equipper's Daze inflicted on the target increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e7.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e8.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e9.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11.5%\u003c/span\u003e, and DMG dealt increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e7.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e8.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e9.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10.2% \u003c/span\u003e/ \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e11.5%\u003c/span\u003e for 30s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/fe3d9b3df343190aaa4ca2dbed091abf_663204191702084506.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/62b5480180321b8a3acc1de450257ed7_5289654393386347030.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/076d8c01e0fceff14e934348342b0acc_5068642522965979385.png\"]",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"11.4%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_imp\",\"value\":\"15%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "49",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a798cde5543596aae302d7fc037df2d5_6696096499966637552.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1067",
+				"name": "Neon Fantasies",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/03/23/539cf1f6f04a758963355009c4fda5fb_404168684771958150.png",
+				"display_field": {
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/fe3d9b3df343190aaa4ca2dbed091abf_663204191702084506.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/62b5480180321b8a3acc1de450257ed7_5289654393386347030.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/076d8c01e0fceff14e934348342b0acc_5068642522965979385.png\"]",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"26.4%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"22.8%\"}}",
+					"equipment_skill": "Disco Demon\u003cp\u003eThe equipper's Anomaly Proficiency increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e90\u003c/span\u003e. When the equipper's EX Special Attack or Basic Attack deals \u003cspan style=\"color: rgba(254,66,125,1)\"\u003eEther DMG\u003c/span\u003e, all squad members' DMG dealt increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e15%\u003c/span\u003e for 40s, stacking up to 2 times. This effect can trigger once per use of a skill and repeated triggers reset the duration. With 2 stacks, the equipper's Anomaly Proficiency increases by an additional \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e60\u003c/span\u003e. Only one instance of this effect can exist in the same squad.\u003c/p\u003e",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"12%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_mas\",\"value\":\"19.2%\"}}",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"15.6%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "49",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a798cde5543596aae302d7fc037df2d5_6696096499966637552.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1047",
+				"name": "Angel in the Shell",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/03/03/23fca300946f6282a8abe30f462371d8_1539672253425020996.png",
+				"display_field": {
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"15.6%\"}}",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"19.2%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"22.8%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"30%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"26.4%\"}}",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_mas\",\"value\":\"12%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/cc480b364cd4a14edb32a461c3288c2a_8627904871926670787.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/c42230c34d597029c72bd0b16869e960_512646076671511906.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/6f6998fe1fdea9aafcb7c9fcb5fb1553_8438117255271343051.png\"]",
+					"equipment_skill": "Energetic Strike\u003cp\u003eIncreases the equipper's Anomaly Proficiency by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e90\u003c/span\u003e. When the equipper is an \u003cspan style=\"color: rgb(254, 66, 125)\"\u003eEther\u003c/span\u003e character, and comes on-field or uses a Special Attack or EX Special Attack, they gain a buff: DMG dealt to enemies afflicted with Attribute Anomalies increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20%\u003c/span\u003e, and all Attribute Anomaly DMG they trigger increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e10%\u003c/span\u003e, lasting 15s. Repeated triggers reset the duration, and the effect is removed when switching off-field.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Anomaly"],
+						"value_types": [
+							{
+								"id": "50",
+								"value": "Anomaly",
+								"mi18n_key": "filter_custom_52",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/55982d13c3284d382a9a59ce9f5e5d50_7976795354363068654.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1015",
+				"name": "Thoughtbop",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/02/05/0af2bbd4bdf40cdc16376868f1ee15d8_5083234823122454066.png",
+				"display_field": {
+					"equipment_skill": "Decibel Monologue\u003cp\u003eWhile not the active character, the equipper's Energy Regen increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e0.6\u003c/span\u003e/s. When the equipper uses an EX Special Attack and deals \u003cspan style=\"color: rgba(239,208,43,1)\"\u003ePhysical DMG\u003c/span\u003e, all squad members gain a buff that increases DMG dealt by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e12.5%\u003c/span\u003e for 40s, stacking up to 2 times. Repeated triggers reset the duration. At 2 stacks, characters gain an additional \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e10%\u003c/span\u003e ATK. Only one instance of this effect can exist in the same squad.\u003c/p\u003e",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"24%\"}}",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"31.2%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"52.8%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"38.4%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"45.6%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/0c47aea2e254d29ca955e00f539077bc_3996395642545801088.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f964aba564bfbee7495c130afb265d08_6200708887940513873.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f84f7953469e33dba56bddce76fbabfd_2043034920238660856.png\"]",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_energy_reg\",\"value\":\"60%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Support"],
+						"value_types": [
+							{
+								"id": "51",
+								"value": "Support",
+								"mi18n_key": "filter_custom_53",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/e1ce1ff7a8c3debf3235b2bbd94bd4c0_600450662271124453.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "984",
+				"name": "Cauldron of Clarity",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/02/26/279344956/63e3f6d2683157401b476fa488808e5d_61505647603565278.png",
+				"display_field": {
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/b9c844f174b4308651480c76cd77e910_5593552974937589740.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/f8f22b85ff6becb05de9bf2966e39f3c_4499808451583861260.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/2fe54ae01a23340e266578f4f887e0ab_5602249874483562835.png\"]",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"25%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"10%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"16%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"25%\"}}",
+					"equipment_skill": "Summoning Arcanum\u003cp\u003eWhen the equipper activates an EX Special Attack, they gain 1 stack of a buff. Each stack increases the equipper's DMG by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e4%\u003c/span\u003e, up to 3 stacks, and lasting 20s. This effect can trigger once every 0.5s, and repeated triggers reset the duration. At 3 stacks, the equipper's CRIT Rate increases by \u003cspan style=\"color: rgba(43,173,0,1)\"\u003e6.5%\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level\u003c/p\u003e",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"13%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "124",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/06/c0757d3edb6fe9a706a2d0431def51e6_7206813413712283171.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "23", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "983",
+				"name": "Half-Sugar Bunny",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/29/61787b38b58776826be6b00d8385f9be_2932158907083210346.png",
+				"display_field": {
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"15.6%\"}}",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"12%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19.2%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22.8%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/b55c3bb4876c335cfc430086ccd6cd85_3329131429451840753.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/a06c03423afb97c92471cfcf34c0016b_6184163444560179374.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/6cd4d8bc7818c11edfa0bf6443bf3cb1_157478168187479398.png\"]",
+					"equipment_skill": "Fragile Sweetness\u003cp\u003eThe equipper's Energy Regen increases by \u003cspan style=\"color: #2bad00\"\u003e0.46\u003c/span\u003e/s. All squad members gain \u003cspan style=\"color: #2bad00\"\u003e10% \u003c/span\u003eATK and \u003cspan style=\"color: #2bad00\"\u003e10% \u003c/span\u003eMax HP. Only one instance of this effect can exist in the same squad. When the equipper activates or extends an Ether Veil, all squad members gain \u003cspan style=\"color: #2bad00\"\u003e30%\u003c/span\u003e CRIT DMG for 60s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"26.4%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "982",
+				"name": "Cloudcleave Radiance",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/29/8cc78156ffeab01bfc9c46bfebb157fa_6177900311028917678.png",
+				"display_field": {
+					"attr_level_10": "{\"base_atk\":\"173\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"25%\"}}",
+					"attr_level_50": "{\"base_atk\":\"665\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"48%\"}}",
+					"equipment_skill": "Jade Soul, Frozen Heart\u003cp\u003eThe equipper's DMG ignores \u003cspan style=\"color: #2bad00\"\u003e20% \u003c/span\u003eof the target's Physical RES. When the equipper activates an Ether Veil, the equipper's DMG increases by \u003cspan style=\"color: #2bad00\"\u003e25%\u003c/span\u003e and CRIT DMG increases by \u003cspan style=\"color: #2bad00\"\u003e25% \u003c/span\u003efor 40s. Repeated triggers reset the duration.\u003c/p\u003e",
+					"attr_level_20": "{\"base_atk\":\"296\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"30.7%\"}}",
+					"attr_level_60": "{\"base_atk\":\"743\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"48%\"}}",
+					"attr_level_40": "{\"base_atk\":\"542\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"42.2%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5c4ad5b6f1c1fb6e2084a6c4f86d9378_199025115640696142.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5241db6304c121feda2141ae326bf70a_3184362103749807022.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/e870272323f5403e3e2c927c11c79545_5611387632475354925.png\"]",
+					"attr_level_30": "{\"base_atk\":\"419\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"36.5%\"}}",
+					"attr_level_0": "{\"base_atk\":\"50\",\"dynamic\":{\"type\":\"base_dmg\",\"value\":\"19.2%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Attack"],
+						"value_types": [
+							{
+								"id": "48",
+								"value": "Attack",
+								"mi18n_key": "filter_custom_50",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/78d407e2839038da13d26ad84b99a6b8_2409576953869346295.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "965",
+				"name": "Wrathful Vajra",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/15/874329a7e72be533f5c96858cabbf1a3_2005609521939481615.png",
+				"display_field": {
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"15.6%\"}}",
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19.2%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"12%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/b9c844f174b4308651480c76cd77e910_5729749159679348816.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/f8f22b85ff6becb05de9bf2966e39f3c_5315093850304083196.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/07/99550110/2fe54ae01a23340e266578f4f887e0ab_3920168201493695572.png\"]",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"26.4%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22.8%\"}}",
+					"equipment_skill": "Purging Karmic Fire\u003cp\u003eCRIT Rate increases by \u003cspan style=\"color: #2bad00\"\u003e20%\u003c/span\u003e. When the equipper launches an EX Special Attack, their \u003cspan style=\"color: #ff5521\"\u003eFire Sheer DMG\u003c/span\u003e increases by \u003cspan style=\"color: #2bad00\"\u003e9%\u003c/span\u003e, stacking up to 2 times and lasting 20s. The duration of each stack is calculated separately.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "124",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/06/c0757d3edb6fe9a706a2d0431def51e6_7206813413712283171.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "964",
+				"name": "Yesterday Calls",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/11/26/f213acba7e16bd918e6f5d4c0c678432_8047080685556807789.png",
+				"display_field": {
+					"attr_level_60": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"24%\"}}",
+					"attr_level_10": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"12.5%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/fe3d9b3df343190aaa4ca2dbed091abf_663204191702084506.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/62b5480180321b8a3acc1de450257ed7_5289654393386347030.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/076d8c01e0fceff14e934348342b0acc_5068642522965979385.png\"]",
+					"attr_level_40": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"21.1%\"}}",
+					"equipment_skill": "24/7\u003cp\u003eWhile off-field, the equipper's Energy Regen increases by 1.5/s. When the equipper deals \u003cspan style=\"color: rgb(240, 209, 43)\"\u003ePhysical DMG\u003c/span\u003e with an \u003cstrong\u003eEX Special Attack\u003c/strong\u003e, the Daze dealt by the equipper's attacks increases by 9% for 10s, stacking up to 3 times. At 3 stacks, all squad members gain 30% additional CRIT DMG for 40s. Repeated triggers reset the duration. Only one instance of this CRIT DMG boost effect can exist in the same squad.  \u003cbr\u003e\u003cbr\u003e*Stats shown are at Base level.\u003cbr\u003e\u003cbr\u003e\u003c/p\u003e",
+					"attr_level_50": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"24%\"}}",
+					"attr_level_30": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"18.2%\"}}",
+					"attr_level_20": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"14.4%\"}}",
+					"attr_level_0": "{\"dynamic\":{\"type\":\"base_rate\",\"value\":\"9.6%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Stun"],
+						"value_types": [
+							{
+								"id": "49",
+								"value": "Stun",
+								"mi18n_key": "filter_custom_51",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a798cde5543596aae302d7fc037df2d5_6696096499966637552.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "937",
+				"name": "Kraken's Cradle",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/11/04/a2a2914e66b4598c3df7a10a053569d9_4577897805180921179.png",
+				"display_field": {
+					"equipment_skill": "Heartfelt Caress\u003cp\u003eWhen the equipper's HP decreases, their \u003cspan style=\"color: rgb(152, 239, 240)\"\u003eIce Sheer DMG\u003c/span\u003e increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e6%\u003c/span\u003e, stacking up to 3 times and lasting 0.5 s. The duration of each stack is calculated separately. This effect can trigger once every 0.5s. When the equipper's HP falls to 50% of Max HP or below, CRIT Rate increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e20%\u003c/span\u003e.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/b9c844f174b4308651480c76cd77e910_5593552974937589740.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/f8f22b85ff6becb05de9bf2966e39f3c_4499808451583861260.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/2fe54ae01a23340e266578f4f887e0ab_5602249874483562835.png\"]",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"15.6%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19.2%\"}}",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"12%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"26.4%\"}}",
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22.8%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "124",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/06/c0757d3edb6fe9a706a2d0431def51e6_7206813413712283171.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "936",
+				"name": "Grill O'Wisp",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/14/07da3f94e491eeeb50491f1d8c0dfdda_7120678420596402422.png",
+				"display_field": {
+					"attr_level_40": "{\"base_atk\":\"455\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22%\"}}",
+					"attr_level_30": "{\"base_atk\":\"352\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19%\"}}",
+					"attr_level_0": "{\"base_atk\":\"42\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"10%\"}}",
+					"attr_level_20": "{\"base_atk\":\"248\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"16%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/b9c844f174b4308651480c76cd77e910_5593552974937589740.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/f8f22b85ff6becb05de9bf2966e39f3c_4499808451583861260.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/04/2fe54ae01a23340e266578f4f887e0ab_5602249874483562835.png\"]",
+					"attr_level_60": "{\"base_atk\":\"624\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"25%\"}}",
+					"attr_level_50": "{\"base_atk\":\"558\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"25%\"}}",
+					"equipment_skill": "Caged Fire\u003cp\u003eThe equipper's \u003cspan style=\"color: rgb(255, 85, 33)\"\u003eFire DMG\u003c/span\u003e increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e. When the equipper's HP decreases, their CRIT Rate increases by \u003cspan style=\"color: rgb(43, 173, 0)\"\u003e15%\u003c/span\u003e for 5s.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*Stats shown are at Base level.\u003c/p\u003e",
+					"attr_level_10": "{\"base_atk\":\"145\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"13%\"}}"
+				},
+				"filter_values": {
+					"w_engine_rarity": {
+						"values": ["A"],
+						"value_types": [
+							{ "id": "23", "value": "A", "mi18n_key": "filter_custom_47", "icon": "", "enum_string": "a" }
+						],
+						"key": null
+					},
+					"filter_key_13": {
+						"values": ["Rupture"],
+						"value_types": [
+							{
+								"id": "124",
+								"value": "Rupture",
+								"mi18n_key": "filter_custom_89",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/06/c0757d3edb6fe9a706a2d0431def51e6_7206813413712283171.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "935",
+				"name": "Dreamlit Hearth",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/14/4ab6ae1bc6a56fb59fc3e666ec6f37a6_8611229957736642529.png",
+				"display_field": {
+					"attr_level_50": "{\"base_atk\":\"638\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_40": "{\"base_atk\":\"520\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"26.4%\"}}",
+					"equipment_skill": "Moontide Epic\u003cp\u003eThe equipper's Energy Regen increases by \u003cspan style=\"color: #2bad00\"\u003e0.4\u003c/span\u003e/s. When the equipper activates Ether Veil or extends its duration, all squad members gain \u003cspan style=\"color: #2bad00\"\u003e25%\u003c/span\u003e increased DMG and \u003cspan style=\"color: #2bad00\"\u003e15%\u003c/span\u003e increased Max HP for 45s. Repeated triggers reset the duration. Only one instance of this effect can exist in the same squad.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e\u003cp\u003e*All stats shown are at Base level.\u003c/p\u003e",
+					"attr_level_30": "{\"base_atk\":\"402\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"22.8%\"}}",
+					"materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/0c47aea2e254d29ca955e00f539077bc_3996395642545801088.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f964aba564bfbee7495c130afb265d08_6200708887940513873.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f84f7953469e33dba56bddce76fbabfd_2043034920238660856.png\"]",
+					"attr_level_10": "{\"base_atk\":\"166\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"15.6%\"}}",
+					"attr_level_60": "{\"base_atk\":\"713\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"30%\"}}",
+					"attr_level_20": "{\"base_atk\":\"284\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"19.2%\"}}",
+					"attr_level_0": "{\"base_atk\":\"48\",\"dynamic\":{\"type\":\"base_hp\",\"value\":\"12%\"}}"
+				},
+				"filter_values": {
+					"filter_key_13": {
+						"values": ["Support"],
+						"value_types": [
+							{
+								"id": "51",
+								"value": "Support",
+								"mi18n_key": "filter_custom_53",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/e1ce1ff7a8c3debf3235b2bbd94bd4c0_600450662271124453.png",
+								"enum_string": ""
+							}
+						],
+						"key": null
+					},
+					"w_engine_rarity": {
+						"values": ["S"],
+						"value_types": [
+							{ "id": "22", "value": "S", "mi18n_key": "filter_custom_48", "icon": "", "enum_string": "s" }
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			}
+		],
+		"total": "104"
+	}
+}

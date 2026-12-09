@@ -1,0 +1,60 @@
+// The worker's small internal HTTP API (port 8788, Docker network only):
+//   GET  /health        → every job with its last status (Docker's healthcheck uses it)
+//   POST /run/:job      → run a job now; needs "authorization: Bearer $WORKER_TOKEN"; ?wait=1 waits for it
+import { type Db, t } from '@gp/db';
+import { desc, like } from 'drizzle-orm';
+import type { JobRunner } from './runner';
+
+/** Latest run per job, from the jobs table. */
+export function jobStatus(db: Db, runner: JobRunner) {
+	const rows = db.select().from(t.jobs).where(like(t.jobs.name, 'job:%')).orderBy(desc(t.jobs.id)).limit(2000).all();
+	return runner.jobs.map((j) => {
+		const last = rows.find((r) => r.name === `job:${j.name}`);
+		const lastOk = rows.find((r) => r.name === `job:${j.name}` && r.status === 'ok');
+		return {
+			name: j.name,
+			cron: j.cron ?? null,
+			running: runner.isRunning(j.name),
+			lastStatus: last?.status ?? null,
+			lastStartedAt: last?.startedAt ?? null,
+			lastFinishedAt: last?.finishedAt ?? null,
+			lastOkAt: lastOk?.finishedAt ?? null,
+			lastError: last?.status === 'error' ? last.error : null
+		};
+	});
+}
+
+/** Constant-time comparison so the token cannot be guessed byte by byte from response times. */
+function sameToken(a: string, b: string) {
+	const x = new TextEncoder().encode(a);
+	const y = new TextEncoder().encode(b);
+	if (x.length !== y.length) return false;
+	let diff = 0;
+	for (let i = 0; i < x.length; i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+	return diff === 0;
+}
+
+export function startHealthServer(db: Db, runner: JobRunner, port = Number(process.env.WORKER_PORT ?? 8788)) {
+	const token = process.env.WORKER_TOKEN ?? '';
+	return Bun.serve({
+		port,
+		async fetch(req) {
+			const url = new URL(req.url);
+			if (req.method === 'GET' && url.pathname === '/health') return Response.json({ ok: true, jobs: jobStatus(db, runner) });
+			const m = url.pathname.match(/^\/run\/([\w-]+)$/);
+			if (req.method === 'POST' && m?.[1]) {
+				// No token configured means the run API is off, not open.
+				if (!token) return Response.json({ error: 'WORKER_TOKEN is not set' }, { status: 503 });
+				const auth = req.headers.get('authorization') ?? '';
+				if (!sameToken(auth, `Bearer ${token}`)) return Response.json({ error: 'unauthorized' }, { status: 401 });
+				const name = m[1];
+				if (!runner.find(name)) return Response.json({ error: `unknown job ${name}` }, { status: 404 });
+				if (runner.isRunning(name)) return Response.json({ job: name, status: 'busy' }, { status: 409 });
+				const run = runner.run(name);
+				if (url.searchParams.get('wait') === '1') return Response.json({ job: name, status: await run });
+				return Response.json({ job: name, status: 'started' }, { status: 202 });
+			}
+			return new Response('not found', { status: 404 });
+		}
+	});
+}

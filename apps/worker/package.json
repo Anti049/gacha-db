@@ -8,10 +8,12 @@
 		"start": "bun src/main.ts"
 	},
 	"dependencies": {
+		"@gp/adapter-zzz": "workspace:*",
 		"@gp/core": "workspace:*",
 		"@gp/db": "workspace:*",
 		"@gp/engine": "workspace:*",
 		"@gp/http": "workspace:*",
-		"@gp/adapter-zzz": "workspace:*"
+		"croner": "^11.1.0",
+		"drizzle-orm": "^0.45.4"
 	}
 }

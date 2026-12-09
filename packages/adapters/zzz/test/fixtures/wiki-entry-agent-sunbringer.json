@@ -1,0 +1,401 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"page": {
+			"id": "1227",
+			"name": "Sunbringer",
+			"desc": "\u003cp\u003e\u003cstrong\u003e\u003cspan style=\"color: rgba(255,255,255,1)\"\u003e\"'Sunbringer'... That name carries the world's hope, and the promise the three of us made while standing side by side.\"\u003c/span\u003e\u003c/strong\u003e\u003cbr\u003e\u003c/p\u003e\u003cp\u003e\"You three better be paying me back for this... Who said anything about Porcelloy!? I'm talking about how you've been hiding secrets all these years, always playing tough and throwing yourselves into danger without telling anyone! Once you've dealt with this crisis, you three better come back in one piece, because I've got a bone to pick with each and every one of you!\"\u003cbr\u003e\u003cspan style=\"color: rgb(180, 156, 115)\"\u003eCLARET\u003c/span\u003e\u003cbr\u003e\u003c/p\u003e\u003cp\u003e\"That's just like her... Always staying silent, keeping the suffering to yourselves and entrusting hope to the future. You're not her, of course, but you are her ideals, her aspirations, and her love... So whenever you need it, feel free to treat me like an old friend. I'd be more than happy to carry that hope to even greater heights.\"\u003cbr\u003e\u003cspan style=\"color: rgb(180, 156, 115)\"\u003eREMIELLE\u003c/span\u003e\u003cbr\u003e\u003c/p\u003e\u003cp\u003e\"Every child of Roscaelifer grows up hearing stories of the Sunbringers. Our trust in them is something that needs no proof. Even if the sky itself were to shatter before our eyes, Roscaelifer will never fall so long as the Sunbringers stand among us.\"\u003c/p\u003e\u003cp\u003e\u003cspan style=\"color: rgb(180, 156, 115)\"\u003eAN ORDINARY CITIZEN OF ROSCAELIFER\u003c/span\u003e\u003cbr\u003e\u003c/p\u003e\u003cp\u003e\"Sunbringer, you've always been different from the Professor. You've always been able to see, haven't you?\"\u003cbr\u003e\u003cspan style=\"color: rgb(180, 156, 115)\"\u003e█ █ █\u003c/span\u003e\u003c/p\u003e",
+			"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/00ec4d70ff0aeddf8aab1041a33377d8_6311602903093627699.gif",
+			"header_img_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/4ae38c935445a566877fdd03f36b64b4_2347974892330259188.gif",
+			"modules": [
+				{
+					"name": "Attributes",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "baseInfo",
+							"layout": "",
+							"data": "{\"list\":[{\"key\":\"Agent Name\",\"value\":[\"\u003cp\u003eSunbringer\u003c/p\u003e\"],\"id\":\"baseInfo95093\"},{\"key\":\"Version Released\",\"value\":[\"\u003cp\u003e3.4\u003c/p\u003e\"],\"id\":\"baseInfo76206\"},{\"key\":\"Gender\",\"value\":[\"\u003cp\u003eFemale\u003c/p\u003e\"],\"id\":\"baseInfo14669\"},{\"key\":\"Faction\",\"value\":[\"$[{\\\"ep_id\\\":1230,\\\"icon\\\":\\\"\\\",\\\"amount\\\":0,\\\"name\\\":\\\"Roscaelifer\\\",\\\"menuId\\\":\\\"faction\\\",\\\"_menuId\\\":\\\"22\\\"}]$\"],\"id\":\"baseInfo48159\",\"isMaterial\":true},{\"key\":\"Height\",\"value\":[\"\u003cp\u003eComing soon\u003c/p\u003e\"],\"id\":\"baseInfo17524\"},{\"key\":\"Birthday\",\"value\":[\"\u003cp\u003eComing soon\u003c/p\u003e\"],\"id\":\"baseInfo38814\"},{\"key\":\"Signature W-Engine\",\"value\":[\"\u003cp\u003eComing soon\u003c/p\u003e\"],\"id\":\"baseInfo54237\"},{\"key\":\"Same Faction\",\"value\":[\"\u003cp\u003eComing soon\u003c/p\u003e\"],\"id\":\"baseInfo65457\"},{\"key\":\"Exclusive Gear (Tactical Prism)\",\"value\":[\"\u003cp\u003eComing soon\u003c/p\u003e\"],\"id\":\"baseInfo33615\"},{\"key\":\"Related Entries\",\"value\":[\"$[{\\\"ep_id\\\":1086,\\\"icon\\\":\\\"\\\",\\\"amount\\\":0,\\\"name\\\":\\\"External Strategy Department\\\",\\\"menuId\\\":\\\"faction\\\",\\\"_menuId\\\":\\\"22\\\"}]$\",\"$[{\\\"ep_id\\\":1115,\\\"icon\\\":\\\"\\\",\\\"amount\\\":0,\\\"name\\\":\\\"Airspace Patrol Department\\\",\\\"menuId\\\":\\\"faction\\\",\\\"_menuId\\\":\\\"22\\\"}]$\",\"$[{\\\"ep_id\\\":1187,\\\"icon\\\":\\\"\\\",\\\"amount\\\":0,\\\"name\\\":\\\"Flint Workshop\\\",\\\"menuId\\\":\\\"faction\\\",\\\"_menuId\\\":\\\"22\\\"}]$\",\"$[{\\\"ep_id\\\":1142,\\\"icon\\\":\\\"\\\",\\\"amount\\\":0,\\\"name\\\":\\\"Roscaelifer\\\",\\\"menuId\\\":\\\"area\\\",\\\"_menuId\\\":\\\"23\\\"}]$\",\"$[{\\\"ep_id\\\":1216,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/19/3b888886ade65e1055ae5382202bdf3d_7468202262731243348.png\\\",\\\"amount\\\":0,\\\"name\\\":\\\"Rosetta Data\\\",\\\"menuId\\\":\\\"\\\",\\\"_menuId\\\":\\\"26\\\"}]$\",\"$[{\\\"ep_id\\\":1080,\\\"icon\\\":\\\"\\\",\\\"amount\\\":0,\\\"name\\\":\\\"Sunbringer\\\",\\\"menuId\\\":\\\"npc\\\",\\\"_menuId\\\":\\\"9\\\"}]$\"],\"id\":\"baseInfo53071\",\"isMaterial\":true},{\"key\":\"English VA\",\"value\":[\"\u003cp\u003eErica Lindbeck\u003c/p\u003e\"],\"id\":\"baseInfo25655\"},{\"key\":\"Chinese VA\",\"value\":[\"\u003cp\u003eZhang Ruoyu (张若瑜)\u003c/p\u003e\"],\"id\":\"baseInfo85385\"},{\"key\":\"Japanese VA\",\"value\":[\"\u003cp\u003eSayaka Ohara (大原さやか)\u003c/p\u003e\"],\"id\":\"baseInfo32915\"},{\"key\":\"Korean VA\",\"value\":[\"\u003cp\u003eSoyeon (소연)\u003c/p\u003e\"],\"id\":\"baseInfo75353\"}]}",
+							"style": ""
+						}
+					],
+					"id": "1",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Agent Skills",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "agent_talent",
+							"layout": "",
+							"data": "{\"list\":[{\"title\":\"Basic Attack\",\"icon_url\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/312e1e3aa119e8eebf23d03419ec3032_7842312736737516818.png\",\"attributes\":[{\"key\":\"\",\"values\":[\"Lv.1\",\"Lv.2\",\"Lv.3\",\"Lv.4\",\"Lv.5\",\"Lv.6\",\"Lv.7\",\"Lv.8\",\"Lv.9\",\"Lv.10\",\"Lv.11\",\"Lv.12\",\"Lv.13\",\"Lv.14\",\"Lv.15\",\"Lv.16\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}],\"materials\":[null,[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":2000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":3000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":6000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":9000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":12000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":4,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":18000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":6,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":45000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":5,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":67500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":8,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":90000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":10,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":112500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":12,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":135000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":15,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\",\"$[{\\\"ep_id\\\":33,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/02/605040b0959e22d31a72e6ef74f064d6_1535631515243165006.png\\\",\\\"amount\\\":1,\\\"name\\\":\\\"Hamster Cage Pass\\\"}]$\"]],\"children\":[{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]},{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]}]},{\"title\":\"Dodge\",\"icon_url\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/3927933b2df6b4b2661f3bc914043c76_3374361418343697831.png\",\"attributes\":[{\"key\":\"\",\"values\":[\"Lv.1\",\"Lv.2\",\"Lv.3\",\"Lv.4\",\"Lv.5\",\"Lv.6\",\"Lv.7\",\"Lv.8\",\"Lv.9\",\"Lv.10\",\"Lv.11\",\"Lv.12\",\"Lv.13\",\"Lv.14\",\"Lv.15\",\"Lv.16\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}],\"materials\":[null,[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":2000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":3000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":6000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":9000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":12000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":4,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":18000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":6,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":45000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":5,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":67500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":8,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":90000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":10,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":112500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":12,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":135000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":15,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\",\"$[{\\\"ep_id\\\":33,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/02/605040b0959e22d31a72e6ef74f064d6_1535631515243165006.png\\\",\\\"amount\\\":1,\\\"name\\\":\\\"Hamster Cage Pass\\\"}]$\"]],\"children\":[{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]},{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]}]},{\"title\":\"Assist Attack\",\"icon_url\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/dfbd2d0e44e5167b318ce5f5d21d45f8_880245924952936345.png\",\"attributes\":[{\"key\":\"\",\"values\":[\"Lv.1\",\"Lv.2\",\"Lv.3\",\"Lv.4\",\"Lv.5\",\"Lv.6\",\"Lv.7\",\"Lv.8\",\"Lv.9\",\"Lv.10\",\"Lv.11\",\"Lv.12\",\"Lv.13\",\"Lv.14\",\"Lv.15\",\"Lv.16\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}],\"materials\":[null,[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":2000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":3000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":6000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":9000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":12000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":4,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":18000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":6,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":45000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":5,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":67500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":8,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":90000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":10,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":112500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":12,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":135000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":15,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\",\"$[{\\\"ep_id\\\":33,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/02/605040b0959e22d31a72e6ef74f064d6_1535631515243165006.png\\\",\\\"amount\\\":1,\\\"name\\\":\\\"Hamster Cage Pass\\\"}]$\"]],\"children\":[{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]},{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]}]},{\"title\":\"Special Attack\",\"icon_url\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/b8169819d84f76e4f20ea1ef1d0d5c7d_8207815777405737556.png\",\"attributes\":[{\"key\":\"\",\"values\":[\"Lv.1\",\"Lv.2\",\"Lv.3\",\"Lv.4\",\"Lv.5\",\"Lv.6\",\"Lv.7\",\"Lv.8\",\"Lv.9\",\"Lv.10\",\"Lv.11\",\"Lv.12\",\"Lv.13\",\"Lv.14\",\"Lv.15\",\"Lv.16\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}],\"materials\":[null,[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":2000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":3000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":6000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":9000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":12000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":4,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":18000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":6,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":45000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":5,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":67500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":8,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":90000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":10,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":112500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":12,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":135000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":15,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\",\"$[{\\\"ep_id\\\":33,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/02/605040b0959e22d31a72e6ef74f064d6_1535631515243165006.png\\\",\\\"amount\\\":1,\\\"name\\\":\\\"Hamster Cage Pass\\\"}]$\"]],\"children\":[{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]},{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]}]},{\"title\":\"Ultimate\",\"icon_url\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/ad0e600a5c5453112710f346c894797c_4508590707238065436.png\",\"attributes\":[{\"key\":\"\",\"values\":[\"Lv.1\",\"Lv.2\",\"Lv.3\",\"Lv.4\",\"Lv.5\",\"Lv.6\",\"Lv.7\",\"Lv.8\",\"Lv.9\",\"Lv.10\",\"Lv.11\",\"Lv.12\",\"Lv.13\",\"Lv.14\",\"Lv.15\",\"Lv.16\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}],\"materials\":[null,[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":2000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":3000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":215,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/ae964dd9730f95b80a37ce763bc354c3_5100430437419470701.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Basic Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":6000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":2,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":9000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":3,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":12000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":4,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":18000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":220,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/5ffafa7d38290277208196dabc20489a_3756926746745703766.png\\\",\\\"amount\\\":6,\\\"name\\\":\\\"Advanced Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":45000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":5,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":67500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":8,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":90000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":10,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":112500,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":12,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\"],[\"$[{\\\"ep_id\\\":32,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":135000,\\\"name\\\":\\\"Denny\\\"}]$\",\"$[{\\\"ep_id\\\":225,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/05/f29ac49d681d18c782dd378a4cbc8f49_3273345777735581203.png\\\",\\\"amount\\\":15,\\\"name\\\":\\\"Specialized Burn Chip\\\"}]$\",\"$[{\\\"ep_id\\\":33,\\\"icon\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/02/605040b0959e22d31a72e6ef74f064d6_1535631515243165006.png\\\",\\\"amount\\\":1,\\\"name\\\":\\\"Hamster Cage Pass\\\"}]$\"]],\"children\":[{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]},{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]}]},{\"title\":\"Core Skill\",\"icon_url\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/19d366104f0e268849ae77f6aba52ebe_1950012413598562041.png\",\"attributes\":[{\"key\":\"\",\"values\":[\"Lv.1\",\"Lv.2 (A)\",\"Lv.3 (B)\",\"Lv.4 (C)\",\"Lv.5 (D)\",\"Lv.6 (E)\",\"Lv.7 (F)\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\"]},{\"key\":\"\",\"values\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}],\"materials\":[],\"children\":[{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]},{\"icon_url\":\"\",\"title\":\"\",\"desc\":\"\",\"img\":\"\",\"talent_imgs\":[{\"url\":\"\",\"description\":\"\"}]}]}]}\n",
+							"style": ""
+						}
+					],
+					"id": "3",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Breakthrough",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "ascension",
+							"layout": "",
+							"data": "{\"list\":[{\"key\":\"1\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"-\",\"\"]},{\"key\":\"ATK\",\"values\":[\"-\",\"\"]},{\"key\":\"DEF\",\"values\":[\"-\",\"\"]},{\"key\":\"Impact\",\"values\":[\"-\",\"\"]},{\"key\":\"CRIT Rate\",\"values\":[\"-\",\"\"]},{\"key\":\"CRIT DMG\",\"values\":[\"-\",\"\"]},{\"key\":\"Anomaly Mastery\",\"values\":[\"-\",\"\"]},{\"key\":\"Anomaly Proficiency\",\"values\":[\"-\",\"\"]},{\"key\":\"PEN Ratio\",\"values\":[\"-\",\"\"]},{\"key\":\"Energy Regen\",\"values\":[\"-\",\"\"]}],\"materials\":[],\"id\":\"ascension39903\"},{\"key\":\"10\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"\",\"\"]},{\"key\":\"ATK\",\"values\":[\"\",\"\"]},{\"key\":\"DEF\",\"values\":[\"\",\"\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":24000,\\\"nickname\\\":\\\"Denny\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1193,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/81f78ca6d4738a8375949c37ba4d8bc3_4262927454248521511.png\\\",\\\"amount\\\":4,\\\"nickname\\\":\\\"Basic Armorer Certification Seal\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"20\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"\",\"\"]},{\"key\":\"ATK\",\"values\":[\"\",\"\"]},{\"key\":\"DEF\",\"values\":[\"\",\"\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":56000,\\\"nickname\\\":\\\"Denny\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1194,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/c9cd7f09ad15de61cf872a962bbd7adc_3938424588620882007.png\\\",\\\"amount\\\":12,\\\"nickname\\\":\\\"Advanced Armorer Certification Seal\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"30\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"\",\"\"]},{\"key\":\"ATK\",\"values\":[\"\",\"\"]},{\"key\":\"DEF\",\"values\":[\"\",\"\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":120000,\\\"nickname\\\":\\\"Denny\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1194,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/c9cd7f09ad15de61cf872a962bbd7adc_3938424588620882007.png\\\",\\\"amount\\\":20,\\\"nickname\\\":\\\"Advanced Armorer Certification Seal\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"40\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"\",\"\"]},{\"key\":\"ATK\",\"values\":[\"\",\"\"]},{\"key\":\"DEF\",\"values\":[\"\",\"\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":200000,\\\"nickname\\\":\\\"Denny\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1195,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/eb1a82a7010c55e3096a275c664ac0a1_3711205590510905091.png\\\",\\\"amount\\\":10,\\\"nickname\\\":\\\"Bladebearer Certification Seal\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"50\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"\",\"\"]},{\"key\":\"ATK\",\"values\":[\"\",\"\"]},{\"key\":\"DEF\",\"values\":[\"\",\"\"]}],\"materials\":[\"$[{\\\"ep_id\\\":32,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\\\",\\\"amount\\\":400000,\\\"nickname\\\":\\\"Denny\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\",\"$[{\\\"ep_id\\\":1195,\\\"img\\\":\\\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/eb1a82a7010c55e3096a275c664ac0a1_3711205590510905091.png\\\",\\\"amount\\\":20,\\\"nickname\\\":\\\"Bladebearer Certification Seal\\\",\\\"menuId\\\":\\\"enhancement\\\",\\\"_menuId\\\":\\\"14\\\"}]$\"]},{\"key\":\"60\",\"combatList\":[{\"key\":\"\",\"values\":[\"Before\",\"After\"]},{\"key\":\"HP\",\"values\":[\"-\",\"\"]},{\"key\":\"ATK\",\"values\":[\"-\",\"\"]},{\"key\":\"DEF\",\"values\":[\"-\",\"\"]}],\"materials\":[]}]}",
+							"style": ""
+						}
+					],
+					"id": "2",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Mindscape Cinema",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "summaryList",
+							"layout": "",
+							"data": "{\"list\":[{\"icon_url\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/03/6335146d351f78f0a628618f2a849181_3119698053713316104.png\",\"name\":\"\",\"desc\":\"\",\"id\":\"summaryList19165\"},{\"icon_url\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/03/469f9554aa138a057dacb98ede59a6d3_8037901845155267600.png\",\"name\":\"\",\"desc\":\"\",\"id\":\"summaryList36017\"},{\"icon_url\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/03/28f2d7ccb68295e6b2c99fb99b577db4_8003165392045521961.png\",\"name\":\"\",\"desc\":\"\",\"id\":\"summaryList18203\"},{\"icon_url\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/03/fc5c9f6a7297408a0823e8ff2d31f79e_3427042453878724993.png\",\"name\":\"\",\"desc\":\"\",\"id\":\"summaryList71905\"},{\"icon_url\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/03/ada22c7100cfcd504dc951c773bb06b8_8375432747173267291.png\",\"name\":\"\",\"desc\":\"\",\"id\":\"summaryList12811\"},{\"icon_url\":\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/03/cc8354becbb5422d928dcc39ba6df7fa_4143672430113157989.png\",\"name\":\"\",\"desc\":\"\",\"id\":\"summaryList18145\"}],\"img_list\":[]}",
+							"style": ""
+						}
+					],
+					"id": "4",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Gallery",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "gallery_character",
+							"layout": "",
+							"data": "{\"list\":[{\"key\":\"Agent Record | Sunbringer\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/6f7867a29438c6a89495862065b1121b_3174010528560399001.jpg\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003e\\\"'Sunbringer'... That name carries the world's hope, and the promise the three of us made while standing side by side.\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003eSunbringer\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003e\\\"Even if the sky is destined to fall silent, Roscaelifer will never bow down.\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003e\\\"So lift your head. Let the people see that we still stand.\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003e\\\"If dawn won't arrive, we'll shatter the night ourselves.\\\" \u003cbr\u003e\u003cbr\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgba(255,174,44,1)\\\"\u003eOctober 23, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003ehttps://www.hoyolab.com/article/47172159\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Journey to the Sky | Video Archive Sharing\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/3a7f314aa0c9688b8a3daa19a5886b21_5709806365199557718.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgba(255,174,44,1)\\\"\u003eNovember 19, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003ehttps://www.hoyolab.com/article/47485642\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Journey to the Sky | Video Archive Sharing\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/e5aad7b002fb378753e62cc12cd7f3d0_4283452703331431979.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eNovember 19, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003ehttps://www.hoyolab.com/article/47485642\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Agent Record | Sunbringer\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/ed030a1a7b1bb617857394ac08822c63_3648004411758100329.gif\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003e— See you tomorrow, Sunbringer —\u003cbr\u003e\u003cbr\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgba(255,174,44,1)\\\"\u003eOctober 23, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003ehttps://www.hoyolab.com/article/47172217\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Their Secret Histories | Video Archive Sharing\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/2fee4f8064c391c83c8d21aa55900185_1966212520119889526.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eOctober 12, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003ehttps://www.hoyolab.com/article/47058397\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Their Secret Histories | Video Archive Sharing\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/d05c93f1cf95e2fe41e6bea52db8f0c8_7952346532217186327.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eOctober 12, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003ehttps://www.hoyolab.com/article/47058397\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"2nd Anniversary Theme Song MV - \\\"Prophecy\\\" | Zenless Zone Zero\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/c7b283e2e2774f55d28a65009553ae2b_3474921945905140597.jpg\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003eThe world was only just a dream\u003cbr\u003e\u003cbr\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgba(255,174,44,1)\\\"\u003eJuly 17, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003ehttps://www.hoyolab.com/article/45889662\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"A Closer Look at Roscaelifer | The Five Central Departments\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/7ac021e2743ceb5bbff03555e3f1a9fa_2456739182267280208.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eJune 5, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgba(255,255,255,1)\\\"\u003ehttps://www.hoyolab.com/article/45340890\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"A Closer Look at Roscaelifer | The Five Central Departments\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/fc80179de5ba23581b18ab8e968fee30_653657910764973138.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eJune 5, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003ehttps://www.hoyolab.com/article/45340890\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"A Closer Look at Roscaelifer | The Five Central Departments\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/093e72867b42ac30f49b626ab7c2a40b_8049102031523071603.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eJune 5, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003ehttps://www.hoyolab.com/article/45340890\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Ridu Happenings 丨 Delectable Bribery\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/ca5d275042757e8ebf7a23c2c3f2522f_3124271765874159211.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Oh right! Claret, there's something I wanna run by you...\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Ahem, I've gone over Airspace Patrol's recent consumption figures, and well... would it be possible to increase this quarter's Porcelloy supply by another 20%?\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Besides the necessary payment, Airspace Patrol will also provide an additional— Hey wait, don't go!\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"—Plus, we'll throw in the seasonal limited-edition Boom Scones Premium Afternoon Tea family combo set!!!\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cbr\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Hey Claret, if you're not gonna say anything... I'll take that as an agreement, okay?\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cbr\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eSeptember 7, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003ehttps://www.hoyolab.com/article/46604274\u003c/span\u003e\u003c/p\u003e\"},{\"key\":\"Ridu Happenings 丨 Delectable Bribery\",\"img\":\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2026/11/23/19629685/d13f31e873f38da922c63f029f5301de_3928092364542251331.png\",\"imgDesc\":\"\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Oh right! Claret, there's something I wanna run by you...\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Ahem, I've gone over Airspace Patrol's recent consumption figures, and well... would it be possible to increase this quarter's Porcelloy supply by another 20%?\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Besides the necessary payment, Airspace Patrol will also provide an additional— Hey wait, don't go!\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"—Plus, we'll throw in the seasonal limited-edition Boom Scones Premium Afternoon Tea family combo set!!!\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cbr\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e\\\"Hey Claret, if you're not gonna say anything... I'll take that as an agreement, okay?\\\"\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cbr\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003e~Published on \u003c/span\u003e\u003cspan style=\\\"color: rgb(255, 174, 44)\\\"\u003eSeptember 7, 2026\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan style=\\\"color: rgb(255, 255, 255)\\\"\u003ehttps://www.hoyolab.com/article/46604274\u003c/span\u003e\u003c/p\u003e\"}],\"pic\":\"\"}",
+							"style": ""
+						}
+					],
+					"id": "5",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Video Collection",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "video_collection",
+							"layout": "",
+							"data": "{\"list\":[{\"videos\":[{\"url\":\"https://www.youtube.com/watch?v=RhkG_c_RW8s\",\"duration\":14,\"img\":\"https://i.ytimg.com/vi/RhkG_c_RW8s/maxresdefault.jpg\",\"title\":\"Agent Record | Sunbringer\"},{\"url\":\"https://www.youtube.com/watch?v=uXFeQ23-2Xw\",\"duration\":17,\"img\":\"https://i.ytimg.com/vi/uXFeQ23-2Xw/maxresdefault.jpg\",\"title\":\"Dracaene Sunbringer\"},{\"url\":\"https://www.youtube.com/watch?v=jflVtn1tgXE\",\"duration\":16,\"img\":\"https://i.ytimg.com/vi/jflVtn1tgXE/maxresdefault.jpg\",\"title\":\"Lindverne Sunbringer\"},{\"url\":\"https://www.youtube.com/watch?v=D1Q3weIiSfs\",\"duration\":16,\"img\":\"https://i.ytimg.com/vi/D1Q3weIiSfs/hqdefault.jpg\",\"title\":\"Eldreda Sunbringer\"}],\"name\":\"Character Demo\"},{\"videos\":[{\"url\":\"https://www.youtube.com/watch?v=hVW9NbVfHbw\",\"duration\":215,\"img\":\"https://i.ytimg.com/vi/hVW9NbVfHbw/maxresdefault.jpg\",\"title\":\"Season 3 Retrospective - The Eve of a New World | Zenless Zone Zero\"},{\"url\":\"https://www.youtube.com/watch?v=ZOHQFFSFtHc\",\"duration\":314,\"img\":\"https://i.ytimg.com/vi/ZOHQFFSFtHc/sddefault.jpg\",\"title\":\"Remielle Character Demo — \\\"Just Like Old Times\\\" | Zenless Zone Zero\"},{\"url\":\"https://www.youtube.com/watch?v=vTN2ZPJ6tf0\",\"duration\":30,\"img\":\"https://i.ytimg.com/vi/vTN2ZPJ6tf0/maxresdefault.jpg\",\"title\":\"Zenless Zone Zero Season 3 | Next Stop: Roscaelifer!\"}],\"name\":\"Brief Appearance\"},{\"videos\":[{\"url\":\"https://www.youtube.com/watch?v=koRIZaziHnw\",\"duration\":142,\"img\":\"https://i.ytimg.com/vi/koRIZaziHnw/maxresdefault.jpg\",\"title\":\"2nd Anniversary Theme Song MV - \\\"Prophecy\\\" | Zenless Zone Zero\"},{\"url\":\"https://www.youtube.com/watch?v=PW9I7CYx9pE\",\"duration\":3600,\"img\":\"https://i.ytimg.com/vi/PW9I7CYx9pE/maxresdefault.jpg\",\"title\":\"Until the Sun Rises | Zenless Zone Zero\"}],\"name\":\"EP/MV\"},{\"videos\":[{\"url\":\"https://www.youtube.com/watch?v=s1E6w6QrYZA\",\"duration\":3505,\"img\":\"https://i.ytimg.com/vi/s1E6w6QrYZA/maxresdefault.jpg\",\"title\":\"Zenless Zone Zero Version 3.4 \\\"The Finality of the Day\\\" Special Program\"},{\"url\":\"https://www.youtube.com/watch?v=oSNwzOoxpM4\",\"duration\":662,\"img\":\"https://i.ytimg.com/vi/oSNwzOoxpM4/maxresdefault.jpg\",\"title\":\"Version 3.4 Teaser - \\\"The Finality of the Day\\\" | Zenless Zone Zero\"},{\"url\":\"https://www.youtube.com/watch?v=hVW9NbVfHbw\",\"duration\":215,\"img\":\"https://i.ytimg.com/vi/hVW9NbVfHbw/maxresdefault.jpg\",\"title\":\"Season 3 Retrospective - The Eve of a New World | Zenless Zone Zero\"}],\"name\":\"Special\"}]}\n",
+							"style": ""
+						}
+					],
+					"id": "99",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Character Background",
+					"is_poped": false,
+					"components": [{ "component_id": "story", "layout": "", "data": "", "style": "" }],
+					"id": "6",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Character Voice",
+					"is_poped": false,
+					"components": [{ "component_id": "voice", "layout": "", "data": "", "style": "" }],
+					"id": "7",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "Additional Information",
+					"is_poped": false,
+					"components": [
+						{
+							"component_id": "textual_research",
+							"layout": "",
+							"data": "{\"list\":[{\"title\":\"Agent Record | Sunbringer\",\"desc\":\"\u003ccustom-post posts=\\\"47172159\\\"\u003e\u003c/custom-post\u003e\",\"audios\":[]},{\"title\":\"A Closer Look at Roscaelifer | The Five Central Departments\",\"desc\":\"\u003ccustom-post posts=\\\"45340890\\\"\u003e\u003c/custom-post\u003e\",\"audios\":[]},{\"title\":\"Preview Showcase - Sunbringer 丨 Zenless Zone Zero\",\"desc\":\"\u003ccustom-post posts=\\\"47185415\\\"\u003e\u003c/custom-post\u003e\",\"audios\":[]}]}\n",
+							"style": ""
+						}
+					],
+					"id": "8",
+					"is_customize_name": false,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "9",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "10",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				},
+				{
+					"name": "",
+					"is_poped": false,
+					"components": [
+						{ "component_id": "customize", "layout": "", "data": "{\"data\":\"\"}\n", "style": "" }
+					],
+					"id": "11",
+					"is_customize_name": true,
+					"is_abstract": false,
+					"is_show_switch": false,
+					"switch": false,
+					"desc": "",
+					"repeated": false,
+					"is_submodule": false,
+					"origin_module_id": "0",
+					"without_border": false,
+					"can_delete": false,
+					"is_hidden": false,
+					"rich_text_editing": false
+				}
+			],
+			"filter_values": {
+				"agent_faction": {
+					"values": ["Roscaelifer"],
+					"value_types": [
+						{
+							"id": "153",
+							"value": "Roscaelifer",
+							"mi18n_key": "filter_custom_106",
+							"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/171bcecdebdbbc2d0b627fb9b8f15985_7894107602547933447.png",
+							"enum_string": ""
+						}
+					],
+					"key": {
+						"key": "agent_faction",
+						"text": "Faction",
+						"values": [],
+						"mi18n_key": "filter_custom_32",
+						"is_multi_select": false,
+						"id": "5",
+						"is_hidden": false,
+						"updated_at": "1715150449"
+					}
+				},
+				"agent_rarity": {
+					"values": ["S"],
+					"value_types": [
+						{ "id": "2", "value": "S", "mi18n_key": "filter_custom_42", "icon": "", "enum_string": "s" }
+					],
+					"key": {
+						"key": "agent_rarity",
+						"text": "Rarity",
+						"values": [],
+						"mi18n_key": "menu_custom_29",
+						"is_multi_select": false,
+						"id": "1",
+						"is_hidden": false,
+						"updated_at": "1743408173"
+					}
+				},
+				"agent_specialties": {
+					"values": ["Armorer"],
+					"value_types": [
+						{
+							"id": "148",
+							"value": "Armorer",
+							"mi18n_key": "filter_custom_103",
+							"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/442942c0c06a188b19ab3fa761685018_3730761288319589198.png",
+							"enum_string": "armero"
+						}
+					],
+					"key": {
+						"key": "agent_specialties",
+						"text": "Specialty",
+						"values": [],
+						"mi18n_key": "menu_custom_28",
+						"is_multi_select": false,
+						"id": "2",
+						"is_hidden": false,
+						"updated_at": "1743408157"
+					}
+				},
+				"agent_stats": {
+					"values": ["Fire"],
+					"value_types": [
+						{
+							"id": "9",
+							"value": "Fire",
+							"mi18n_key": "filter_custom_4",
+							"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/07/f7bdcd7c6574c22e6c90f25cae025376_3782022421620830515.png",
+							"enum_string": "fire"
+						}
+					],
+					"key": {
+						"key": "agent_stats",
+						"text": "Stats",
+						"values": [],
+						"mi18n_key": "filter_custom_1",
+						"is_multi_select": false,
+						"id": "3",
+						"is_hidden": false,
+						"updated_at": "1715150447"
+					}
+				},
+				"agent_attack_type": { "values": [], "value_types": [], "key": null }
+			},
+			"menu_id": "8",
+			"menu_name": "Agents",
+			"version": "1795511490",
+			"langs": [],
+			"template_layout": null,
+			"edit_lock_status": "Unlock",
+			"correct_lock_status": "Unlock",
+			"menus": [],
+			"template_id": "67ea3b6a3020540dd49debc0",
+			"ext": {
+				"fe_ext": "",
+				"post_ext": {
+					"post_id": "",
+					"post_user_name": "",
+					"post_time": "0",
+					"post_avatar_url": "",
+					"url": ""
+				},
+				"server_ext": "",
+				"personalized_color": "#3661ca",
+				"scrolling_text": "SUNBRINGER",
+				"corner_mark": "None"
+			},
+			"alias_name": "",
+			"lang": "",
+			"beta": false,
+			"page_type": "Default",
+			"menu_style": "agent",
+			"status": "Online",
+			"enable_staff_online": false
+		}
+	}
+}

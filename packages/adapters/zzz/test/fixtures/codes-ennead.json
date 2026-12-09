@@ -1,0 +1,400 @@
+{
+	"active": [
+		{
+			"code": "ZENLESSGIFT",
+			"rewards": [
+				"Polychrome x50",
+				"Official Investigator Log x2",
+				"W-Engine Power Supply x3",
+				"Bangboo Algorithm Module x1"
+			]
+		},
+		{ "code": "ZZZ34SUNBRINGER", "rewards": ["Polychrome ×60", "Denny ×6666"] },
+		{ "code": "ZZZHSRCOLLAB", "rewards": ["Polychrome ×50"] },
+		{ "code": "INKSHIFT34", "rewards": ["Polychrome ×20", "Denny ×2,222"] },
+		{ "code": "LEVELUP34", "rewards": ["Polychrome ×20", "Denny ×2,222"] },
+		{ "code": "HOLLOWRUN34", "rewards": ["Polychrome ×20", "Denny ×2,222"] },
+		{ "code": "RETURN2ZZZ", "rewards": ["Polychrome ×60", "Denny ×6,666"] }
+	],
+	"inactive": [
+		{ "code": "4BPDRBT459RH", "rewards": ["Denny x6,000"] },
+		{ "code": "BANDP43VWC7H", "rewards": ["Polychrome x60", "Denny x6666"] },
+		{ "code": "CATCHABOO", "rewards": ["Polychrome x30"] },
+		{ "code": "HSAHLWFEFE", "rewards": ["Polychrome x60", "Denny x6666"] },
+		{ "code": "KANURBT5MQ8D", "rewards": ["Polychrome x40"] },
+		{ "code": "NB6D9SB4MPSZ", "rewards": ["Crystallized Plating Agent x6"] },
+		{ "code": "NS6U9TTLM6AV", "rewards": ["Bangboo Algorithm Module x2"] },
+		{ "code": "SGJADSHBF", "rewards": ["Polychrome x60", "Denny x6666"] },
+		{ "code": "USNC9SB4499R", "rewards": ["W-Engine Power Supply x6"] },
+		{
+			"code": "VIRTUALREVENGE",
+			"rewards": [
+				"Polychrome x300",
+				"Senior Investigator Log x2",
+				"W-Engine Energy Module x3",
+				"Denny x30,000"
+			]
+		},
+		{ "code": "XTNDQAS44985", "rewards": ["Official Investigator Log x4"] },
+		{ "code": "ZENLESSLAUNCH", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{
+			"code": "ZZZ4PC",
+			"rewards": [
+				"Polychrome ×50",
+				"Official Investigator Log ×2",
+				"W-Engine Power Supply ×3",
+				"Bangboo Algorithm Module x1"
+			]
+		},
+		{
+			"code": "ZZZFREE100",
+			"rewards": [
+				"Polychrome x300",
+				"Senior Investigator Log x2",
+				"W-Engine Energy Module x3",
+				"Denny x30,000"
+			]
+		},
+		{ "code": "ZZZHOYOLAB", "rewards": ["Official Investigator Log x3", "Denny x10,000"] },
+		{ "code": "ZZZTVCM", "rewards": ["Polychrome x50", "Denny x6,000"] },
+		{
+			"code": "TOURDEINFERNO",
+			"rewards": [
+				"300x Polychromes",
+				"30,000x Denny",
+				"2x Senior Investigator Logs",
+				"3x W-Engine Energy Modules"
+			]
+		},
+		{
+			"code": "UNDERCOVERRNB",
+			"rewards": ["30,000x Denny", "2x Senior Investigator Logs", "3x W-Engine Energy Modules"]
+		},
+		{
+			"code": "YANAGIGIFTALL",
+			"rewards": [
+				"10,000x Official Investigator Log",
+				"10x W-Engine Power Supply",
+				"10x Crystallized Plating Agent"
+			]
+		},
+		{ "code": "ZZZ4PCPCREDEEMCODE", "rewards": ["50x Polychrome"] },
+		{
+			"code": "VOIDHUNTER",
+			"rewards": [
+				"Polychromes x300",
+				"Senior Investigator Log x2",
+				"W-Engine Energy Modules x3",
+				"Dennies x30,000"
+			]
+		},
+		{ "code": "ZZZ2024", "rewards": ["50x Polychrome", "6,000x Denny"] },
+		{ "code": "HARUMASAFREE", "rewards": ["50 Polychrome"] },
+		{
+			"code": "ZZZFM",
+			"rewards": [
+				"x3 Senior Investigator Logs, x3 W-Engine Energy Module, x3 Ether Plating Agent, x1 Ether Battery, 50k Dennies"
+			]
+		},
+		{ "code": "MIYABIRELEASE", "rewards": ["Polychrome x60"] },
+		{ "code": "ZZZASSEMBLE", "rewards": ["Polychrome x30"] },
+		{
+			"code": "ZZZGFN24",
+			"rewards": ["Official Investigator Log x3", "W-Engine Power Supply x3", "Denny x20,000"]
+		},
+		{ "code": "PEY0T25T", "rewards": ["Polychrome ×60", "Dennies x6,666"] },
+		{
+			"code": "LS7FG347AHRH",
+			"rewards": [
+				"Polychromes x10",
+				"Crystallized Plating Agent x4",
+				"Official Investigator Log x4. Denny x6666"
+			]
+		},
+		{
+			"code": "ASTRANOMICAL",
+			"rewards": ["300 Polychrome, x2 Senior Investigator Log, x3 W-Engine Energy Module,", "30k Dennies"]
+		},
+		{ "code": "HARUMASAGIFTALL", "rewards": ["Denny ×10,000, Official Investigator Log ×10"] },
+		{ "code": "ZZZ15MINA", "rewards": ["Polychromes x60", "Dennies x666"] },
+		{ "code": "ZZZ15MOLLO", "rewards": ["60 Polychrome", "6,666 Dennies"] },
+		{ "code": "ZZZ15SWEETILY", "rewards": ["60 Polychrome", "6,666 Dennies"] },
+		{
+			"code": "SOLDIER0ANBY",
+			"rewards": [
+				"Polychrome x300",
+				"Senior Investigator Log x2",
+				"W-Engine Energy Module x3",
+				"Denny x30,000"
+			]
+		},
+		{ "code": "ZZZ16SPECIAL", "rewards": ["Polychrome x60", "Denny x6666"] },
+		{
+			"code": "MOCKINGBIRD",
+			"rewards": ["300 Polychrome, x2 Senior Investigator Log, x3 W-Engine Energy Module,", "30k Dennies"]
+		},
+		{ "code": "ZZZ17TIMOTHYRANDY", "rewards": ["Polychrome x60", "Denny x6666"] },
+		{
+			"code": "ZZZANNIVERSARY",
+			"rewards": ["300 Polychrome", "x2 Senior Investigator Logs", "x3 W-Engine Energy Module", "30k Dennies"]
+		},
+		{ "code": "ZZZ2NDSEASON", "rewards": ["50 Polychrome"] },
+		{ "code": "ZZZ20NEWSEASON", "rewards": ["Polychromes x60", "Dennies x6,666"] },
+		{
+			"code": "SPOOKSHACK",
+			"rewards": [
+				"x30000 Dennies",
+				"x300 Polychrome",
+				"x3 W-Engine Energy Module",
+				"x2 Senior Investigator Logs"
+			]
+		},
+		{ "code": "ABZVGEWK3O", "rewards": ["Denny x20,000"] },
+		{
+			"code": "RPANNIVERSARY",
+			"rewards": [
+				"Polychromes x60",
+				"Official Investigator Log x2",
+				"W-Engine Power Supply x2",
+				"Bangboo Algorithm Module x2"
+			]
+		},
+		{ "code": "ZZZFOR", "rewards": ["Polychrome x20", "Denny x30,000", "Ether Plating Agent x5"] },
+		{ "code": "ZZZSTAYING", "rewards": ["Polychrome x20", "Denny x30,000", "Bangboo System Widget x5"] },
+		{ "code": "ZZZTHANK", "rewards": ["Polychrome x20", "Denny x30,000", "Senior Investigator Log x5"] },
+		{ "code": "ZZZWITHUS", "rewards": ["Polychrome x20", "Denny x30,000", "Senior Investigator Log x5"] },
+		{ "code": "ZZZYOU", "rewards": ["Polychrome x20", "Denny x30,000", "W-Engine Energy Module x5"] },
+		{ "code": "ZZZ21SUMMER", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{
+			"code": "YUZUHAGIFT",
+			"rewards": [
+				"Official Investigator Log x10",
+				"Denny x10,000",
+				"W-Engine Power Supply x10",
+				"Crystallized Plating Agent x10"
+			]
+		},
+		{ "code": "ALICEYUZUHA", "rewards": ["Polychrome x50"] },
+		{
+			"code": "OBOLSQUAD",
+			"rewards": [
+				"Polychromes x300",
+				"Senior Investigator Log x2",
+				"W-Engine Energy Modules x3",
+				"Dennies x30,000"
+			]
+		},
+		{ "code": "ZZZ22OBOLSQUAD", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{
+			"code": "LUCIA1015",
+			"rewards": [
+				"x30000 Dennies",
+				"x300 Polychrome",
+				"x3 W-Engine Energy Module",
+				"x2 Senior Investigator Logs"
+			]
+		},
+		{ "code": "ZZZ23SWEETILY", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{
+			"code": "KRAMPUS",
+			"rewards": [
+				"x30000 Dennies",
+				"x300 Polychrome",
+				"x3 W-Engine Energy Module",
+				"x2 Senior Investigator Logs"
+			]
+		},
+		{ "code": "ZZZ24KRAMPUS", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{ "code": "DIALYN1125", "rewards": ["60 Polychrome", "6,666 Dennies"] },
+		{
+			"code": "VOIDHUNTER1230",
+			"rewards": ["300 Polychrome", "x2 Senior Investigator Log", "x3 W-Engine Energy Module", "30k Dennies,"]
+		},
+		{ "code": "ZZZCREATOR25", "rewards": ["Polychrome x20", "Denny"] },
+		{ "code": "ZZZ25VOIDHUNTERRISES", "rewards": ["Polychromes x60"] },
+		{ "code": "ZHAOISFREE", "rewards": ["Polychromes x50"] },
+		{ "code": "ZZZ25MINA", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{
+			"code": "ZENLESSZONEZERO",
+			"rewards": [
+				"Tips & StrategiesTeam Synergy MattersMaster Dodge and Assist TimingUse Resources WiselyTake Advantage of Daily ContentUnderstand Enemy Weaknesses"
+			]
+		},
+		{ "code": "MEETTHEVOIDHUNTER", "rewards": ["Polychromes x30"] },
+		{ "code": "SHUNGUANGWINTERGIFT", "rewards": ["Polychrome x30"] },
+		{ "code": "VRELEASE25", "rewards": ["Polychrome x100"] },
+		{ "code": "BJLHLMVGCN", "rewards": ["20k Dennies"] },
+		{
+			"code": "MEETTHEVOIDHUNTER / ZZZ25VOIDHUNTERRISES",
+			"rewards": ["30 Polychrome", "3x Senior Investigator Logs", "6,666 Dennies"]
+		},
+		{
+			"code": "ZZZ2026",
+			"rewards": ["x5 Senior Investigator Logs", "x2 W-Engine Energy Modules", "30k Dennies"]
+		},
+		{ "code": "BJLHLMVGCN / 5OZ2HDP95I", "rewards": ["20k Dennies"] },
+		{ "code": "ZZZANGELS", "rewards": ["50 Polychrome"] },
+		{
+			"code": "DREAMINGANGEL",
+			"rewards": ["300 Polychrome", "x2 Senior Investigator Log", "x3 W-Engine Energy Module", "30k Dennies"]
+		},
+		{ "code": "ZZZ26DELUSION", "rewards": ["Polychrome x60", "Denny x6,666"] },
+		{ "code": "AODDEBUT", "rewards": ["Polychrome x30", "Senior Investigator Log x3", "Denny x6,666"] },
+		{
+			"code": "ZZZCREATOR26",
+			"rewards": ["x2 Senior Investigator Logs", "x3 W-Engine Energy Module", "10k Dennies"]
+		},
+		{
+			"code": "ZZZAOD0206",
+			"rewards": ["Polychrome x10", "Senior Investigator Log x2", "W-Engine Energy Module x2", "Denny x5,000"]
+		},
+		{ "code": "ZZZCUTENESS", "rewards": ["W-Engine Energy Module x1", "Denny x20,000"] },
+		{
+			"code": "ZZZGIGO",
+			"rewards": ["W-Engine Energy Module x1", "Senior Investigator Log x1", "Denny x15,000"]
+		},
+		{ "code": "ZZZ25CHIKEN", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ24DILLONGOO", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ15MIORI", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ20REGGIE", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ25ROWBY", "rewards": ["Polychrome ×50"] },
+		{ "code": "5OZ2HDP95I", "rewards": ["Denny ×20,000"] },
+		{ "code": "NIJIZZZSUMMER", "rewards": ["Polychrome ×60"] },
+		{ "code": "ZZZ20CHIKEN", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ21EDDIE", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ20SIMI", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ22INDIANASOUF", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ25FXH1M90I", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ25GINGERPALE", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "CODE", "rewards": ["reward"] },
+		{ "code": "ZZZ15VINHETEIRO", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{
+			"code": "MISSHISS",
+			"rewards": [
+				"Polychrome ×300",
+				"Senior Investigator Log ×2",
+				"W-Engine Energy Module ×3",
+				"Denny ×30,000"
+			]
+		},
+		{ "code": "ZZZ27CHAMPION", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{
+			"code": "ZZZANIMATE",
+			"rewards": ["W-Engine Energy Module ×1", "Senior Investigator Log ×1", "Denny ×15,000"]
+		},
+		{
+			"code": "PROMEIA",
+			"rewards": [
+				"Dennies ×30000",
+				"Polychrome ×300",
+				"W-Engine Energy Module ×3",
+				"Senior Investigator Logs ×2"
+			]
+		},
+		{ "code": "ZZZ28HERO", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{
+			"code": "BEYONDTHECLOUDS",
+			"rewards": [
+				"Dennies ×30000",
+				"Polychrome ×300",
+				"W-Engine Energy Module ×3",
+				"Senior Investigator Logs ×2"
+			]
+		},
+		{ "code": "ZZZ30BANGBOO", "rewards": ["Polychrome ×60"] },
+		{ "code": "ZZZRAZERGOLDLAWSON", "rewards": ["W-Engine Energy Module ×1", "Denny ×20,000"] },
+		{ "code": "ZZZ25BZV8P33M", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "NIJIDELUSION", "rewards": ["Polychrome ×60", "Official Investigator Log ×2"] },
+		{ "code": "ZZZ26UZC2J37W", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ17XSZ5Y11M", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ28ZCY1L09B", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ17SHOWUNFOLD", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ27ZYU9H99K", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZ26KYU5C44A", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{
+			"code": "ZZZMADAMISU",
+			"rewards": [
+				"Polychrome ×60",
+				"Official Investigator Log ×2",
+				"W-Engine Power Supply ×2",
+				"Bangboo Algorithm Module ×2"
+			]
+		},
+		{ "code": "ZZZ28FCY1S70N", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZSEASON3", "rewards": ["Polychrome ×50"] },
+		{ "code": "ROSCAELIFER0617", "rewards": ["Polychrome ×30"] },
+		{ "code": "ZZZSUSHIRO", "rewards": ["Senior Investigator Log ×3", "Denny ×30,000"] },
+		{
+			"code": "ZZZSTEAM",
+			"rewards": ["Polychrome ×60", "Senior Investigator Log ×2", "W-Engine Energy Module ×2", "Denny ×6,666"]
+		},
+		{ "code": "64GM5HQF2F", "rewards": ["Denny ×20,000"] },
+		{ "code": "CBW0884678", "rewards": ["Denny ×20,000"] },
+		{
+			"code": "ZZZY2ANNIV",
+			"rewards": [
+				"Dennies ×30000",
+				"Polychrome ×300",
+				"W-Engine Energy Module ×3",
+				"Senior Investigator Logs ×2"
+			]
+		},
+		{ "code": "VRELEASE31", "rewards": ["Polychrome ×50"] },
+		{ "code": "ZZZ2YEAR", "rewards": ["Polychrome ×50"] },
+		{ "code": "ZZZ31REMIELLE", "rewards": ["Polychrome ×60", "Denny ×6,666"] },
+		{ "code": "ZZZDREAMLAND", "rewards": ["Polychrome ×30", "Denny ×6,666"] },
+		{
+			"code": "ZZZMEIJI",
+			"rewards": ["Senior Investigator Log ×3", "W-Engine Energy Module ×3", "Denny ×30000"]
+		},
+		{ "code": "REMIELLE0729", "rewards": ["Polychrome ×120"] },
+		{
+			"code": "REMIELLEDANCE31",
+			"rewards": ["Polychrome ×20", "Denny ×8888", "Official Investigator Log ×2"]
+		},
+		{
+			"code": "LIVESTREAM CODE",
+			"rewards": [
+				"Polychrome ×300",
+				"Senior Investigator Log ×2",
+				"W-Engine Energy Module ×3",
+				"Denny ×30000"
+			]
+		},
+		{
+			"code": "FLINTWORKS",
+			"rewards": [
+				"Dennies ×30000",
+				"Polychrome ×300",
+				"W-Engine Energy Module ×3",
+				"Senior Investigator Logs ×2"
+			]
+		},
+		{ "code": "ZZZGRIND32", "rewards": ["Polychrome ×20", "Denny ×2,222"] },
+		{ "code": "ZZZINK32", "rewards": ["Polychrome ×20", "Denny ×2222"] },
+		{ "code": "ZZZVOID32", "rewards": ["Polychrome ×20", "Denny ×2222"] },
+		{
+			"code": "JRNY2SKY",
+			"rewards": [
+				"Dennies ×30000",
+				"Polychrome ×300",
+				"W-Engine Energy Module ×3",
+				"Senior Investigator Logs ×2"
+			]
+		},
+		{ "code": "SUNBRINGER", "rewards": ["Polychrome ×30"] },
+		{ "code": "HOLLOWRUN33", "rewards": ["Polychrome ×20", "Denny ×2222"] },
+		{ "code": "LEVELUP33", "rewards": ["Polychrome ×20", "Denny ×2222"] },
+		{ "code": "INKSHIFT33", "rewards": ["Polychrome ×20", "Denny ×2222"] },
+		{
+			"code": "SUNCHASER",
+			"rewards": [
+				"Dennies ×30000",
+				"Polychrome ×300",
+				"W-Engine Energy Module ×3",
+				"Senior Investigator Logs ×2"
+			]
+		},
+		{ "code": "3BRINGER1202", "rewards": ["Polychrome ×120"] }
+	]
+}

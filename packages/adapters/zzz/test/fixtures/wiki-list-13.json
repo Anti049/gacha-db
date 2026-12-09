@@ -1,0 +1,450 @@
+{
+	"retcode": 0,
+	"message": "OK",
+	"data": {
+		"list": [
+			{
+				"entry_page_id": "1234",
+				"name": "Integrated - Girtablullu - Stagnant Aberrant",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/6d4ecd65bfa01f3e8b753da15fc56357_4591607579560828664.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1233",
+				"name": "Etheric Other - Truvia",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/018b32c2a8da221c9b819b77e81f4c27_480723136324692327.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1232",
+				"name": "Autonomous Tactical Unit - Ares",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/10/26/588e29241668bac71a5020e82fbe1ec7_8632261755051475957.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1214",
+				"name": "Special Offensive - Lightfoot Rover",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/9424422716b25cb97a22ea83b0593736_9193157044322416395.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1213",
+				"name": "Special Offensive - Guard Jaeger",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/dafb121a27345c54fa2427e6f7565ac6_1079214783327671933.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1212",
+				"name": "Special Offensive - Strike Jaeger",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/df8b900df2c40602153b40042c2e7850_4448556427267793747.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1211",
+				"name": "Special Offensive - Light Jaeger",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/5643dd033b9f8d6db63ff7bc15863114_5024690402209888600.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1210",
+				"name": "Special Offensive - Grenadier Jaeger",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/29/94a461a1a62327c6b94c106a0a62d6fa_5759429832106582432.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1208",
+				"name": "Integrated - Phaethon of the Scorched Horizon",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/846fd59b6e217de2ac5e18370c9a7890_5255831861002230980.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1207",
+				"name": "Kusarikku",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/17ef92ebffcd92b0fcd03c9405f2b3ae_6511727563656084249.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1206",
+				"name": "Autonomous Tactical Unit - Conqueror",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/0166d30b63f239b57c926bbec1ea3555_1066354081674178086.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1205",
+				"name": "Airspace Patrol Shieldguard",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/57acd16a22c6d449c8a8bdd8f4a061c6_7090447203898339271.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1204",
+				"name": "Airspace Patrol Spearguard",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/977b8e2cd5acf03d867aaa10a9be15ff_6772143819902606201.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1203",
+				"name": "Airspace Patrol Vanguard",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/10/56177702a775d7543c3859083e58c284_4009579070120526102.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1184",
+				"name": "Infernal Revenant",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/11/2f6f78657d16e12a730df4e792b82dc2_2021767769644706952.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1183",
+				"name": "Ulidim",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/11/2ed36408d21774d6c9171262fc062278_3450268005353624458.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1182",
+				"name": "Girtablullu - Stagnant Aberrant",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/11/27c1d7134853def39fafe1ead189e8b8_6774265658475436872.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1181",
+				"name": "Integrated - Girtablullu",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/11/7ec031ac0f6d72d0ebc0b267d1f55f1d_1334486090043708158.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1135",
+				"name": "Mutant Formicarrier",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/07/07/98607c1789887d53169c0a50b6cdc3a6_9047821195450166876.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1091",
+				"name": "Phaethon of the Scorched Horizon",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/07/ce7aea8c0d422158b2dd218af15f0750_4492017578324812800.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1090",
+				"name": "The Decider - Terror Raptor",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/07/44fe7e974ea5622c1dbd60419cb14a03_4898431064515969885.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "1089",
+				"name": "Rewritten - Sanguine Sweeper",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/07/70ac2da8e1721cd7a0746026a53964da_1411050168780155175.png",
+				"display_field": {},
+				"filter_values": {},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "947",
+				"name": "Miasmic Doppelganger Komano Manato",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/4884ebfdc77421bb71187549647b4981_7691990245541274900.png",
+				"display_field": {
+					"drop_materials": "[\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/09/0618f403da3dcfdd067cfe1ae4418e6d_4148346302029508658.gif\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/22/cd6682dd2d871dc93dfa28c3f281d527_7793444478727984954.png\",\"https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/02/2e283d0cda6151ba81a45b27b828c2da_6000235188262046317.png\"]"
+				},
+				"filter_values": {
+					"enemy_resistance": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "70",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_74",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/b34f33a07ddfae7bbd014a5e36443ea4_9190277582432858578.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"enemy_weakness": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "64",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_73",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a99ef1d28678ab2e82b25099416e2802_5038001116698153515.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "946",
+				"name": "Ionized Doppelganger Komano Manato",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/7bd6f9e198f70e4dfdb8627bfcb097a5_715274280214931261.png",
+				"display_field": {},
+				"filter_values": {
+					"enemy_resistance": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "70",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_74",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/b34f33a07ddfae7bbd014a5e36443ea4_9190277582432858578.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"enemy_weakness": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "64",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_73",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a99ef1d28678ab2e82b25099416e2802_5038001116698153515.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "945",
+				"name": "Drowned Ideal - Komano Manato",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/aa30c158cdebe50b8fdf8fa852834c00_1851556761153786873.png",
+				"display_field": {},
+				"filter_values": {
+					"enemy_resistance": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "70",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_74",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/b34f33a07ddfae7bbd014a5e36443ea4_9190277582432858578.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"enemy_weakness": {
+						"values": ["Ice"],
+						"value_types": [
+							{
+								"id": "64",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_73",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a99ef1d28678ab2e82b25099416e2802_5038001116698153515.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "944",
+				"name": "Wandering Hunter",
+				"icon_url": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/17/03db037289e0d8f5c2120b36f274980b_3421595063530919374.png",
+				"display_field": {
+					"drop_materials": "[\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/12/98205622/0c3989934b5a617dfbae9dc419b6b398_68690515574313535.png\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/10/19/98205622/a48f8fd2a6242573d075294228f60d33_1363624828956683017.gif\",\"https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/06/12/98205622/58d2404e7866383544fd6d71024ef000_9022934362704985440.png\"]"
+				},
+				"filter_values": {
+					"enemy_resistance": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "70",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_74",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/b34f33a07ddfae7bbd014a5e36443ea4_9190277582432858578.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"enemy_weakness": {
+						"values": ["Fire", "Ice"],
+						"value_types": [
+							{
+								"id": "63",
+								"value": "Fire",
+								"mi18n_key": "filter_custom_72",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/f7bdcd7c6574c22e6c90f25cae025376_5546561462037554225.png",
+								"enum_string": "fire"
+							},
+							{
+								"id": "64",
+								"value": "Ice",
+								"mi18n_key": "filter_custom_73",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/a99ef1d28678ab2e82b25099416e2802_5038001116698153515.png",
+								"enum_string": "ice"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "943",
+				"name": "Tactical Security Unit - Security Enforcer",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/11/04/167256510/cdb253676e1ab51d52983e71214680cd_1987713700056908625.png",
+				"display_field": {},
+				"filter_values": {
+					"enemy_weakness": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "66",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_75",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/23f0846bd60219d09ab419b831ce2de7_9173615429809382097.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "942",
+				"name": "Tactical Security Unit - Light Patroller",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/11/04/167256510/bdee4ea3ea6ccce0f9d70d6f685f6482_8480864577187614872.png",
+				"display_field": {},
+				"filter_values": {
+					"enemy_weakness": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "66",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_75",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/23f0846bd60219d09ab419b831ce2de7_9173615429809382097.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "941",
+				"name": "Tactical Security Unit - Medium Patroller",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/11/04/167256510/6c867991e6c9fb9ec5454665b14fa548_1915823447993275877.png",
+				"display_field": {},
+				"filter_values": {
+					"enemy_resistance": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "67",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_71",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/4b33b2be46b732ab987c6b12903bc8c4_1980193504935116190.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					},
+					"enemy_weakness": {
+						"values": ["Electric"],
+						"value_types": [
+							{
+								"id": "66",
+								"value": "Electric",
+								"mi18n_key": "filter_custom_75",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/23f0846bd60219d09ab419b831ce2de7_9173615429809382097.png",
+								"enum_string": "electric"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			},
+			{
+				"entry_page_id": "940",
+				"name": "Miasmic - Trinox",
+				"icon_url": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/11/04/167256510/0f83e0d5e3c51c5f0eb33add6dbfbc70_370544758622614364.png",
+				"display_field": {},
+				"filter_values": {
+					"enemy_resistance": {
+						"values": ["Physical"],
+						"value_types": [
+							{
+								"id": "70",
+								"value": "Physical",
+								"mi18n_key": "filter_custom_74",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/b34f33a07ddfae7bbd014a5e36443ea4_9190277582432858578.png",
+								"enum_string": "physical"
+							}
+						],
+						"key": null
+					},
+					"enemy_weakness": {
+						"values": ["Ether"],
+						"value_types": [
+							{
+								"id": "62",
+								"value": "Ether",
+								"mi18n_key": "filter_custom_71",
+								"icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/05/08/4b33b2be46b732ab987c6b12903bc8c4_1980193504935116190.png",
+								"enum_string": "ether"
+							}
+						],
+						"key": null
+					}
+				},
+				"desc": ""
+			}
+		],
+		"total": "193"
+	}
+}

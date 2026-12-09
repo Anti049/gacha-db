@@ -8,6 +8,7 @@
 	},
 	"dependencies": {
 		"@gp/core": "workspace:*",
-		"@gp/http": "workspace:*"
+		"@gp/http": "workspace:*",
+		"sharp": "^0.35.6"
 	}
 }
