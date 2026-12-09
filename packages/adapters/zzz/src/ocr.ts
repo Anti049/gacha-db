@@ -3,7 +3,6 @@
 // to any official value in the merge. Skipped quietly when the tesseract binary is not installed.
 import type { GameEvent, Patch, Source } from '@gp/core';
 import { getText } from '@gp/http';
-import sharp from 'sharp';
 import { eventId } from './news';
 import { jsonLd } from './zzzbuild';
 
@@ -19,6 +18,8 @@ export function amountsFromOcr(text: string): number[] {
 
 /** Prepares the reward box of a banner image for Tesseract: bottom-right third, 4×, grey, inverted, threshold. */
 export async function prepareRewardCrop(image: Uint8Array): Promise<Buffer> {
+	// Loaded on first use: the web app imports this adapter for its pity rules and must not bundle sharp.
+	const { default: sharp } = await import('sharp');
 	const img = sharp(image);
 	const { width = 0, height = 0 } = await img.metadata();
 	const box = {

@@ -2,3 +2,4 @@
 // assembled from the database (the web app scores teams live with it; the worker caches results).
 export * from './adapters';
 export * from './engine-input';
+export * from './enka-showcase';

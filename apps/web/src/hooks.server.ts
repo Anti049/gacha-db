@@ -6,10 +6,14 @@ import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { eq } from 'drizzle-orm';
 import { GAME_IDS, gameFromHost } from '#lib/hosts.ts';
 import { properUrl } from '#lib/redirects.ts';
+import { dev } from '$app/env';
 
-/** The worker normally migrates; doing it here too lets the web app start first in development. */
+/**
+ * The worker owns migrations. In development (or with MIGRATIONS_DIR set) the web app also migrates, so it
+ * can start first; a bundled production build leaves it to the worker.
+ */
 export const init: ServerInit = () => {
-	migrateDb(getDb());
+	if (dev || process.env.MIGRATIONS_DIR) migrateDb(getDb());
 };
 
 export const PROFILE_COOKIE = 'gp_profile';

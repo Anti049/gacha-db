@@ -11,6 +11,7 @@
 		"@gp/core": "workspace:*",
 		"@gp/db": "workspace:*",
 		"@gp/engine": "workspace:*",
-		"drizzle-orm": "^0.45.4"
+		"drizzle-orm": "^0.45.4",
+		"@gp/http": "workspace:*"
 	}
 }

@@ -15,7 +15,7 @@
 	<div class="axis">{#each ticks as t (t)}<span style="left:{x(t)}%">{fmt(t)}</span>{/each}</div>
 	{#each rows as r (r.id)}
 		<div class="row">
-			<div class="label" title={r.label}>{#if r.href}<a class="link" href={r.href}>{r.label}</a>{:else}{r.label}{/if}</div>
+			<div class="row-label" title={r.label}>{#if r.href}<a class="link" href={r.href}>{r.label}</a>{:else}{r.label}{/if}</div>
 			<div class="track">
 				<span class="bar-span" style="left:{x(r.start)}%;width:{Math.max(0.8, x(r.end) - x(r.start))}%;background:{color(r.kind)}" title="{r.start ? fmt(r.start) : 'After the update'} – {fmt(r.end)}"></span>
 			</div>
@@ -29,7 +29,7 @@
 	.axis { position: relative; height: 18px; margin-left: 200px; font-size: 0.7rem; color: var(--muted); }
 	.axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 	.row { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 0; }
-	.label { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+	.row-label { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
 	.track { position: relative; height: 16px; background: #0f0f0f; border-radius: 4px; }
 	.bar-span { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
 	.now { position: absolute; top: 18px; bottom: 0; width: 2px; background: var(--bad); }

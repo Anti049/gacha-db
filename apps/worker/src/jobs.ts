@@ -3,7 +3,7 @@
 import type { GameAdapter, RecordKind } from '@gp/core';
 import type { Db } from '@gp/db';
 import { ADAPTERS } from '@gp/server';
-import { checkinJob, endgameJob, hoyolabAccounts, notesJob, redeemJob, rosterJob } from './accounts';
+import { checkinJob, endgameJob, hoyolabAccounts, mimoJob, notesJob, redeemJob, rosterJob } from './accounts';
 import { calendarSources } from './calendar';
 import { refreshAll } from './engine-refresh';
 import { backupDb, pruneSnapshots } from './maintenance';
@@ -72,6 +72,8 @@ export const jobs: Job[] = [
 	{ name: 'notes', cron: '*/30 * * * *', run: notesJob },
 	{ name: 'roster', cron: '10 */6 * * *', run: rosterJob },
 	{ name: 'endgame', cron: '30 */6 * * *', run: endgameJob },
+	// Mimo once a day, for profiles that turned it on in Settings.
+	{ name: 'mimo', cron: '20 1 * * *', run: mimoJob },
 	// Daily check-in just after the server's daily reset: 00:07 server time (GP_CHECKIN_CRON overrides),
 	// jittered 0–10 minutes so the request never lands at the same second every day.
 	{

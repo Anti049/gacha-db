@@ -209,9 +209,18 @@ export function checkinJob(db: Db) {
 	});
 }
 
-/** codes (extension): redeems every open code this account has not tried yet. */
+/** A profile setting (written on the Settings page); `fallback` when unset. */
+function profileSetting(db: Db, profileId: number, key: string, fallback: boolean): boolean {
+	const s = (db.select().from(t.profiles).where(eq(t.profiles.id, profileId)).get()?.settings ??
+		{}) as Record<string, unknown>;
+	return typeof s[key] === 'boolean' ? (s[key] as boolean) : fallback;
+}
+
+/** codes (extension): redeems every open code this account has not tried yet (unless auto-redeem is off). */
 export function redeemJob(db: Db) {
 	return forEachAccount(db, 'zzz', async (a, cookies) => {
+		if (!profileSetting(db, a.profileId, 'autoRedeem', true))
+			return { redeemed: 0, skipped: 'auto-redeem off' };
 		const tried = new Set(
 			db
 				.select({ code: t.redeemed.code })
@@ -244,6 +253,18 @@ export function redeemJob(db: Db) {
 				emit(db, 'code.redeemed', { profileId: a.profileId, accountId: a.id, code: x.code });
 		}
 		return { redeemed: r.results.filter((x) => x.status === 'redeemed').length };
+	});
+}
+
+/** mimo: HoYoLAB Mimo tasks that need no in-game action, for profiles that turned it on. */
+export function mimoJob(db: Db) {
+	return forEachAccount(db, 'zzz', async (a, cookies) => {
+		if (!profileSetting(db, a.profileId, 'mimo', false)) return 'off';
+		return call<{ finished: number[]; claimed: number[]; points: number }>(
+			'/mimo',
+			{ ...body(a, cookies), game: 'zzz' },
+			120_000,
+		);
 	});
 }
 

@@ -2,8 +2,12 @@
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator';
 import { type Db, getDb } from './index';
 
-/** Folder of SQL files that drizzle-kit writes (`bun run db:generate`). */
-export const migrationsFolder = new URL('../migrations', import.meta.url).pathname;
+/**
+ * Folder of SQL files that drizzle-kit writes (`bun run db:generate`). MIGRATIONS_DIR overrides it for
+ * bundled builds, where this file no longer sits next to the folder.
+ */
+export const migrationsFolder =
+	process.env.MIGRATIONS_DIR ?? new URL('../migrations', import.meta.url).pathname;
 
 export function migrateDb(db: Db = getDb()) {
 	migrate(db, { migrationsFolder });

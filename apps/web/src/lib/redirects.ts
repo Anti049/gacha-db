@@ -1,7 +1,7 @@
 // Where a request belongs when subdomains are on (Phase 6.12). Pure, so the three rules are unit-tested.
 
 import type { GameId } from '@gp/core';
-import { GAME_IDS, gameFromHost, gameUrl, rootDomain, rootUrl } from './hosts.ts';
+import { GAME_IDS, gameFromHost, gameUrl, rootDomain, rootUrl } from './hosts-core.ts';
 
 /** Shared pages live on the bare root. */
 export const SHARED = ['/accounts', '/settings', '/admin', '/login'];
