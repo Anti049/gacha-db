@@ -4,9 +4,9 @@
 import { eventId } from '@gp/adapter-zzz';
 import type { Banner, GameEvent, Patch, Source } from '@gp/core';
 import { type Db, t } from '@gp/db';
+import type { CalendarBanner, CalendarEvent } from '@gp/sidecar';
 import { eq } from 'drizzle-orm';
 import { readCalendar } from './accounts';
-import type { CalendarBanner, CalendarEvent } from './sidecar';
 
 const prov = () => ({
 	source: 'hoyolab-calendar',

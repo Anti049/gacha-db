@@ -1,10 +1,10 @@
 // Imports that start from the user rather than a schedule: linking HoYoLAB cookies to accounts, and
 // reading the signal history from a pasted in-game link. The web app calls the same functions in Phase 6.
 import { type Db, t } from '@gp/db';
+import { emit } from '@gp/db/events';
 import { seal } from '@gp/db/secrets';
 import { and, eq, sql } from 'drizzle-orm';
-import { call, GAME_OF_BIZ, type GameAccount, type Signal } from './sidecar';
-import { emit } from './store';
+import { call, GAME_OF_BIZ, type GameAccount, type Signal } from './client';
 
 /** Cookie names HoYoLAB sign-in returns; anything else in the input is ignored. */
 const COOKIE_KEYS = [

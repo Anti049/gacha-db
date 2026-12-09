@@ -181,3 +181,42 @@ export interface Build {
 }
 
 export * from './adapter';
+
+// ── View-layer types (Phase 6.13): plain shapes the shared screens read, wherever the data is stored ──
+
+/** One owned character as the screens need it. */
+export interface RosterRow {
+	characterId: string;
+	level: number;
+	rank: number; // Mindscape / constellation / eidolon
+	weaponId: string | null;
+	weaponRank: number | null;
+	gear: unknown;
+	source: string;
+}
+export interface WishRow {
+	characterId: string;
+	wanted: boolean;
+	planned: boolean;
+	withWeapon: boolean;
+}
+/** Currency, pity and the last HoYoLAB sync for the profile's account in this game. */
+export interface AccountState {
+	polychrome: number | null;
+	tapes: number | null;
+	pity: Record<string, { pity: number; guaranteed: boolean }>;
+	notes: Record<string, unknown> | null;
+	lastSyncAt: string | null;
+	nickname: string | null;
+}
+/** A cached team list from the engine (shape of @gp/engine's TeamScore, kept structural here). */
+export interface TeamListEntry {
+	ids: string[];
+	total: number;
+	parts: { label: string; pts: number; kind: string }[];
+	clashes: { a: string; b?: string | null; points: number; why: string }[];
+	lead?: { id: string; why: string };
+	aaActive: string[];
+	projected: boolean;
+}
+export type TeamList = TeamListEntry[];

@@ -3,8 +3,8 @@
 import { expect, test } from 'bun:test';
 import { openDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
+import { buildInput, currentPity } from '@gp/server';
 import { and, eq } from 'drizzle-orm';
-import { buildInput, currentPity } from '../src/engine-input';
 import { refreshEngine } from '../src/engine-refresh';
 
 const prov = { source: 'test', fetchedAt: '2026-12-08T00:00:00Z', confidence: 'official' as const };

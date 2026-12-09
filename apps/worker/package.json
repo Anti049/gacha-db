@@ -14,6 +14,8 @@
 		"@gp/engine": "workspace:*",
 		"@gp/http": "workspace:*",
 		"croner": "^11.1.0",
-		"drizzle-orm": "^0.45.4"
+		"drizzle-orm": "^0.45.4",
+		"@gp/sidecar": "workspace:*",
+		"@gp/server": "workspace:*"
 	}
 }

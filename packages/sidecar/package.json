@@ -1,0 +1,14 @@
+{
+	"name": "@gp/sidecar",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@gp/core": "workspace:*",
+		"@gp/db": "workspace:*",
+		"drizzle-orm": "^0.45.0"
+	}
+}

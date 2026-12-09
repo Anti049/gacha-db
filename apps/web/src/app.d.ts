@@ -1,12 +1,9 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
+// App-wide types. locals.profileId is set in hooks.server.ts from the profile cookie (Phase 8 adds sign-in).
 declare global {
 	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
+		interface Locals {
+			profileId: number;
+		}
 	}
 }
 

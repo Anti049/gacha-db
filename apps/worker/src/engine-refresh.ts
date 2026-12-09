@@ -18,8 +18,8 @@ import {
 	worstCase,
 	ZZZ_RECURRING,
 } from '@gp/engine';
+import { buildInput, currentPity, type EngineSettings } from '@gp/server';
 import { and, eq, gt } from 'drizzle-orm';
-import { buildInput, currentPity, type EngineSettings } from './engine-input';
 
 const now = () => new Date().toISOString();
 

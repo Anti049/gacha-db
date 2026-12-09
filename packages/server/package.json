@@ -1,0 +1,16 @@
+{
+	"name": "@gp/server",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@gp/adapter-zzz": "workspace:*",
+		"@gp/core": "workspace:*",
+		"@gp/db": "workspace:*",
+		"@gp/engine": "workspace:*",
+		"drizzle-orm": "^0.45.4"
+	}
+}

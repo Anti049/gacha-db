@@ -14,10 +14,9 @@ import { getDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
 import { seed } from '@gp/db/seed';
 import { allTeams } from '@gp/engine';
+import { ADAPTERS, buildInput } from '@gp/server';
+import { importGachaLog, importHoyolab, parseCookies } from '@gp/sidecar';
 import { eq } from 'drizzle-orm';
-import { ADAPTERS } from './adapters';
-import { buildInput } from './engine-input';
-import { importGachaLog, importHoyolab, parseCookies } from './imports';
 import { syncGame } from './sync';
 
 const list = (flag: string) => {

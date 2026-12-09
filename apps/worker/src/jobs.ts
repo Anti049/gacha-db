@@ -2,8 +2,8 @@
 // (Phase 4: notes, roster, endgame, checkin; Phase 7: digest; Phase 9: rules).
 import type { GameAdapter, RecordKind } from '@gp/core';
 import type { Db } from '@gp/db';
+import { ADAPTERS } from '@gp/server';
 import { checkinJob, endgameJob, hoyolabAccounts, notesJob, redeemJob, rosterJob } from './accounts';
-import { ADAPTERS } from './adapters';
 import { calendarSources } from './calendar';
 import { refreshAll } from './engine-refresh';
 import { backupDb, pruneSnapshots } from './maintenance';

@@ -3,8 +3,6 @@
 // account to 'reauth' and emit account.reauth; other failures are logged per account and do not stop the rest.
 import { type Db, t } from '@gp/db';
 import { open } from '@gp/db/secrets';
-import { and, eq } from 'drizzle-orm';
-import { logError } from './log';
 import {
 	type CalendarBanner,
 	type CalendarEvent,
@@ -12,7 +10,9 @@ import {
 	GAME_OF_BIZ,
 	type RosterAgent,
 	SidecarError,
-} from './sidecar';
+} from '@gp/sidecar';
+import { and, eq } from 'drizzle-orm';
+import { logError } from './log';
 import { emit } from './store';
 
 export type Account = typeof t.accounts.$inferSelect;

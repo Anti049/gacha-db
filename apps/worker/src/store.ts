@@ -65,7 +65,5 @@ export function noteWarning(db: Db, source: string, message: string) {
 		.run();
 }
 
-/** Appends a domain event; Phase 3's event loop is what later drains these. */
-export function emit(db: Db, type: string, payload: unknown) {
-	db.insert(t.domainEvents).values({ type, payload, createdAt: now() }).run();
-}
+/** Appends a domain event; Phase 3's event loop is what later drains these. Shared with the web app. */
+export { emit } from '@gp/db/events';

@@ -4,9 +4,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { openDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
 import { open, resetSecretKey, seal } from '@gp/db/secrets';
+import { importHoyolab, parseCookies } from '@gp/sidecar';
 import { checkinJob, redeemJob, rosterJob } from '../src/accounts';
 import { calendarBanners } from '../src/calendar';
-import { importHoyolab, parseCookies } from '../src/imports';
 
 process.env.APP_SECRET = Buffer.from(new Uint8Array(32).fill(7)).toString('base64');
 resetSecretKey();
