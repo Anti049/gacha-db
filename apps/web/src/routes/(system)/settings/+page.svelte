@@ -4,7 +4,7 @@
   AI assist details. Every checkbox saves on change.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { invalidateAll } from '$app/navigation';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
@@ -52,7 +52,7 @@
 		<section aria-labelledby="ds" class="sys-card">
 			<div class="sys-h2-row">
 				<h2 id="ds" class="sys-h2">Data sources</h2>
-				<form method="POST" action="?/syncAll" use:enhance class="sys-row"><span class="sys-small">Syncs on each source's schedule · </span><button class="sys-btn">Sync now</button></form>
+				<form method="POST" action="?/syncAll" use:stay class="sys-row"><span class="sys-small">Syncs on each source's schedule · </span><button class="sys-btn">Sync now</button></form>
 			</div>
 			<table class="sys-table">
 				<thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Last success</th><th scope="col">Status</th></tr></thead>
@@ -64,7 +64,7 @@
 					<tr><td class="sys-strong">HoYoLAB account</td><td class="sys-muted">Roster, Battery, endgame scores</td><td>{ago(data.account.lastOk)}</td><td class={data.account.linked ? (data.account.error ? 'sys-bad' : 'sys-ok') : 'sys-muted'}>{data.account.linked ? (data.account.error ? 'Failing' : 'OK') : 'Not linked'}</td></tr>
 				</tbody>
 			</table>
-			<form method="POST" action="?/toggle" use:enhance>
+			<form method="POST" action="?/toggle" use:stay>
 				<input type="hidden" name="key" value="beta" />
 				<label class="sys-check"><input type="checkbox" checked={data.settings.beta} onchange={submit} style="accent-color: #F5B971" /><span><div class="t">Use beta data</div><div class="h">Adds unreleased kits from beta builds, labelled “Beta” everywhere they appear.</div></span></label>
 			</form>
@@ -76,11 +76,11 @@
 			<div class="sys-row">
 				<button type="button" class="chip {data.channels.discord ? 'on' : ''}" onclick={() => (editChannels = !editChannels)} aria-expanded={editChannels}>Discord webhook · {data.channels.discord ? 'connected' : 'not set'}</button>
 				<button type="button" class="chip {data.channels.email ? 'on' : ''}" onclick={() => (editChannels = !editChannels)} aria-expanded={editChannels}>Email (SMTP) · {data.channels.email ? 'connected' : 'not set'}</button>
-				<form method="POST" action="?/testAlert" use:enhance><button class="sys-btn">Send test</button></form>
+				<form method="POST" action="?/testAlert" use:stay><button class="sys-btn">Send test</button></form>
 				{#if form && 'tested' in form}<span class="sys-small">{form.tested?.length ? `Sent on ${form.tested.join(', ')}` : 'Nothing sent: set a channel first'}</span>{/if}
 			</div>
 			{#if editChannels}
-				<form method="POST" action="?/channels" use:enhance class="channels" onsubmit={() => (editChannels = false)}>
+				<form method="POST" action="?/channels" use:stay class="channels" onsubmit={() => (editChannels = false)}>
 					<label class="sys-field">Discord webhook<input class="sys-input" name="discordWebhook" type="url" placeholder={data.channels.discord ? 'Set (leave blank to keep, "-" to remove)' : 'https://discord.com/api/webhooks/…'} /></label>
 					{#if data.user?.role === 'admin'}<label class="sys-field">Admin alerts webhook (optional)<input class="sys-input" name="adminDiscordWebhook" type="url" placeholder={data.channels.adminDiscord ? 'Set (leave blank to keep, "-" to remove)' : 'Defaults to the webhook above'} /></label>{/if}
 					<label class="sys-field">Email<input class="sys-input" name="email" type="email" value={data.channels.email} placeholder="you@example.com" /></label>
@@ -89,7 +89,7 @@
 				</form>
 			{/if}
 			{#each userAlerts as a (a.type)}
-				<form method="POST" action="?/alertToggle" use:enhance>
+				<form method="POST" action="?/alertToggle" use:stay>
 					<input type="hidden" name="type" value={a.type} />
 					<label class="sys-check"><input type="checkbox" checked={a.enabled} onchange={submit} /><span class="grow"><div class="t">{a.label}</div>{#if a.hint}<div class="h">{a.hint}</div>{/if}</span>{#if a.enabled}<span class="sys-tiny">{a.channels.map((c) => CHANNEL_LABEL[c]).join(' · ')}</span>{/if}</label>
 				</form>
@@ -97,7 +97,7 @@
 			{#if adminAlerts.length}
 				<div class="admin-head"><strong>Admin alerts</strong> <span class="sys-tiny">· sent to admins only · <a class="u" href="/admin">Admin inbox</a></span></div>
 				{#each adminAlerts as a (a.type)}
-					<form method="POST" action="?/alertToggle" use:enhance>
+					<form method="POST" action="?/alertToggle" use:stay>
 						<input type="hidden" name="type" value={a.type} />
 						<label class="sys-check"><input type="checkbox" checked={a.enabled} onchange={submit} /><span class="grow"><div class="t">{a.label}</div>{#if a.hint}<div class="h">{a.hint}</div>{/if}</span>{#if a.enabled}<span class="sys-tiny">{a.channels.map((c) => CHANNEL_LABEL[c]).join(' · ')}</span>{/if}</label>
 					</form>
@@ -112,7 +112,7 @@
 							<tr>
 								<td>{a.label}</td>
 								{#each Object.keys(CHANNEL_LABEL) as c (c)}
-									<td><form method="POST" action="?/alertRule" use:enhance><input type="hidden" name="type" value={a.type} /><input type="hidden" name="channel" value={c} /><input type="checkbox" aria-label="{a.label} by {c}" checked={a.enabled && a.channels.includes(c as never)} onchange={submit} style="accent-color: #8EC5FF; width: 18px; height: 18px" /></form></td>
+									<td><form method="POST" action="?/alertRule" use:stay><input type="hidden" name="type" value={a.type} /><input type="hidden" name="channel" value={c} /><input type="checkbox" aria-label="{a.label} by {c}" checked={a.enabled && a.channels.includes(c as never)} onchange={submit} style="accent-color: #8EC5FF; width: 18px; height: 18px" /></form></td>
 								{/each}
 							</tr>
 						{/each}
@@ -126,7 +126,7 @@
 		<section aria-labelledby="au" class="sys-card">
 			<h2 id="au" class="sys-h2">Automation &amp; integrations</h2>
 			{#if data.ai}
-				<form method="POST" action="?/ai" use:enhance>
+				<form method="POST" action="?/ai" use:stay>
 					<label class="sys-field">AI assist (rule proposals, summaries, Ask your roster)
 						<select class="sys-select" name="provider" value={data.ai.config.provider} onchange={submit}>
 							<option value="claude">Claude API — key {data.ai.hasKey ? 'set' : 'not set'}</option>
@@ -138,7 +138,7 @@
 				</form>
 				<details class="sys-small">
 					<summary>AI models and budget · {(data.ai.usage.input + data.ai.usage.output).toLocaleString()} tokens this month{data.ai.off ? ` · ${data.ai.off}` : ''}</summary>
-					<form method="POST" action="?/ai" use:enhance class="aiform">
+					<form method="POST" action="?/ai" use:stay class="aiform">
 						<input type="hidden" name="provider" value={data.ai.config.provider} />
 						<label class="sys-field">Claude model for summaries and rules<input class="sys-input" name="claudeSmall" value={data.ai.config.claudeSmall} /></label>
 						<label class="sys-field">Claude model for “Ask your roster”<input class="sys-input" name="claudeLarge" value={data.ai.config.claudeLarge} /></label>
@@ -149,7 +149,7 @@
 					</form>
 				</details>
 			{/if}
-			<form method="POST" action="?/toggle" use:enhance>
+			<form method="POST" action="?/toggle" use:stay>
 				<input type="hidden" name="key" value="checkin" />
 				<label class="sys-field">Daily check-in time
 					<select class="sys-select" value={data.settings.checkin ? 'reset' : 'off'} onchange={(e) => (e.currentTarget as HTMLSelectElement).form?.requestSubmit()}>
@@ -159,19 +159,19 @@
 				</label>
 			</form>
 			{#each [['checkin', 'Check in: Zenless Zone Zero', 'Other games are checked in when their adapters arrive', data.settings.checkin], ['autoRedeem', 'Auto-redeem codes', 'Uses your HoYoLAB session', data.settings.autoRedeem], ['mimo', 'Traveling Mimo', 'Finish tasks and claim points; buy only allowed items', data.settings.mimo], ['digest', 'Weekly digest', 'Sundays 18:00 by email', data.settings.digest]] as const as [key, title, hint, on] (key)}
-				<form method="POST" action="?/toggle" use:enhance>
+				<form method="POST" action="?/toggle" use:stay>
 					<input type="hidden" name="key" value={key} />
 					<label class="sys-check"><input type="checkbox" checked={on} onchange={submit} /><span><div class="t">{title}</div><div class="h">{hint}</div></span></label>
 				</form>
 			{/each}
 			<label class="sys-check"><input type="checkbox" checked={data.pushCount > 0} onchange={(e) => { if ((e.currentTarget as HTMLInputElement).checked) enablePush(); }} /><span><div class="t">Browser push</div><div class="h">{pushState || (data.pushCount ? `${data.pushCount} browser${data.pushCount === 1 ? '' : 's'} subscribed` : 'Install the app on your phone to receive push alerts')}</div></span></label>
-			<form method="POST" action="?/toggle" use:enhance>
+			<form method="POST" action="?/toggle" use:stay>
 				<input type="hidden" name="key" value="mqtt" />
 				<label class="sys-check"><input type="checkbox" checked={data.channels.mqtt} onchange={submit} /><span><div class="t">Home Assistant / MQTT</div><div class="h">Publishes Battery, check-in, membership and banner countdown sensors</div></span></label>
 			</form>
 			<div class="sys-row">
 				<a class="sys-btn" href="/api/backup" download>Export backup (JSON)</a>
-				<form method="POST" action="?/importBackup" enctype="multipart/form-data" use:enhance>
+				<form method="POST" action="?/importBackup" enctype="multipart/form-data" use:stay>
 					<label class="sys-btn" style="cursor: pointer">Import backup<input type="file" name="file" accept="application/json,.json" hidden onchange={submit} /></label>
 				</form>
 			</div>
@@ -183,11 +183,11 @@
 			{#each data.profileInfo as p (p.id)}
 				<div class="sys-line" style="padding: 12px 0">
 					<span><strong>{p.name}</strong> · {p.desc}</span>
-					{#if p.id === data.profileId}<span class="sys-ok">Active</span>{:else}<form method="POST" action="?/switchProfile" use:enhance><input type="hidden" name="id" value={p.id} /><button class="linkbtn">Switch</button></form>{/if}
+					{#if p.id === data.profileId}<span class="sys-ok">Active</span>{:else}<form method="POST" action="?/switchProfile" use:stay><input type="hidden" name="id" value={p.id} /><button class="linkbtn">Switch</button></form>{/if}
 				</div>
 			{/each}
 			{#if addingProfile}
-				<form method="POST" action="?/addProfile" use:enhance class="sys-row" onsubmit={() => (addingProfile = false)}><input class="sys-input" style="flex: 1; width: auto" name="name" placeholder="Profile name" aria-label="New profile name" required /><button class="sys-btn primary">Add</button></form>
+				<form method="POST" action="?/addProfile" use:stay class="sys-row" onsubmit={() => (addingProfile = false)}><input class="sys-input" style="flex: 1; width: auto" name="name" placeholder="Profile name" aria-label="New profile name" required /><button class="sys-btn primary">Add</button></form>
 			{:else}
 				<button type="button" class="sys-btn wide" onclick={() => (addingProfile = true)}>+ Add profile</button>
 			{/if}
@@ -200,7 +200,7 @@
 				<button type="button" class="sys-btn primary wide" onclick={() => { navigator.clipboard.writeText(data.icalUrl ?? ''); copied = true; }}>{copied ? 'Copied' : 'Copy feed link'}</button>
 			{:else}
 				<p class="sys-note">Subscribe to banners and events from any calendar app.</p>
-				<form method="POST" action="?/ical" use:enhance><button class="sys-btn primary wide">Create feed link</button></form>
+				<form method="POST" action="?/ical" use:stay><button class="sys-btn primary wide">Create feed link</button></form>
 			{/if}
 		</section>
 
@@ -208,12 +208,12 @@
 			<section aria-labelledby="us" class="sys-card">
 				<h2 id="us" class="sys-h2">Users</h2>
 				{#each data.users as u (u.id)}
-					<form method="POST" action="?/setRole" use:enhance class="sys-line" style="align-items: center">
+					<form method="POST" action="?/setRole" use:stay class="sys-line" style="align-items: center">
 						<input type="hidden" name="id" value={u.id} /><span>{u.name}</span>
 						<select class="sys-select" name="role" value={u.role} disabled={u.id === data.user.id} onchange={(e) => (e.currentTarget as HTMLSelectElement).form?.requestSubmit()} aria-label="Role for {u.name}"><option value="member">Member</option><option value="admin">Admin</option></select>
 					</form>
 				{/each}
-				<form method="POST" action="?/addUser" use:enhance class="adduser">
+				<form method="POST" action="?/addUser" use:stay class="adduser">
 					<input class="sys-input" name="name" placeholder="Name" aria-label="New user's name" required />
 					<input class="sys-input" name="password" type="password" placeholder="Password (10+ characters)" aria-label="New user's password" minlength="10" required autocomplete="new-password" />
 					<label class="sys-row sys-small"><input type="checkbox" name="admin" style="accent-color: #8EC5FF" /> Admin</label>

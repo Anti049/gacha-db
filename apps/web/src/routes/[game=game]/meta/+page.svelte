@@ -4,7 +4,7 @@
   this version, and upcoming agents with the beta opt-in. The AI patch impact sits on top when written.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import SafeMarkdown from '#lib/ui/ai/SafeMarkdown.svelte';
 	import { MetaLine, Tile } from '@gp/ui';
 	import type { PageProps } from './$types';
@@ -86,7 +86,7 @@
 			<h2 id="patch-h" class="zz-h2s">{data.patch ? `What ${data.patch.version} means for you` : 'Patch impact'}</h2>
 			<span class="zz-tag" style="background: #8ec5ff; color: #0a0a0a">AI</span>
 			<span style="flex: 1"></span>
-			{#if data.isAdmin && data.ai}<form method="POST" action="?/patch" use:enhance><button class="zz-btn">{data.patch ? 'Write again' : 'Write it now'}</button></form>{/if}
+			{#if data.isAdmin && data.ai}<form method="POST" action="?/patch" use:stay><button class="zz-btn">{data.patch ? 'Write again' : 'Write it now'}</button></form>{/if}
 		</div>
 		{#if data.patch}
 			<div class="md"><SafeMarkdown text={data.patch.markdown} /></div>
@@ -111,7 +111,7 @@
 
 	<section style="flex: 1 1 560px; min-width: 0" aria-labelledby="mine-h">
 		<div class="zz-titlerow" style="gap: 12px; margin-bottom: 14px"><h2 id="mine-h" class="zz-h2s">My tier list</h2><span class="zz-monol">DRAG TO RE-RANK · SEEDED FROM SYNCED TIERS</span></div>
-		<form method="POST" action="?/myTier" use:enhance bind:this={form} hidden><input name="id" value={moveId} /><input name="tier" value={moveTier} /></form>
+		<form method="POST" action="?/myTier" use:stay bind:this={form} hidden><input name="id" value={moveId} /><input name="tier" value={moveTier} /></form>
 		{#each ROWS as [tier, bg, fg] (tier)}
 			<div class="trow" role="list" aria-label="Tier {tier}" ondragover={(e) => e.preventDefault()} ondrop={(e) => { e.preventDefault(); drop(tier); }}>
 				<span class="tl" style="background: {bg}; color: {fg}">{tier}</span>
@@ -124,7 +124,7 @@
 		{/each}
 		<div class="zz-row" style="gap: 8px; margin-top: 4px">
 			<button class="zz-btn on big" type="button" onclick={exportImage}>Export image</button>
-			<form method="POST" action="?/resetTiers" use:enhance><button class="zz-btn big">Reset to synced tiers</button></form>
+			<form method="POST" action="?/resetTiers" use:stay><button class="zz-btn big">Reset to synced tiers</button></form>
 		</div>
 	</section>
 </div>
@@ -141,7 +141,7 @@
 
 	<section class="zz-card" style="flex: 1 1 560px" aria-labelledby="up-h">
 		<div class="zz-titlerow" style="gap: 12px"><h2 id="up-h" class="zz-h2s">Upcoming agents</h2><span class="zz-monol">ANNOUNCED ON HOYOLAB</span></div>
-		<form method="POST" action="?/beta" use:enhance style="margin: 14px 0">
+		<form method="POST" action="?/beta" use:stay style="margin: 14px 0">
 			<button class="check" role="switch" aria-checked={data.beta}><span class="box" class:on={data.beta}>{data.beta ? '✓' : ''}</span>Show beta kit data (opt-in, may change before release)</button>
 		</form>
 		{#each data.upcoming as a (a.subject)}

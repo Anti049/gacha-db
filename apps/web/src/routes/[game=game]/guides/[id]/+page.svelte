@@ -3,7 +3,7 @@
   "AI DRAFT · NEEDS REVIEW" bar until an admin approves or edits them; written guides show their author.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import SafeMarkdown from '#lib/ui/ai/SafeMarkdown.svelte';
 	import { GUIDE_STATUS } from '#lib/ui/guides.ts';
 	import { MetaLine } from '@gp/ui';
@@ -48,7 +48,7 @@
 {#if data.isAdmin && g.status !== 'wiki' && g.status !== 'external'}
 	<section class="zz-card" aria-label="Review">
 		{#if editing}
-			<form method="POST" action="?/save" use:enhance class="col" onsubmit={() => (editing = false)}>
+			<form method="POST" action="?/save" use:stay class="col" onsubmit={() => (editing = false)}>
 				<label class="zz-monos" for="g-title">TITLE</label>
 				<input id="g-title" class="zz-input" name="title" value={g.title} />
 				<label class="zz-monos" for="g-body">TEXT (MARKDOWN: ## HEADINGS, - BULLETS, **BOLD**)</label>
@@ -57,9 +57,9 @@
 			</form>
 		{:else}
 			<div class="zz-row" style="gap: 8px; flex-wrap: wrap">
-				{#if g.status === 'draft'}<form method="POST" action="?/approve" use:enhance><button class="zz-btn ok">Approve</button></form>{/if}
+				{#if g.status === 'draft'}<form method="POST" action="?/approve" use:stay><button class="zz-btn ok">Approve</button></form>{/if}
 				<button class="zz-btn" type="button" onclick={() => (editing = true)}>Edit</button>
-				<form method="POST" action="?/delete" use:enhance><button class="zz-btn no">{g.status === 'draft' ? 'Reject' : 'Delete'}</button></form>
+				<form method="POST" action="?/delete" use:stay><button class="zz-btn no">{g.status === 'draft' ? 'Reject' : 'Delete'}</button></form>
 			</div>
 		{/if}
 		{#if form?.error}<p class="zz-orange" role="alert" style="margin: 0">{form.error}</p>{/if}

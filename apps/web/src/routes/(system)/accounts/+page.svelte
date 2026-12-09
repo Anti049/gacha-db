@@ -3,7 +3,6 @@
      The captcha is Geetest's own widget, loaded only when HoYoLAB asks for it. -->
 <script lang="ts">
 	import { stay } from '#lib/ui/stay.ts';
-	import { enhance } from '$app/forms';
 	import { GAMES } from '#lib/hosts.ts';
 	import type { PageProps } from './$types';
 
@@ -73,14 +72,14 @@
 					<button type="button" role="tab" aria-selected={mode === 'cookies'} class="tab" onclick={() => (mode = 'cookies')}>Paste cookies</button>
 				</div>
 				{#if mode === 'password'}
-					<form method="POST" action="?/start" use:enhance class="narrow">
+					<form method="POST" action="?/start" use:stay class="narrow">
 						<label class="sys-field">Email<input class="sys-input" name="email" type="email" autocomplete="username" placeholder="you@example.com" required /></label>
 						<label class="sys-field">Password<input class="sys-input" name="password" type="password" autocomplete="current-password" required /></label>
 						<button class="sys-btn primary wide">Sign in to HoYoLAB</button>
 						<p class="sys-note">Your password goes to HoYoLAB once and is never stored. The app keeps only the session cookies HoYoLAB returns, encrypted on your server, and asks you to sign in again when they expire.</p>
 					</form>
 				{:else}
-					<form method="POST" action="?/cookies" use:enhance class="narrow">
+					<form method="POST" action="?/cookies" use:stay class="narrow">
 						<label class="sys-field">Cookies from a signed-in HoYoLAB tab<textarea class="sys-input" name="cookies" rows="3" placeholder="ltuid_v2=…; ltoken_v2=…; cookie_token_v2=…"></textarea></label>
 						<button class="sys-btn primary wide">Link account</button>
 						<p class="sys-note">Stored encrypted on your server, like a password sign-in.</p>
@@ -90,14 +89,14 @@
 				<div class="narrow">
 					<p style="margin: 0; font-size: 15px">HoYoLAB wants a captcha before it lets you in.</p>
 					<div class="captcha">{#if captchaError}<span class="sys-bad">{captchaError}</span>{:else}HoYoLAB's captcha (Geetest) appears here{/if}</div>
-					<form method="POST" action="?/captcha" use:enhance bind:this={captchaForm}>
+					<form method="POST" action="?/captcha" use:stay bind:this={captchaForm}>
 						<input type="hidden" name="loginId" value={f?.loginId} />
 						<input type="hidden" name="result" value={captchaResult} />
 						<button class="sys-btn primary wide" disabled={!captchaResult}>Continue</button>
 					</form>
 				</div>
 			{:else if step === 3}
-				<form method="POST" action="?/emailCode" use:enhance class="narrow">
+				<form method="POST" action="?/emailCode" use:stay class="narrow">
 					<input type="hidden" name="loginId" value={f?.loginId} />
 					<p style="margin: 0; font-size: 15px">HoYoLAB sent a verification code to your email.</p>
 					<label class="sys-field">6-digit code<input class="sys-input mono" name="code" inputmode="numeric" pattern="[0-9]{'{'}6{'}'}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required /></label>
@@ -112,7 +111,7 @@
 							<div><span class="sys-dot" style="display: inline-block; background: {gameColor(a.game)}; margin-right: 8px"></span><strong>{gameName(a.game)}</strong> · UID {mask(a.uid)}{a.level ? ` · Lv ${a.level}` : ''}{a.nickname ? ` · ${a.nickname}` : ''}</div>
 							<div class="sys-small" style="margin-top: 6px">{a.status === 'ok' ? (a.lastSyncAt ? `Synced ${new Date(a.lastSyncAt).toLocaleString()}` : 'Not synced yet') : 'Signed out by HoYoLAB: sign in again'}</div>
 						</div>
-						<form method="POST" action="?/remove" use:enhance><input type="hidden" name="id" value={a.id} /><button class="sys-btn" aria-label="Unlink {gameName(a.game)} {a.uid}">Unlink</button></form>
+						<form method="POST" action="?/remove" use:stay><input type="hidden" name="id" value={a.id} /><button class="sys-btn" aria-label="Unlink {gameName(a.game)} {a.uid}">Unlink</button></form>
 					</div>
 				{/each}
 				{#if data.accounts.length}
@@ -126,7 +125,7 @@
 		<section aria-labelledby="ph" class="sys-card">
 			<h2 id="ph" class="sys-h2">Pull history import</h2>
 			<p style="margin: 0; font-size: 15px; line-height: 1.45">Open the pull history in the game (Signal Search → Details → History), then paste the link it opens (it lasts about a day). This gives exact pity and 50/50 state for every banner.</p>
-			<form method="POST" action="?/gachaLog" use:enhance class="narrow" style="max-width: none">
+			<form method="POST" action="?/gachaLog" use:stay class="narrow" style="max-width: none">
 				<label class="sys-field">History link<input class="sys-input mono" name="url" type="url" placeholder="https://public-operation-nap-sg.hoyoverse.com/…authkey=…" required /></label>
 				<div><button class="sys-btn primary">Import</button></div>
 			</form>
@@ -148,7 +147,7 @@
 			<div class="sys-line"><strong>Silver Palace</strong><span class="sys-muted">Available after launch</span></div>
 			<h3 class="h3">No HoYoLAB account? Use your UID</h3>
 			<p class="sys-note">Reads only the agents in your in-game showcase (via Enka.Network).</p>
-			<form method="POST" action="?/uid" use:enhance>
+			<form method="POST" action="?/uid" use:stay>
 				<label class="sys-field">ZZZ UID
 					<span class="sys-row" style="flex-wrap: nowrap"><input class="sys-input" name="uid" inputmode="numeric" placeholder="1300000000" required /><button class="sys-btn" style="white-space: nowrap">Load showcase</button></span>
 				</label>

@@ -4,7 +4,7 @@
   right. Without live notes, the left list is a manual checklist ticked here and reset each day.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { rootUrl } from '#lib/hosts.ts';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -75,7 +75,7 @@
 				{/each}
 			{:else}
 				{#each data.checklist as c (c.item)}
-					<form method="POST" action="?/tick" use:enhance class="item">
+					<form method="POST" action="?/tick" use:stay class="item">
 						<input type="hidden" name="item" value={c.item} />
 						<button class="mark {c.done ? 'ok' : 'todo'} btn" aria-pressed={c.done} aria-label="{c.done ? 'Untick' : 'Tick'} {c.item}">{c.done ? '✓' : ''}</button>
 						<div class="body"><div class="zz-between"><strong class:struck={c.done}>{c.item}</strong><span class="zz-monol">{c.done ? 'Done' : ''}</span></div></div>
@@ -154,7 +154,7 @@
 							<div class="zz-between"><strong>{#if w.url}<a href={w.url} target="_blank" rel="noreferrer" style="color: inherit">{w.name}</a>{:else}{w.name}{/if}</strong><span class="zz-monol">{left(w.endAt)}</span></div>
 							<div class="zz-between" style="margin-top: 4px">
 								<span class="zz-sub" style="font-size: 12px">{w.amount ? `${w.amount} Polychromes` : 'Rewards in the notice'}</span>
-								<form method="POST" action="?/webdone" use:enhance><input type="hidden" name="id" value={w.id} /><button class="zz-btn">Done</button></form>
+								<form method="POST" action="?/webdone" use:stay><input type="hidden" name="id" value={w.id} /><button class="zz-btn">Done</button></form>
 							</div>
 						</div>
 					</div>

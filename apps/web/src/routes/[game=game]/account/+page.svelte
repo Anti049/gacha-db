@@ -4,7 +4,7 @@
   tiles; the read-only share link (copy, revoke or make one); the optional achievement checklist.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { MetaLine } from '@gp/ui';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -71,11 +71,11 @@
 				<p class="zz-sub small">Shows roster and builds only; no accounts, alerts or AI.</p>
 				<div class="zz-row" style="gap: 8px">
 					<button class="zz-btn" type="button" onclick={() => data.share && copy(data.share.url)}>{copied ? 'Copied' : 'Copy'}</button>
-					<form method="POST" action="?/revoke" use:enhance><button class="zz-btn">Revoke</button></form>
+					<form method="POST" action="?/revoke" use:stay><button class="zz-btn">Revoke</button></form>
 				</div>
 			{:else}
 				<p class="zz-sub small">A link anyone can open to see this profile's roster and builds, without signing in. It never shows accounts, alerts or AI.</p>
-				<form method="POST" action="?/share" use:enhance><button class="zz-btn on">Make a link</button></form>
+				<form method="POST" action="?/share" use:stay><button class="zz-btn on">Make a link</button></form>
 			{/if}
 		</section>
 
@@ -83,7 +83,7 @@
 			<div class="zz-titlerow split"><h2 id="ach-h" class="zz-h2s">Achievements</h2><span class="zz-monol">OPTIONAL · {data.achOn ? 'ON' : 'OFF'}</span></div>
 			{#if !data.achOn}
 				<p class="zz-sub small">A checklist from the wiki that you tick yourself. Off by default because it is manual data.</p>
-				<form method="POST" action="?/achievements" use:enhance><input type="hidden" name="on" value="1" /><button class="zz-btn wide">Turn on</button></form>
+				<form method="POST" action="?/achievements" use:stay><input type="hidden" name="on" value="1" /><button class="zz-btn wide">Turn on</button></form>
 			{:else if data.achievements && data.achievements.total}
 				{@const a = data.achievements}
 				<p class="zz-sub small">{a.done} of {a.total} ticked. The list comes from the ZZZ wiki (CC BY-SA) and refreshes weekly.</p>
@@ -93,7 +93,7 @@
 				<ul class="ach">
 					{#each a.items as it (it.id)}
 						<li>
-							<form method="POST" action="?/tick" use:enhance>
+							<form method="POST" action="?/tick" use:stay>
 								<input type="hidden" name="id" value={it.id} /><input type="hidden" name="done" value={it.done ? '0' : '1'} />
 								<button class="box" class:on={it.done} aria-pressed={it.done} aria-label="{it.done ? 'Untick' : 'Tick'} {it.name}">{it.done ? '✓' : ''}</button>
 							</form>
@@ -101,10 +101,10 @@
 						</li>
 					{/each}
 				</ul>
-				<form method="POST" action="?/achievements" use:enhance><input type="hidden" name="on" value="0" /><button class="zz-btn">Turn off</button></form>
+				<form method="POST" action="?/achievements" use:stay><input type="hidden" name="on" value="0" /><button class="zz-btn">Turn off</button></form>
 			{:else}
 				<p class="zz-sub small">Turned on: the list arrives with the next weekly wiki run (Tuesday morning), or an admin can run the achievements job now.</p>
-				<form method="POST" action="?/achievements" use:enhance><input type="hidden" name="on" value="0" /><button class="zz-btn">Turn off</button></form>
+				<form method="POST" action="?/achievements" use:stay><input type="hidden" name="on" value="0" /><button class="zz-btn">Turn off</button></form>
 			{/if}
 		</section>
 	</div>

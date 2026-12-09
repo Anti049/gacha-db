@@ -4,7 +4,7 @@
   (only until a source has a value).
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import type { FieldSpec } from '@gp/core';
 	let {
 		fields,
@@ -27,7 +27,7 @@
 	}
 </script>
 
-<form method="POST" action="?/save" use:enhance class="card pad form">
+<form method="POST" action="?/save" use:stay class="card pad form">
 	{#each fields as f (f.name)}
 		<label class="field">
 			<span class="row">

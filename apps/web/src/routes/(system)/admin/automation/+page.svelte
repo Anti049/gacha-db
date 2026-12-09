@@ -4,7 +4,7 @@
   then the last failure with its screenshot, the schedule and switches, and who does what.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
 	const when = (iso: string | null | undefined) => {
@@ -55,14 +55,14 @@
 				</div>
 				{#if data.status}
 					<div class="sys-row">
-						{#if !data.status.current}<form method="POST" action="?/run" use:enhance><button class="sys-btn primary">Run now (enabled games)</button></form>{/if}
-						<form method="POST" action="?/vm" use:enhance><input type="hidden" name="action" value="start" /><button class="sys-btn">Start VM only</button></form>
-						<form method="POST" action="?/vm" use:enhance><input type="hidden" name="action" value={data.status.vm === 'running' ? 'stop' : 'force-stop'} /><button class="sys-btn">{data.status.vm === 'running' ? 'Shut down' : 'Force off'}</button></form>
+						{#if !data.status.current}<form method="POST" action="?/run" use:stay><button class="sys-btn primary">Run now (enabled games)</button></form>{/if}
+						<form method="POST" action="?/vm" use:stay><input type="hidden" name="action" value="start" /><button class="sys-btn">Start VM only</button></form>
+						<form method="POST" action="?/vm" use:stay><input type="hidden" name="action" value={data.status.vm === 'running' ? 'stop' : 'force-stop'} /><button class="sys-btn">{data.status.vm === 'running' ? 'Shut down' : 'Force off'}</button></form>
 					</div>
 					{#if data.status.current}
 						<div class="step">
 							<div class="sys-strong">{data.status.current.game ? gameName(data.status.current.game) : 'Starting'}{data.status.current.step ? `: ${data.status.current.step}` : ''} <span class="sys-small">· since {when(data.status.current.startedAt)}</span></div>
-							<form method="POST" action="?/stop" use:enhance><button class="sys-btn">Stop run</button></form>
+							<form method="POST" action="?/stop" use:stay><button class="sys-btn">Stop run</button></form>
 						</div>
 					{:else if lastRun}
 						<p class="sys-small" style={lastRun.result === 'ok' ? 'color: #7EE2A8' : 'color: #F5B971'}>Run {lastRun.result === 'ok' ? 'finished' : lastRun.result} {when(lastRun.finishedAt)} · results are on the Today page · VM shut down.</p>
@@ -75,12 +75,12 @@
 					<div class="sys-row"><h2 id="mt" class="sys-h2" style="font-size: 16px">Maintenance ahead</h2><span class="pill warn">From official notice</span></div>
 					<p style="margin: 0; font-size: 14px; line-height: 1.5">{gameName(data.afterMaintenance.game)} version {data.afterMaintenance.version} update: runs for {gameName(data.afterMaintenance.game)} are paused until {when(data.afterMaintenance.at)}. When it ends, the VM updates the game through its launcher, then runs it once.</p>
 					<div class="sys-row">
-						<form method="POST" action="?/resume" use:enhance><button class="sys-btn" disabled>Keep pause</button></form>
-						<form method="POST" action="?/skipAfter" use:enhance><button class="sys-btn">Don't run after maintenance</button></form>
+						<form method="POST" action="?/resume" use:stay><button class="sys-btn" disabled>Keep pause</button></form>
+						<form method="POST" action="?/skipAfter" use:stay><button class="sys-btn">Don't run after maintenance</button></form>
 					</div>
 				</section>
 			{:else if data.status?.pausedUntil}
-				<section class="sys-card"><div class="sys-h2-row"><span>Scheduled runs paused until <strong>{when(data.status.pausedUntil)}</strong></span><form method="POST" action="?/resume" use:enhance><button class="sys-btn">Resume</button></form></div></section>
+				<section class="sys-card"><div class="sys-h2-row"><span>Scheduled runs paused until <strong>{when(data.status.pausedUntil)}</strong></span><form method="POST" action="?/resume" use:stay><button class="sys-btn">Resume</button></form></div></section>
 			{/if}
 
 			{#if data.config}
@@ -90,7 +90,7 @@
 						{@const c = data.config.games[g.id]}
 						{@const last = lastFor(g.id)}
 						{#if c}
-							<form method="POST" action="?/game" use:enhance class="game">
+							<form method="POST" action="?/game" use:stay class="game">
 								<input type="hidden" name="game" value={g.id} />
 								<input type="checkbox" name="enabled" checked={c.enabled} onchange={submit} aria-label="Run {g.name}" class="box" />
 								<div style="flex: 1; min-width: 200px">
@@ -131,14 +131,14 @@
 						<img class="shot" src="/admin/automation/screenshot/{encodeURIComponent(lastFailure.runId)}/{encodeURIComponent(lastFailure.screenshots[0])}" alt="Screenshot from the VM at the moment of failure" />
 					{:else}<div class="shot empty">No screenshot from this failure</div>{/if}
 					<p class="sys-note">Sent to the admin alert channels with the screenshot. The next scheduled run tries again.</p>
-					<form method="POST" action="?/run" use:enhance><input type="hidden" name="game" value={lastFailure.game} /><button class="sys-btn">Run {gameName(lastFailure.game)} again</button></form>
+					<form method="POST" action="?/run" use:stay><input type="hidden" name="game" value={lastFailure.game} /><button class="sys-btn">Run {gameName(lastFailure.game)} again</button></form>
 				{:else}<p class="sys-note">No failures in the last 20 runs.</p>{/if}
 			</section>
 
 			<section aria-labelledby="sc" class="sys-card">
 				<h2 id="sc" class="sys-h2">Schedule</h2>
 				{#if data.config}
-					<form method="POST" action="?/config" use:enhance class="sched">
+					<form method="POST" action="?/config" use:stay class="sched">
 						<label class="sys-field">Daily run<input class="sys-input" name="runAt" value={data.config.runAt} pattern="[0-2][0-9]:[0-5][0-9]" required aria-describedby="runat-h" /></label>
 						<span id="runat-h" class="sys-tiny" style="margin-top: -6px">HH:MM in gacha-dailies' time zone — after the daily reset</span>
 						<label class="sys-field">Force-off timeout

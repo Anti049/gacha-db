@@ -3,7 +3,7 @@
   per category — label, title and status (WIKI, APPROVED, AI DRAFT, YOURS, EXTERNAL).
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { page } from '$app/state';
 	import { GUIDE_CATEGORIES, GUIDE_STATUS, guideHref } from '#lib/ui/guides.ts';
 	import { MetaLine } from '@gp/ui';
@@ -50,12 +50,12 @@
 		{#each data.proposals as p (p.characterId + p.investment)}
 			<div class="zz-line" style="gap: 12px; align-items: center; flex-wrap: wrap">
 				<span style="flex: 1; min-width: 220px"><b style="color: #f1f1ec">{data.chars[p.characterId]?.name ?? p.characterId} {p.investment === 'W' ? 'signature W-Engine' : p.investment}</b><span class="zz-sub" style="display: block; font-size: 13px">{p.why} · {p.source}</span></span>
-				<form method="POST" action="?/approveValue" use:enhance class="zz-row" style="gap: 6px">
+				<form method="POST" action="?/approveValue" use:stay class="zz-row" style="gap: 6px">
 					<input type="hidden" name="id" value={p.characterId} /><input type="hidden" name="investment" value={p.investment} />
 					<input class="zz-input" name="gain" type="number" min="0" max="15" step="0.5" value={p.gain} aria-label="Gain per team" style="width: 80px" />
 					<button class="zz-btn ok">Approve</button>
 				</form>
-				<form method="POST" action="?/rejectValue" use:enhance><input type="hidden" name="id" value={p.characterId} /><input type="hidden" name="investment" value={p.investment} /><button class="zz-btn no">Reject</button></form>
+				<form method="POST" action="?/rejectValue" use:stay><input type="hidden" name="id" value={p.characterId} /><input type="hidden" name="investment" value={p.investment} /><button class="zz-btn no">Reject</button></form>
 			</div>
 		{/each}
 	</section>

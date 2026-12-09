@@ -4,7 +4,7 @@
   or an override; image upload for art and icons; bulk paste with a preview before anything saves.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { page } from '$app/state';
 	import type { FieldSpec } from '@gp/core';
 	import type { PageProps } from './$types';
@@ -89,7 +89,7 @@
 				{#if data.gap}<p class="sys-note" style="color: #F5B971">Opened from a data gap: {data.gap}.</p>{/if}
 				{#if page.url.searchParams.get('saved') === '1'}<div class="okbox">Saved. The merge ran for {data.tab.label.toLowerCase()}; anything this changes shows with a MANUAL badge, and the audit log is updated.</div>{/if}
 				{#if form && 'cleared' in form}<div class="okbox">Cleared. The sources' values are back.</div>{/if}
-				<form method="POST" action="?/save" use:enhance class="fields">
+				<form method="POST" action="?/save" use:stay class="fields">
 					{#each data.fields as f (f.name)}
 						{@const s = synced(f)}
 						{@const m = sel.manualFields[f.name]}
@@ -128,7 +128,7 @@
 				{#if art}
 					<div class="field" style="border-top: 1px solid #1F232C; padding-top: 16px">
 						<div class="sys-strong">{art.name === 'artUrl' ? 'Banner art' : 'Icon'}</div>
-						<form method="POST" action="?/upload" enctype="multipart/form-data" use:enhance class="drop">
+						<form method="POST" action="?/upload" enctype="multipart/form-data" use:stay class="drop">
 							<label class="dropzone">Drop an image or choose a file<span class="sys-tiny">PNG, JPEG or WebP · up to 5 MB · converted to WebP</span><input type="file" name="file" accept="image/png,image/jpeg,image/webp" onchange={(e) => (e.currentTarget as HTMLInputElement).form?.requestSubmit()} /></label>
 						</form>
 						{#if form && 'uploadError' in form}<p class="sys-bad sys-note">{form.uploadError}</p>{/if}
@@ -148,7 +148,7 @@
 		<section aria-labelledby="bp" class="sys-card">
 			<div class="sys-h2-row"><h2 id="bp" class="sys-h2">Bulk paste</h2><span class="pill">CSV / JSON</span></div>
 			<p class="sys-note">For a whole version's {data.tab.label.toLowerCase()} on patch day. Checked against the same rules as the form; nothing saves until you confirm the preview.</p>
-			<form method="POST" action="?/bulk" use:enhance class="fields">
+			<form method="POST" action="?/bulk" use:stay class="fields">
 				<textarea class="sys-input" name="text" rows="5" placeholder={SAMPLE[data.tab.slug] ?? ''} bind:value={bulkText}>{form && 'text' in form ? form.text : ''}</textarea>
 				<label class="sys-row sys-small"><input type="radio" name="mode" value="fallback" checked style="accent-color: #8EC5FF" /> Fallback <input type="radio" name="mode" value="override" style="accent-color: #8EC5FF; margin-left: 10px" /> Override</label>
 				{#if bulk}

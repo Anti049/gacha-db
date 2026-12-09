@@ -117,15 +117,7 @@ test('7. Settings beta shows BETA on Meta; an admin fallback banner shows MANUAL
 
 	// A fallback banner entered by the admin, with an uploaded image, appears on the Calendar marked MANUAL.
 	await open(page, '/admin/data/zzz/banners?new=1');
-	const start = new Date(Date.now() + 86_400_000).toISOString().slice(0, 16);
-	const end = new Date(Date.now() + 15 * 86_400_000).toISOString().slice(0, 16);
-	await page.getByRole('textbox', { name: /^ID/ }).fill('9.9:E2E Channel');
-	await page.getByRole('textbox', { name: /^Channel name/ }).fill('E2E Channel');
-	await page.getByRole('combobox', { name: /^Kind/ }).selectOption('character');
-	await page.getByRole('textbox', { name: /^Version/ }).fill('9.9');
-	await page.getByRole('textbox', { name: /^Featured S-rank ids/ }).fill('1191');
-	await page.locator('#f-startAt').fill(start);
-	await page.locator('#f-endAt').fill(end);
+	// Upload first: the upload refreshes the form, so the other fields are typed once it has landed.
 	await page.locator('input[type=file]').setInputFiles({
 		name: 'art.png',
 		mimeType: 'image/png',
@@ -135,6 +127,16 @@ test('7. Settings beta shows BETA on Meta; an admin fallback banner shows MANUAL
 			'base64',
 		),
 	});
+	await expect(page.locator('#f-artUrl')).toHaveValue(/\/assets\//);
+	const start = new Date(Date.now() + 86_400_000).toISOString().slice(0, 16);
+	const end = new Date(Date.now() + 15 * 86_400_000).toISOString().slice(0, 16);
+	await page.getByRole('textbox', { name: /^ID/ }).fill('9.9:E2E Channel');
+	await page.getByRole('textbox', { name: /^Channel name/ }).fill('E2E Channel');
+	await page.getByRole('combobox', { name: /^Kind/ }).selectOption('character');
+	await page.getByRole('textbox', { name: /^Version/ }).fill('9.9');
+	await page.getByRole('textbox', { name: /^Featured S-rank ids/ }).fill('1191');
+	await page.locator('#f-startAt').fill(start);
+	await page.locator('#f-endAt').fill(end);
 	await page.getByRole('button', { name: 'Save and merge' }).click();
 	await expect(page.getByText(/saved|merged/i).first()).toBeVisible();
 	await page.goto('/zzz/calendar');

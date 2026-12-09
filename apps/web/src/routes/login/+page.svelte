@@ -1,7 +1,7 @@
 <!-- Sign-in, or "create the first account" on a fresh install. -->
 <script lang="ts">
+	import { stay } from '#lib/ui/stay.ts';
 	import '#lib/ui/sys.css';
-	import { enhance } from '$app/forms';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
 </script>
@@ -14,7 +14,7 @@
 		<div class="sys-brand" style="padding: 0">Gacha Planner</div>
 		<h1 class="sys-h1" style="font-size: 26px; margin: 0">{data.firstRun ? 'Create the first account' : 'Sign in'}</h1>
 		{#if data.firstRun}<p class="sys-note">This account becomes the admin. Profiles you already have move to it.</p>{/if}
-		<form method="POST" use:enhance style="display: flex; flex-direction: column; gap: 12px">
+		<form method="POST" use:stay style="display: flex; flex-direction: column; gap: 12px">
 			<input type="hidden" name="next" value={data.next} />
 			<label class="sys-field">Name<input class="sys-input" name="name" autocomplete="username" required /></label>
 			<label class="sys-field">Password<input class="sys-input" name="password" type="password" autocomplete={data.firstRun ? 'new-password' : 'current-password'} minlength={data.firstRun ? 10 : undefined} required /></label>

@@ -3,7 +3,7 @@
   open the matching form pre-filled, recent manual changes; game data shortcuts and where admin alerts go.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	let game = $state('zzz');
@@ -76,7 +76,7 @@
 					<div class="sys-h2-row"><strong>{s.name}</strong><span class="pill bad">Failing · {s.failures} run{s.failures === 1 ? '' : 's'}</span></div>
 					<div class="sys-small" style="color: #C9CEDA">{s.error ? s.error.slice(0, 120) : 'Unknown error'}{s.errorAt ? ` since ${when(s.errorAt)}` : ''} · last success {ago(s.lastOk)} · {s.feeds} may go stale</div>
 					<div class="sys-row">
-						{#if s.job}<form method="POST" action="?/retry" use:enhance><input type="hidden" name="job" value={s.job} /><button class="sys-btn">Retry now</button></form>{/if}
+						{#if s.job}<form method="POST" action="?/retry" use:stay><input type="hidden" name="job" value={s.job} /><button class="sys-btn">Retry now</button></form>{/if}
 						<a class="sys-btn" href="/settings">Source settings</a>
 					</div>
 				</div>

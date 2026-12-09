@@ -3,7 +3,7 @@
   ★ WANTED AGENT flag, title (linking out) and summary. Your YouTube channels are managed below the feed.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { MetaLine } from '@gp/ui';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
@@ -45,14 +45,14 @@
 <section class="zz-card" aria-labelledby="ch-h">
 	<div class="zz-titlerow" style="gap: 12px"><h2 id="ch-h" class="zz-h2s">Your channels</h2><span class="zz-monol">YOUTUBE · THE OFFICIAL CHANNEL IS ALWAYS INCLUDED</span></div>
 	{#each data.channels as c (c.id)}
-		<form method="POST" action="?/removeChannel" use:enhance class="zz-line" style="gap: 10px; align-items: center">
+		<form method="POST" action="?/removeChannel" use:stay class="zz-line" style="gap: 10px; align-items: center">
 			<input type="hidden" name="id" value={c.id} />
 			<a class="grow" href="https://www.youtube.com/channel/{c.id}" target="_blank" rel="noreferrer" style="color: #f1f1ec">{c.name}</a>
 			<span class="zz-monos">{c.id}</span>
 			<button class="zz-btn sm" aria-label="Stop following {c.name}">✕</button>
 		</form>
 	{/each}
-	<form method="POST" action="?/addChannel" use:enhance class="zz-row" style="gap: 8px; flex-wrap: wrap">
+	<form method="POST" action="?/addChannel" use:stay class="zz-row" style="gap: 8px; flex-wrap: wrap">
 		<input class="zz-input" name="channel" placeholder="youtube.com/channel/UC… or UC…" aria-label="Channel URL or id" style="flex: 2; min-width: 260px" />
 		<input class="zz-input" name="name" placeholder="Name (optional)" aria-label="Channel name" style="flex: 1; min-width: 160px" />
 		<button class="zz-btn on">Follow</button>

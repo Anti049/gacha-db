@@ -4,6 +4,7 @@
   change only after an approval. Admins only (the page does not render it for members).
 -->
 <script lang="ts">
+	import { stay } from '#lib/ui/stay.ts';
 	import type { Action } from 'svelte/action';
 	interface Proposal { id: number; kind: string; aName: string; bLabel: string; points: number; why: string; quote: string | null; url: string | null; model: string }
 	let { proposals, last, enhance }: { proposals: Proposal[]; last: { id: number; status: string; label: string } | null; enhance: Action<HTMLFormElement> } = $props();
@@ -29,7 +30,7 @@
 					<span class="why">{p.why}</span>
 					{#if p.quote}<em class="quote">“{p.quote}”{#if p.url} <a class="zz-lime" href={p.url} rel="noreferrer" target="_blank">source</a>{/if}</em>{/if}
 					{#if editing === p.id}
-						<form method="POST" action="?/approveRule" use:enhance class="row" onsubmit={() => (editing = null)}>
+						<form method="POST" action="?/approveRule" use:stay class="row" onsubmit={() => (editing = null)}>
 							<input type="hidden" name="id" value={p.id} />
 							{#if p.kind === 'synergy' || p.kind === 'anti'}<label class="row dim">Points <input class="zz-input num" name="points" type="number" min="-20" max="20" value={p.points} /></label>{/if}
 							<input class="zz-input grow" name="why" value={p.why} aria-label="Reason" />
@@ -40,16 +41,16 @@
 				</div>
 				{#if editing !== p.id}
 					<div class="row acts">
-						<form method="POST" action="?/approveRule" use:enhance><input type="hidden" name="id" value={p.id} /><button class="zz-btn ok">Approve</button></form>
+						<form method="POST" action="?/approveRule" use:stay><input type="hidden" name="id" value={p.id} /><button class="zz-btn ok">Approve</button></form>
 						<button class="zz-btn" type="button" onclick={() => (editing = p.id)}>Edit</button>
-						<form method="POST" action="?/rejectRule" use:enhance><input type="hidden" name="id" value={p.id} /><button class="zz-btn no">Reject</button></form>
+						<form method="POST" action="?/rejectRule" use:stay><input type="hidden" name="id" value={p.id} /><button class="zz-btn no">Reject</button></form>
 					</div>
 				{/if}
 			</article>
 		{:else}
 			<p class="dim">Nothing to review. New agents' kits are read automatically when AI assist is on.</p>
 		{/each}
-		{#if last}<form method="POST" action="?/undoRule" use:enhance><button class="zz-btn undo">{last.status === 'approved' ? 'Approved ✓' : 'Rejected'} · Undo</button></form>{/if}
+		{#if last}<form method="POST" action="?/undoRule" use:stay><button class="zz-btn undo">{last.status === 'approved' ? 'Approved ✓' : 'Rejected'} · Undo</button></form>{/if}
 	{/if}
 </section>
 

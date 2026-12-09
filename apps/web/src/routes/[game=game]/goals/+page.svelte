@@ -4,7 +4,7 @@
   and when every goal is farmed. Counts read from screenshots (9B.8) wait for confirmation at the end.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { stay } from '#lib/ui/stay.ts';
 	import { MetaLine, Tile } from '@gp/ui';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -45,7 +45,7 @@
 				<div class="zz-row" style="gap: 12px; align-items: center">
 					<Tile name={c?.name ?? g.characterId} src={c?.iconUrl ?? null} attribute={c?.attribute ?? null} size={40} />
 					<a class="gn grow" href="{data.base}/agent/{g.characterId}">{c?.name ?? g.characterId} — Lv 60 · skills &amp; core</a>
-					<form method="POST" action="?/remove" use:enhance><input type="hidden" name="id" value={g.id} /><button class="zz-btn sm" aria-label="Remove goal">✕</button></form>
+					<form method="POST" action="?/remove" use:stay><input type="hidden" name="id" value={g.id} /><button class="zz-btn sm" aria-label="Remove goal">✕</button></form>
 				</div>
 				{#if g.dueAt}<div class="zz-between zz-monol"><span>TARGET DATE</span><span>{new Date(g.dueAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span></div>{/if}
 				<div class="zz-between zz-monol"><span>STATUS</span><span>{g.owned ? 'owned, building' : 'pre-farm, not pulled yet'}</span></div>
@@ -54,7 +54,7 @@
 			</article>
 		{/each}
 		{#if adding || !data.goals.length}
-			<form method="POST" action="?/add" use:enhance class="zz-row addform" onsubmit={() => (adding = false)}>
+			<form method="POST" action="?/add" use:stay class="zz-row addform" onsubmit={() => (adding = false)}>
 				<select class="zz-input grow" name="id" aria-label="Agent"><option value="">Pick an agent to build…</option>{#each chars as c (c.id)}<option value={c.id}>{c.name}</option>{/each}</select>
 				<button class="zz-btn on">Add goal</button>
 			</form>
@@ -74,7 +74,7 @@
 							<td><b>{m.name}</b></td>
 							<td>{fmt(m.need)}</td>
 							<td>
-								<form method="POST" action="?/inventory" use:enhance>
+								<form method="POST" action="?/inventory" use:stay>
 									<input type="hidden" name="name" value={m.name} />
 									<input class="have" name="count" type="number" min="0" value={m.have} aria-label="{m.name} you have" onchange={(e) => (e.currentTarget as HTMLInputElement).form?.requestSubmit()} />
 								</form>
@@ -118,15 +118,15 @@
 		<div class="zz-row" style="gap: 8px">
 			<h2 id="ocr-h" class="zz-h2s grow">Counts read from screenshots</h2>
 			<span class="zz-tag" style="background: #8ec5ff; color: #0a0a0a">OCR</span>
-			<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value="all" /><input type="hidden" name="decision" value="confirm" /><button class="zz-btn on">Confirm all</button></form>
-			<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value="all" /><input type="hidden" name="decision" value="reject" /><button class="zz-btn">Reject all</button></form>
+			<form method="POST" action="?/proposals" use:stay><input type="hidden" name="id" value="all" /><input type="hidden" name="decision" value="confirm" /><button class="zz-btn on">Confirm all</button></form>
+			<form method="POST" action="?/proposals" use:stay><input type="hidden" name="id" value="all" /><input type="hidden" name="decision" value="reject" /><button class="zz-btn">Reject all</button></form>
 		</div>
 		<p class="zz-sub">An experiment: the dailies VM photographed your inventory and these numbers were read from the pictures. Check them before confirming.</p>
 		{#each data.proposals as p (p.id)}
 			<div class="zz-line" style="gap: 8px; align-items: center">
 				<span class="grow">{p.materialId}</span><span class="zz-monol">{p.current} → {p.count}</span>
-				<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="confirm" /><button class="zz-btn sm">Confirm</button></form>
-				<form method="POST" action="?/proposals" use:enhance><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="reject" /><button class="zz-btn sm">Reject</button></form>
+				<form method="POST" action="?/proposals" use:stay><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="confirm" /><button class="zz-btn sm">Confirm</button></form>
+				<form method="POST" action="?/proposals" use:stay><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="reject" /><button class="zz-btn sm">Reject</button></form>
 			</div>
 		{/each}
 	</section>
