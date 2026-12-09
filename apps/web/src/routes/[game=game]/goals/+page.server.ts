@@ -8,6 +8,7 @@ import { goalsPlan } from '@gp/server';
 import { fail } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
 import { characterIndex } from '#lib/server/cache.ts';
+import { backWhenPlainPost } from '#lib/server/forms.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals, params }) => {
@@ -98,7 +99,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 };
 
 export const actions: Actions = {
-	add: async ({ request, locals, params }) => {
+	add: async ({ request, locals, params, url }) => {
 		const id = String((await request.formData()).get('id') ?? '');
 		if (!id) return fail(400, { error: 'Pick an agent' });
 		getDb()
@@ -109,6 +110,7 @@ export const actions: Actions = {
 				target: { kind: 'character', id, level: 60 },
 			})
 			.run();
+		backWhenPlainPost(request, url);
 		return { ok: true };
 	},
 	remove: async ({ request, locals }) => {

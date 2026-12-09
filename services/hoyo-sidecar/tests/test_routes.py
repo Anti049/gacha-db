@@ -265,3 +265,111 @@ def test_diary_lists_months(api, monkeypatch):
     r = api.post("/zzz/diary", json={**COOKIES, "month": "202611"}, headers=AUTH).json()
     assert r["month"] == "202611" and r["monthOptions"] == ["202612", "202611"]
     assert r["polychromeBySource"][0] == {"source": "daily_activity_rewards", "amount": 500, "percent": 100}
+
+
+def test_every_route_answers_in_fake_mode(api, monkeypatch):
+    """SIDECAR_FAKE=1 serves sample data on every account route, so the app runs with no HoYoLAB at all."""
+    monkeypatch.setenv("SIDECAR_FAKE", "1")
+    for path, extra in [
+        ("/zzz/roster", {}),
+        ("/zzz/notes", {}),
+        ("/zzz/shiyu", {}),
+        ("/zzz/deadly-assault", {}),
+        ("/zzz/calendar", {}),
+        ("/zzz/gacha-info", {}),
+        ("/zzz/income", {}),
+        ("/zzz/diary", {}),
+        ("/zzz/diary", {"month": "202611"}),
+        ("/zzz/diary-detail", {"month": "202611"}),
+        ("/zzz/diary-detail", {"month": "202611", "type": "PolychromesData"}),
+        ("/checkin", {}),
+        ("/checkin/status", {}),
+        ("/redeem", {"codes": ["A", "B"]}),
+        ("/mimo", {}),
+        ("/gacha-log", {"url": "https://x.test/?authkey=k"}),
+    ]:
+        r = api.post(path, json={**COOKIES, **extra}, headers=AUTH)
+        assert r.status_code == 200, path
+    shiyu = api.post("/zzz/shiyu", json=COOKIES, headers=AUTH).json()
+    assert shiyu["current"]["start"] < shiyu["current"]["end"]
+    assert api.post("/zzz/diary", json={**COOKIES, "month": "202612"}, headers=AUTH).json()[
+        "polychromeBySource"
+    ]
+
+
+def test_checkin_status_and_unknown_game(api, monkeypatch):
+    async def info(self, *, game=None, lang=None):
+        return NS(signed_in=True, claimed_rewards=9)
+
+    monkeypatch.setattr(genshin.Client, "get_reward_info", info)
+    r = api.post("/checkin/status", json={**COOKIES, "game": "hsr"}, headers=AUTH)
+    assert r.json() == {"signedToday": True, "daysThisMonth": 9}
+    bad = api.post("/checkin", json={**COOKIES, "game": "wuwa"}, headers=AUTH)
+    assert bad.status_code >= 400 and bad.json()["error"] == "unknown_game"
+
+
+def test_redeem_needs_a_uid(api):
+    r = api.post("/redeem", json={"cookies": COOKIES["cookies"], "codes": ["A"]}, headers=AUTH)
+    assert r.json()["error"] == "uid_required"
+
+
+def test_mimo_finishes_visit_tasks_and_claims(api, monkeypatch):
+    """Visit-type tasks are finished and claimed; play tasks are left alone; a refused claim is skipped."""
+    tasks = [
+        NS(id=1, status=NS(name="ONGOING"), type=NS(name="VISIT")),
+        NS(id=2, status=NS(name="ONGOING"), type=NS(name="PLAY")),
+        NS(id=3, status=NS(name="FINISHED"), type=NS(name="PLAY")),
+    ]
+    done = []
+
+    async def get_tasks(self, *, game=None):
+        return tasks
+
+    async def finish(self, task_id, *, game=None):
+        done.append(("finish", task_id))
+
+    async def claim(self, task_id, *, game=None):
+        if task_id == 3:
+            raise genshin.errors.GenshinException({"retcode": -1, "message": "no"})
+        done.append(("claim", task_id))
+
+    async def points(self, *, game=None):
+        return 120
+
+    monkeypatch.setattr(genshin.Client, "get_mimo_tasks", get_tasks)
+    monkeypatch.setattr(genshin.Client, "finish_mimo_task", finish)
+    monkeypatch.setattr(genshin.Client, "claim_mimo_task_reward", claim)
+    monkeypatch.setattr(genshin.Client, "get_mimo_point_count", points)
+    r = api.post("/mimo", json=COOKIES, headers=AUTH).json()
+    assert r == {"finished": [1], "claimed": [1], "points": 120}
+    assert ("finish", 2) not in done
+
+
+def test_endgame_mappers():
+    """Shiyu and Deadly Assault summaries keep what the planner reads and the raw detail beside them."""
+    t0 = datetime(2026, 12, 1, 4, tzinfo=UTC)
+    shiyu = zroutes.map_shiyu(
+        NS(schedule_id=7, begin_time=t0, end_time=t0 + timedelta(days=14), passed_fifth_floor=True)
+    )
+    assert shiyu["scheduleId"] == 7 and shiyu["cleared"] is True and shiyu["end"].startswith("2026-12-15")
+    da = zroutes.map_assault(
+        NS(
+            id=3,
+            start_time=t0,
+            end_time=t0,
+            has_data=True,
+            total_score=41820,
+            total_star=7,
+            rank_percent="12.4",
+            challenges=[
+                NS(boss=NS(name="Kusarikku"), score=14600, star=3, agents=[NS(id=1191)], bangboo=None)
+            ],
+        )
+    )
+    assert da["challenges"][0] == {
+        "boss": "Kusarikku",
+        "score": 14600,
+        "stars": 3,
+        "agents": ["1191"],
+        "bangboo": None,
+    }

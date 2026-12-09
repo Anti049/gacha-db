@@ -1,4 +1,5 @@
-# Lint, typecheck and test on every push and pull request.
+# Every push and pull request: lint, typecheck, unit and fixture tests with coverage gates, component tests,
+# the end-to-end journeys against a seeded database, and both Python services (Phase 11).
 name: ci
 on: [push, pull_request]
 jobs:
@@ -11,7 +12,29 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun test
-  # The Python HoYoLAB sidecar (Phase 4): lint and tests with a fake genshin.py client.
+      # 90% of lines in @gp/engine, 80% in the ZZZ adapter (package totals; see scripts/coverage-gate.ts).
+      - run: bun run coverage
+      # Svelte component tests (Vitest + Testing Library in jsdom).
+      - run: bun run test:components
+        working-directory: apps/web
+  # The seven user journeys in Chromium: built app + worker run API + mock sidecar, fixtures only.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: bun run test:e2e
+        working-directory: apps/web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7
+  # The Python HoYoLAB sidecar (Phase 4): lint and tests with a fake genshin.py client, 80% coverage gate.
   sidecar:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: services/hoyo-sidecar } }
@@ -20,7 +43,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - run: uv run ruff check .
-      - run: uv run pytest
+      - run: uv run pytest --cov
   # The reference gacha-dailies API (Phase 9B): one test per route with a fake VM and orchestrator.
   dailies-api:
     runs-on: ubuntu-latest

@@ -1,0 +1,4 @@
+# `bun test` runs the unit and fixture tests. The web app's component tests (Vitest) and end-to-end specs
+# (Playwright) use their own runners, so Bun skips them (Phase 11).
+[test]
+pathIgnorePatterns = ["apps/web/e2e/**", "apps/web/src/**/*.test.ts", "**/node_modules/**"]

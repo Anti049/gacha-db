@@ -15,7 +15,9 @@
 		"typecheck": "tsc -b && bun run --filter '@gp/web' check && bun run --filter '@gp/ui' check && bun scripts/check-ui-imports.ts",
 		"db:generate": "bun run --filter '@gp/db' generate",
 		"db:migrate": "bun packages/db/src/migrate.ts",
-		"db:seed": "bun packages/db/src/seed.ts"
+		"db:seed": "bun packages/db/src/seed.ts",
+		"seed:test": "bun apps/worker/scripts/seed-test.ts",
+		"coverage": "bun scripts/coverage-gate.ts packages/engine 90 && bun scripts/coverage-gate.ts packages/adapters/zzz 80"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2",

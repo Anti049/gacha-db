@@ -2,6 +2,7 @@
      or pasted cookies, the linked game accounts, pull history import, other games and the UID fallback.
      The captcha is Geetest's own widget, loaded only when HoYoLAB asks for it. -->
 <script lang="ts">
+	import { stay } from '#lib/ui/stay.ts';
 	import { enhance } from '$app/forms';
 	import { GAMES } from '#lib/hosts.ts';
 	import type { PageProps } from './$types';
@@ -116,7 +117,7 @@
 				{/each}
 				{#if data.accounts.length}
 					<div class="sys-row">
-						<form method="POST" action="/settings?/syncAll" use:enhance><button class="sys-btn primary">Sync now</button></form>
+						<form method="POST" action="/settings?/syncAll" use:stay><button class="sys-btn primary">Sync now</button></form>
 					</div>
 				{/if}
 			{/if}

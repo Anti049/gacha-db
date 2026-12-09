@@ -19,9 +19,14 @@ import { JobRunner } from './runner';
 const db = getDb();
 migrateDb(db);
 const runner = new JobRunner(db, jobs);
+/**
+ * GP_SCHEDULE=off: no cron schedules and no catch-up, only the run API and the event loop. For the end-to-end
+ * tests (which must never reach the real sources) and for running jobs by hand while developing.
+ */
+const scheduled = process.env.GP_SCHEDULE !== 'off';
 
 for (const job of jobs) {
-	if (!job.cron) continue;
+	if (!job.cron || !scheduled) continue;
 	// protect: skip a tick while the previous run is still going.
 	new Cron(
 		job.cron,
@@ -101,6 +106,6 @@ const server = startHealthServer(db, runner);
 log({ msg: 'worker up', port: server.port, jobs: jobs.map((j) => j.name) });
 
 // Catch up one job at a time, after the server is listening so health checks pass meanwhile.
-const missed = missedJobs(db, jobs);
+const missed = scheduled ? missedJobs(db, jobs) : [];
 if (missed.length) log({ msg: 'catch-up', jobs: missed });
 for (const name of missed) await runner.run(name);

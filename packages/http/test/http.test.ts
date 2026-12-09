@@ -46,3 +46,39 @@ test('a 404 fails at once with HttpError', async () => {
 	await expect(getText(`${base}/missing`, { minGapMs: 0 })).rejects.toBeInstanceOf(HttpError);
 	expect(hits).toBe(1);
 });
+
+// The test hook: requests go to the stand-in, gaps and back-off are skipped, 5xx is retried, 4xx is not.
+import { getBytes, useFetch } from '../src/index';
+
+test('useFetch routes requests to a stand-in and retries 5xx without waiting', async () => {
+	let calls = 0;
+	useFetch(async (url) => {
+		calls++;
+		if (url.endsWith('/flaky') && calls < 3) return new Response('busy', { status: 503 });
+		if (url.endsWith('/gone')) return new Response('no', { status: 410 });
+		if (url.endsWith('/bin')) return new Response(new Uint8Array([1, 2, 3]));
+		return new Response('fine');
+	});
+	try {
+		const start = Date.now();
+		expect(await getText('https://example.test/flaky', { minGapMs: 5000 })).toBe('fine');
+		expect(calls).toBe(3);
+		expect(Date.now() - start).toBeLessThan(1000);
+		await expect(getText('https://example.test/gone')).rejects.toBeInstanceOf(HttpError);
+		expect([...(await getBytes('https://example.test/bin'))]).toEqual([1, 2, 3]);
+		await expect(getBytes('https://example.test/gone')).rejects.toBeInstanceOf(HttpError);
+	} finally {
+		useFetch(null);
+	}
+});
+
+test('a network error is retried and then reported as status 0', async () => {
+	useFetch(async () => {
+		throw new TypeError('connection refused');
+	});
+	try {
+		await expect(getText('https://example.test/down')).rejects.toMatchObject({ status: 0 });
+	} finally {
+		useFetch(null);
+	}
+});

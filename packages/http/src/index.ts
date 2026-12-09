@@ -6,6 +6,16 @@ export const USER_AGENT =
 	process.env.GP_USER_AGENT ?? 'GachaPlanner/1.0 (self-hosted; +https://github.com/Anti049/gacha-db)';
 
 const lastHit = new Map<string, number>();
+/**
+ * Test and seeding hook: when set, requests go to this function instead of the network and the polite gaps
+ * and retry back-off are skipped (they exist for real hosts). Set with useFetch(), cleared with useFetch(null).
+ */
+let stub: ((url: string, init: RequestInit) => Promise<Response>) | null = null;
+export function useFetch(fn: typeof stub) {
+	stub = fn;
+}
+const call = (url: string, init: RequestInit) => (stub ? stub(url, init) : fetch(url, init));
+const sleep = (ms: number) => (stub ? Promise.resolve() : Bun.sleep(ms));
 const etags = new Map<string, { etag: string; body: string }>();
 // Requests to one host run one after another, so the gap below holds even when callers run in parallel.
 const queues = new Map<string, Promise<unknown>>();
@@ -45,13 +55,13 @@ export function getText(url: string, o: GetOptions = {}): Promise<string> {
 		for (let attempt = 0; attempt < 4; attempt++) {
 			// Wait so we never hit one host more often than minGapMs.
 			const wait = (lastHit.get(host) ?? 0) + gap - Date.now();
-			if (wait > 0) await Bun.sleep(wait);
+			if (wait > 0) await sleep(wait);
 			lastHit.set(host, Date.now());
 			// ETags only make sense for GETs; a POST body changes what the response means.
 			const cached = o.method === 'POST' ? undefined : etags.get(url);
 			let res: Response;
 			try {
-				res = await fetch(url, {
+				res = await call(url, {
 					method: o.method ?? 'GET',
 					headers: {
 						'user-agent': USER_AGENT,
@@ -64,7 +74,7 @@ export function getText(url: string, o: GetOptions = {}): Promise<string> {
 				});
 			} catch {
 				// Network error or timeout: back off and retry like a 5xx.
-				await Bun.sleep(2 ** attempt * 2000);
+				await sleep(2 ** attempt * 2000);
 				continue;
 			}
 			if (res.status === 304 && cached) return cached.body;
@@ -76,7 +86,7 @@ export function getText(url: string, o: GetOptions = {}): Promise<string> {
 			}
 			// 4xx other than 429 will not fix itself: fail now so source health shows it.
 			if (res.status !== 429 && res.status < 500) throw new HttpError(url, res.status);
-			await Bun.sleep(2 ** attempt * 2000);
+			await sleep(2 ** attempt * 2000);
 		}
 		throw new HttpError(url, 0);
 	});
@@ -102,10 +112,10 @@ export function getBytes(
 		const gap = o.minGapMs ?? 500;
 		for (let attempt = 0; attempt < 3; attempt++) {
 			const wait = (lastHit.get(host) ?? 0) + gap - Date.now();
-			if (wait > 0) await Bun.sleep(wait);
+			if (wait > 0) await sleep(wait);
 			lastHit.set(host, Date.now());
 			try {
-				const res = await fetch(url, {
+				const res = await call(url, {
 					headers: { 'user-agent': USER_AGENT },
 					signal: AbortSignal.timeout(o.timeoutMs ?? 30_000),
 				});
@@ -114,7 +124,7 @@ export function getBytes(
 			} catch (e) {
 				if (e instanceof HttpError) throw e;
 			}
-			await Bun.sleep(2 ** attempt * 2000);
+			await sleep(2 ** attempt * 2000);
 		}
 		throw new HttpError(url, 0);
 	});

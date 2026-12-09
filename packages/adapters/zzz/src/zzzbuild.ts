@@ -2,7 +2,7 @@
 // Tiers and usage are community data (confidence 'community'). We keep names, tiers and numbers only —
 // never the site's written analysis. Polite: one request every 3 s.
 import type { Build, GameEvent, Patch, Source, TierRow, UsageRow } from '@gp/core';
-import { getText } from '@gp/http';
+import { getText, HttpError } from '@gp/http';
 import { eventId } from './news';
 import { matchName, toNumber } from './text';
 
@@ -233,8 +233,19 @@ export const zzzBuildBuilds: Source<Build> = {
 				unmatched.push(`zzz-build build: ${name}`);
 				continue;
 			}
-			const build = await page(`/agents/${slug}/build`);
-			const mats = await page(`/agents/${slug}/materials`);
+			let build: string;
+			let mats: string;
+			try {
+				build = await page(`/agents/${slug}/build`);
+				mats = await page(`/agents/${slug}/materials`);
+			} catch (e) {
+				// A brand-new agent can be on the tier list before its build page exists: report and go on.
+				if (e instanceof HttpError && e.status === 404) {
+					unmatched.push(`zzz-build build page missing: ${slug}`);
+					continue;
+				}
+				throw e;
+			}
 			raw.push({ key: `build:${slug}`, body: build }, { key: `materials:${slug}`, body: mats });
 			records.push(parseBuild(build, mats, c.id, slug));
 		}

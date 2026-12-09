@@ -1,0 +1,29 @@
+# Nightly live checks (Phase 11.5): every source once against the real site. A failure opens (or comments on)
+# one issue labelled "source-check", so a changed source is noticed before stale data is. No account calls.
+name: nightly
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - id: live
+        run: bun test ./packages/adapters/zzz/test/live/sources.live.ts 2>&1 | tee live.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          body="$(printf 'The nightly live check failed: %s\n\n```\n%s\n```' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(tail -60 live.txt)")"
+          gh label create source-check --color D93F0B --description "A live source check failed" 2>/dev/null || true
+          open=$(gh issue list --label source-check --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "Live source check failed" --label source-check --body "$body"; fi
