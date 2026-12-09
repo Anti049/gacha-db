@@ -20,6 +20,6 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2",
 		"@types/bun": "latest",
-		"typescript": "^6"
+		"typescript": "^7"
 	}
 }
