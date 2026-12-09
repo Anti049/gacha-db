@@ -37,3 +37,5 @@ The Cloudflare Tunnel option in 12.7 adds `TUNNEL_TOKEN` (compose) and sets `PRO
 [← Appendix B — What each phase builds on](22-appendix-b-what-each-phase-builds-on.md) · [Contents](README.md) · [Appendix D — Sources →](24-appendix-d-sources.md)
 
 [Phase 9D](14-phase-9d-completeness-databases-endgame-archive-build.md) adds only the optional `GP_HOYOWIKI=off`. The interface language is a per-browser cookie (`gp_lang`), not an environment variable.
+
+[Phase 12](17-phase-12-containers-ci-releases-and-unraid.md) adds the compose variables `TAG`, `APPDATA`, `PUID`, `PGID` and `TUNNEL_TOKEN`, and the web app's proxy settings `ORIGIN`, `PUBLIC_ROOT_DOMAIN`, `PROTOCOL_HEADER`, `HOST_HEADER` and `ADDRESS_HEADER` (see [docs/deploy.md](../deploy.md)). Phase 11 adds `GP_SCHEDULE=off` (worker without schedules, for tests and development).

@@ -1,0 +1,44 @@
+# Gacha Planner on one host (Phase 12.4): three services on a private network; only web publishes a port.
+# Put this file and your .env (copied from the repo's .env.example) in one folder, then: docker compose up -d
+#   TAG      image tag to run (default latest; pin a version such as v0.1.0 for predictable upgrades)
+#   APPDATA  host folder for the database, uploads, icons and backups
+#   PUID/PGID the user the web app and worker run as (Unraid: 99:100, the owner of appdata)
+name: gacha-planner
+services:
+  web:
+    image: ghcr.io/anti049/gacha-planner-web:${TAG:-latest}
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      WORKER_URL: http://worker:8788
+      SIDECAR_URL: http://sidecar:8787
+    user: "${PUID:-99}:${PGID:-100}"
+    volumes: ["${APPDATA:-/mnt/user/appdata/gacha-planner}:/data"]
+    # Remove this line when a Cloudflare Tunnel (below) is the only way in.
+    ports: ["3000:3000"]
+    depends_on: [worker]
+    restart: unless-stopped
+  worker:
+    image: ghcr.io/anti049/gacha-planner-worker:${TAG:-latest}
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      SIDECAR_URL: http://sidecar:8787
+    user: "${PUID:-99}:${PGID:-100}"
+    volumes: ["${APPDATA:-/mnt/user/appdata/gacha-planner}:/data"]
+    depends_on: [sidecar]
+    restart: unless-stopped
+  sidecar:
+    image: ghcr.io/anti049/gacha-planner-sidecar:${TAG:-latest}
+    environment:
+      SIDECAR_TOKEN: "${SIDECAR_TOKEN}"
+    restart: unless-stopped
+  # Optional (12.7): Cloudflare Tunnel, outbound only. Start it with: docker compose --profile tunnel up -d
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN}"
+    depends_on: [web]
+    restart: unless-stopped
+    profiles: [tunnel]

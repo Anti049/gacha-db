@@ -1,0 +1,18 @@
+# Never sent to the image builds: dependencies are installed fresh, data and secrets stay on the host.
+**/node_modules
+data
+**/.svelte-kit
+**/build
+.env
+.env.*
+!.env.example
+.git
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.coverage
+**/coverage
+apps/web/e2e/.data
+apps/web/e2e/.auth
+apps/web/playwright-report
+apps/web/test-results
