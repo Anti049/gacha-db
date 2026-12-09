@@ -18,13 +18,18 @@ site changes owner.
 | `zzz-build` | www.zzz-build.com | Builds, tiers, team usage, event list (OCR) | every 6 h; builds daily | No Disallow rules | Reads the JSON-LD the pages publish, not their layout. No review text is stored. |
 | `hoyo-codes` | hoyo-codes.seria.moe | Redemption codes | hourly | No rules: only a content-signals notice with no values set | A public API. |
 | `ennead` | api.ennead.cc | Redemption codes (second source) | hourly | No rules: only a content-signals notice with no values set | A public API. |
+| `fandom` (Phase 9C) | zenless-zone-zero.fandom.com (MediaWiki API) | Agent lore and voice-over text, outfits, story episodes and commissions, factions, systems, terms, NPCs, game modes | daily 05:15 (revision ids first; only changed pages are fetched, 50 per request) | Not readable: robots.txt answers non-browser clients with a Cloudflare challenge (403) | The API itself answers normally at one request every 2 s. Text is CC BY-SA 3.0 and is shown with the page title, link and licence. Images and audio stay on the wiki (file names only). Set `GP_WIKI=off` to turn this source off. |
+| zzz-build articles (Phase 9C) | www.zzz-build.com `/patch-notes`, `/news/<slug>` | News: headline, the site's share summary, date, image link; embedded video links; how-to guide names | every 2 h | No Disallow rules | JSON-LD only. The article text is never stored; every item links to the site. |
+| YouTube Data API v3 (Phase 9C) | www.googleapis.com | Latest uploads of the official channel and the channels you follow (News → Your channels) | daily 06:40, only with `YOUTUBE_API_KEY` | youtube.com disallows `/feeds/videos.xml`, so the public channel feeds are not used | One playlistItems call (1 quota unit) per channel. Title, channel, date, thumbnail and link only. |
+| Review links (Phase 9C) | prydwen.gg, zzz-build.com | A review link per agent | weekly | — | Links are built from agent names; neither site is fetched for this. |
 | `manual-override` / `manual-fallback` | (this app) | Admin-entered values (Phase 8.8) | on save and in every sync | — | The fallback retires automatically once a real source has the value. |
 
 ## Not used
 
 | Site | Why |
 | --- | --- |
-| Prydwen (prydwen.gg) | Its bot protection blocks automated access. We respect that and do not work around it. |
+| Prydwen (prydwen.gg) | Its bot protection blocks automated access. We respect that and do not work around it. Agent pages link to it. |
+| YouTube channel feeds (`/feeds/videos.xml`) | Disallowed by youtube.com's robots.txt. Videos come from the YouTube Data API instead, and only when you set an API key. |
 
 ## Account data (not scraped)
 

@@ -1,0 +1,26 @@
+{
+	"kind": "youtube#playlistItemListResponse",
+	"_note": "Shape of a YouTube Data API v3 playlistItems.list response (part=snippet,contentDetails), written by hand for the parser test from the API reference; ids and titles are sample values.",
+	"items": [
+		{
+			"kind": "youtube#playlistItem",
+			"snippet": {
+				"publishedAt": "2026-12-06T10:00:05Z",
+				"channelId": "UC2SpC8rL9LaeQriE4YNdyzA",
+				"title": "Sunbringer Character Demo | Zenless Zone Zero",
+				"thumbnails": { "default": { "url": "https://i.ytimg.com/vi/sample00001/default.jpg" }, "medium": { "url": "https://i.ytimg.com/vi/sample00001/mqdefault.jpg" } },
+				"channelTitle": "Zenless Zone Zero",
+				"playlistId": "UU2SpC8rL9LaeQriE4YNdyzA",
+				"resourceId": { "kind": "youtube#video", "videoId": "sample00001" },
+				"videoOwnerChannelTitle": "Zenless Zone Zero",
+				"videoOwnerChannelId": "UC2SpC8rL9LaeQriE4YNdyzA"
+			},
+			"contentDetails": { "videoId": "sample00001", "videoPublishedAt": "2026-12-06T10:00:00Z" }
+		},
+		{
+			"kind": "youtube#playlistItem",
+			"snippet": { "publishedAt": "2026-12-01T10:00:00Z", "title": "Private video", "resourceId": { "kind": "youtube#video", "videoId": "sample00002" } },
+			"contentDetails": { "videoId": "sample00002" }
+		}
+	]
+}

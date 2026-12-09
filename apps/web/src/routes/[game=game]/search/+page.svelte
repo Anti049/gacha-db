@@ -71,11 +71,14 @@
 	{/if}
 	<section class="zz-card" style="flex: 1 1 420px" aria-labelledby="res-h">
 		<h2 id="res-h" class="zz-h2s">Instant results</h2>
-		<span class="zz-monos">{data.q ? `FOR “${data.q.toUpperCase()}” · WORKS WITH AI OFF` : 'TYPE TO SEARCH AGENTS, ITEMS, EVENTS AND NEWS'}</span>
+		<span class="zz-monos">{data.q ? `FOR “${data.q.toUpperCase()}” · WORKS WITH AI OFF` : 'TYPE TO SEARCH AGENTS, ITEMS, LORE, STORY, GUIDES AND NEWS'}</span>
 		{#each data.groups as g (g.label)}
 			<span class="zz-monob zz-lime grp">{g.label.toUpperCase()}</span>
 			{#each g.items as it (it.title + it.href)}
-				<a class="res" href={link(it.href, 'external' in it && it.external === true)} rel={'external' in it ? 'noreferrer' : undefined}><span>{it.title}</span><span class="zz-monos">{it.meta}</span></a>
+				<a class="res" href={link(it.href, 'external' in it && it.external === true)} rel={'external' in it ? 'noreferrer' : undefined}>
+					<span class="grow"><span>{it.title}</span>{#if 'snippet' in it && it.snippet && it.snippet !== it.title}<span class="snip">{it.snippet}</span>{/if}</span>
+					<span class="zz-monos">{it.meta}</span>
+				</a>
 			{/each}
 		{:else}
 			{#if data.q}<p class="zz-sub" style="margin: 12px 0 0">Nothing matches “{data.q}”.</p>{/if}
@@ -91,5 +94,7 @@
 	.a { white-space: pre-wrap; margin: 0; line-height: 1.55; color: #f1f1ec; }
 	.grp { display: block; margin: 16px 0 4px; }
 	.res { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #2c2c2c; color: #f1f1ec !important; text-decoration: none; font-size: 16px; align-items: baseline; }
-	.res:hover span:first-child { color: #d4f34a; }
+	.res:hover .grow > span:first-child { color: #d4f34a; }
+	.grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+	.snip { font-size: 13px; color: #a3a39c; }
 </style>

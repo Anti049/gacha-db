@@ -67,9 +67,12 @@ export const zzz: GameAdapter = {
 
 export * from './codes';
 export * from './enka';
+export * from './fandom';
 export * from './hoyowiki';
 export * from './news';
 export * from './ocr';
 export * from './patterns';
 export * from './text';
+export * from './wikitext';
+export * from './youtube';
 export * from './zzzbuild';

@@ -2,12 +2,14 @@
   Agent page, as the mockup (ZZZ-Pyrois.dc.html): breadcrumb, a large cut-corner portrait beside the name,
   attribute / specialty / rank / faction / tier chips, your account stats (owned, W-Engine, skills, build
   score) and the wanted / planned buttons; then tabs kept in the URL (?tab=), each one a mockup section.
-  The Lore, Voice lines, Outfits, Media and Story tabs join with the wiki data in Phase 9C.
+  The How to play, Lore, Voice lines, Outfits, Media & videos, Story and Review tabs (Phase 9C) show when
+  the host app passes `hub`.
 -->
 <script lang="ts">
 	import type { Action } from 'svelte/action';
 	import Tile from '../components/Tile.svelte';
 	import { attributeColor, monogram as mono } from '../data/colors';
+	import type { AgentHub } from '../data/hub';
 	import type { agentView } from '../data/views';
 
 	type View = NonNullable<Awaited<ReturnType<typeof agentView>>>;
@@ -15,8 +17,10 @@
 		v,
 		base,
 		tab = 'summary',
+		hub = null,
+		isAdmin = false,
 		enhance = () => {},
-	}: { v: View; base: string; tab?: string; enhance?: Action<HTMLFormElement> } = $props();
+	}: { v: View; base: string; tab?: string; hub?: AgentHub | null; isAdmin?: boolean; enhance?: Action<HTMLFormElement> } = $props();
 
 	const TABS = [
 		['summary', 'Summary'],
@@ -24,9 +28,28 @@
 		['skills', 'Skills'],
 		['mindscapes', 'Mindscapes'],
 		['build', 'Your build'],
+		['howto', 'How to play'],
 		['tiers', 'Activity tiers'],
+		// Phase 9C: the knowledge hub (shown when the host app passes `hub`).
+		['lore', 'Lore'],
+		['voice', 'Voice lines'],
+		['outfits', 'Outfits'],
+		['media', 'Media & videos'],
+		['story', 'Story'],
+		['review', 'Review'],
 	] as const;
-	const current = $derived(TABS.some(([id]) => id === tab) ? tab : 'summary');
+	const HUB_TABS = new Set(['howto', 'lore', 'voice', 'outfits', 'media', 'story', 'review']);
+	const tabs = $derived(TABS.filter(([id]) => hub || !HUB_TABS.has(id)));
+	const current = $derived(tabs.some(([id]) => id === tab) ? tab : 'summary');
+	/** "From the ZZZ wiki · <page> · CC BY-SA" under wiki-sourced blocks. */
+	const credit = (page: string) => `From the ZZZ wiki · ${page} · CC BY-SA`;
+	const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '');
+	const howto = $derived(hub?.howto.find((g) => g.status !== 'external') ?? null);
+	const external = $derived(hub?.howto.filter((g) => g.status === 'external') ?? []);
+	const loreMain = $derived(hub?.lore?.sections.filter((x) => !/trivia|etymology|shared va/i.test(x.heading)) ?? []);
+	const loreTrivia = $derived(hub?.lore?.sections.filter((x) => /trivia|etymology|shared va/i.test(x.heading)) ?? []);
+	const voiceGroups = $derived([...new Set(hub?.voice.map((l) => l.group) ?? [])]);
+	const SOURCE: Record<string, string> = { prydwen: 'Opens on prydwen.gg', 'zzz-build': 'Opens on zzz-build.com', youtube: 'Video review on YouTube' };
 
 	const c = $derived(v.character);
 	const kit = $derived(c.kit ?? {});
@@ -89,7 +112,7 @@
 </header>
 
 <nav class="tabs" aria-label="Agent sections">
-	{#each TABS as [id, label] (id)}<a href="?tab={id}" class="zz-btn" class:on={current === id} aria-current={current === id ? 'page' : undefined}>{label}</a>{/each}
+	{#each tabs as [id, label] (id)}<a href="?tab={id}" class="zz-btn" class:on={current === id} aria-current={current === id ? 'page' : undefined}>{label}</a>{/each}
 </nav>
 
 {#if current === 'summary'}
@@ -226,6 +249,98 @@
 			</section>
 		{/if}
 	</div>
+{:else if current === 'howto' && hub}
+	<div class="zz-cols two">
+		<div class="col main">
+			<section class="zz-card" aria-labelledby="mech">
+				<div class="zz-between hd"><h2 id="mech" class="zz-h2s">Mechanics</h2>{#if howto}<span class="zz-monos">{howto.title.toUpperCase()}</span>{/if}</div>
+				{#if howto}
+					{#if howto.status === 'draft'}<div class="draft">AI DRAFT · NEEDS REVIEW</div>{/if}
+					<p class="prose">{howto.body}</p>
+					<a class="zz-monob zz-lime" href="{base}/guides/{howto.id}">OPEN THE GUIDE →</a>
+				{:else}<p class="zz-sub">No guide yet. With AI assist on, a draft is written from the kit text after the next sync.</p>{/if}
+			</section>
+			<section class="zz-card" aria-labelledby="rot">
+				<div class="zz-between hd"><h2 id="rot" class="zz-h2s">Rotation</h2>{#if hub.rotation}<span class="zz-monos">{hub.rotation.title.replace(/ rotation$/, '').toUpperCase()}</span>{/if}</div>
+				{#if hub.rotation}
+					{#if hub.rotation.status === 'draft'}<div class="draft">AI DRAFT · NEEDS REVIEW</div>{/if}
+					<p class="prose">{hub.rotation.body}</p>
+				{:else}<p class="zz-sub">No rotation for this agent's best team yet.</p>{/if}
+			</section>
+		</div>
+		<section class="zz-card side" aria-labelledby="fg">
+			<div class="zz-between hd"><h2 id="fg" class="zz-h2s">From the guide</h2><span class="zz-monos">APPROVED GUIDE OR LINK</span></div>
+			{#if howto && howto.status !== 'draft'}<p class="zz-sub" style="margin: 0">An approved guide is on the left.</p>{:else}<p class="zz-sub" style="margin: 0">No approved guide yet.{howto ? ' The AI draft on the left was written from the kit text.' : ''}</p>{/if}
+			{#each external as g (g.id)}<a class="zz-line" href={g.url} target="_blank" rel="noreferrer" style="color: #f1f1ec; gap: 8px"><span class="grow">{g.title}</span><span class="zz-lime">↗</span></a>{/each}
+			{#if isAdmin && howto?.status === 'draft'}<a class="zz-btn wide" href="{base}/guides/{howto.id}">Review draft</a>{/if}
+		</section>
+	</div>
+{:else if current === 'lore' && hub}
+	{#if hub.lore}
+		<div class="zz-cols two">
+			<section class="zz-card main" aria-labelledby="prof">
+				<h2 id="prof" class="zz-h2s">Profile</h2>
+				<span class="zz-monos">{credit(hub.lore.title)}</span>
+				{#each loreMain as sec (sec.heading)}<h3 class="zz-h3" style="margin-top: 10px">{sec.heading}</h3><p class="prose">{sec.text}</p>{/each}
+				<a class="zz-monob zz-lime" href={hub.lore.url} target="_blank" rel="noreferrer">THE FULL PAGE ON THE WIKI ↗</a>
+			</section>
+			<section class="zz-card side" aria-labelledby="triv">
+				<h2 id="triv" class="zz-h2s">Trivia &amp; etymology</h2>
+				<span class="zz-monos">{credit(hub.lore.title)}</span>
+				{#each loreTrivia as sec (sec.heading)}<p class="prose">{sec.text}</p>{:else}<p class="zz-sub">No trivia on the wiki yet.</p>{/each}
+				{#each Object.entries(hub.lore.facts) as [k, val] (k)}<div class="box"><span>{k.toUpperCase()}</span><b>{val}</b></div>{/each}
+			</section>
+		</div>
+	{:else}<p class="zz-sub">The wiki's lore page for {c.name} has not synced yet.</p>{/if}
+{:else if current === 'voice' && hub}
+	<section class="zz-card" aria-labelledby="vo">
+		<h2 id="vo" class="zz-h2s">Voice lines</h2>
+		<span class="zz-monos">{credit(`${hub.wikiTitle}/Voice-Overs`)}{#if hub.voiceUrl} · <a href={hub.voiceUrl} target="_blank" rel="noreferrer" style="color: inherit; text-decoration: underline">LISTEN ON THE WIKI</a>{/if}</span>
+		{#if !hub.voice.length}<p class="zz-orange" style="margin: 0">The wiki has no Voice-Overs page for {c.name} yet. This tab fills in when it appears.</p>{/if}
+		{#each voiceGroups as g (g)}
+			<h3 class="zz-h3" style="margin-top: 10px">{g}</h3>
+			{#each hub.voice.filter((l) => l.group === g) as l (l.title + l.text)}
+				<div class="line vl"><div class="grow"><b class="nm">{l.title}</b><p class="prose" style="margin: 2px 0 0">{l.text}</p></div></div>
+			{/each}
+		{/each}
+	</section>
+{:else if current === 'outfits' && hub}
+	<div class="outfits">
+		{#each hub.outfits as o (o.name)}
+			<a class="zz-card outfit" href={o.url} target="_blank" rel="noreferrer">
+				<div class="oart" style="background: linear-gradient(180deg, #262626 20%, {color}99 160%)">{mono(c.name)}</div>
+				<b>{o.name}</b>
+				<span class="zz-monos">{o.kind === 'Default' ? (v.owned ? 'OWNED' : 'DEFAULT') : (o.obtain ?? o.kind ?? 'How to get it: on the wiki').toUpperCase()}</span>
+				{#if o.description}<span class="zz-sub" style="font-size: 12px">{o.description}</span>{/if}
+			</a>
+		{:else}<p class="zz-sub">No outfits on the wiki for {c.name} yet.</p>{/each}
+	</div>
+	<span class="zz-monos">{credit(`${hub.wikiTitle} outfits`)} · PICTURES STAY ON THE WIKI</span>
+{:else if current === 'media' && hub}
+	<section class="zz-card" aria-labelledby="off">
+		<div class="zz-between hd"><h2 id="off" class="zz-h2s">Official</h2><span class="zz-monos">THE OFFICIAL YOUTUBE CHANNEL</span></div>
+		{#each hub.official as m (m.url)}<a class="line vid" href={m.url} target="_blank" rel="noreferrer"><span class="thumb">{#if m.thumb}<img src={m.thumb} alt="" loading="lazy" referrerpolicy="no-referrer" />{/if}<i>▶</i></span><span class="grow"><b class="nm">{m.title}</b><span class="zz-monos" style="display: block">{day(m.publishedAt)}</span></span></a>{:else}<p class="zz-sub">No official videos about {c.name} in the feed yet.</p>{/each}
+	</section>
+	<section class="zz-card" aria-labelledby="yv">
+		<div class="zz-between hd"><h2 id="yv" class="zz-h2s">Videos from your channels</h2><span class="zz-monos">YOUTUBE · CHOSEN ON NEWS</span></div>
+		{#each hub.videos as m (m.url)}<a class="line vid" href={m.url} target="_blank" rel="noreferrer"><span class="thumb">{#if m.thumb}<img src={m.thumb} alt="" loading="lazy" referrerpolicy="no-referrer" />{/if}<i>▶</i></span><span class="grow"><b class="nm">{m.title}</b><span class="zz-monos" style="display: block">{m.channel ?? ''} · {day(m.publishedAt)}</span></span></a>{:else}<p class="zz-sub">No videos naming {c.name} from your channels yet. <a class="zz-lime" href="{base}/news">Choose channels on News</a>.</p>{/each}
+	</section>
+{:else if current === 'story' && hub}
+	<section class="zz-card" aria-labelledby="st2">
+		<div class="zz-between hd"><h2 id="st2" class="zz-h2s">Story appearances</h2><span class="zz-monos">FROM THE WIKI'S EPISODE AND COMMISSION PAGES</span></div>
+		<span class="zz-monos">{credit('episode pages')}</span>
+		{#each hub.story as s2 (s2.url)}
+			<a class="line" href={s2.url} target="_blank" rel="noreferrer"><span class="grow"><span style="font-size: 16px">{s2.title}</span>{#if s2.summary}<span class="zz-sub" style="display: block; font-size: 13px">{s2.summary}</span>{/if}</span><span class="zz-monos">{s2.kind.toUpperCase()}</span></a>
+		{:else}<p class="zz-sub">No story pages list {c.name} yet.</p>{/each}
+	</section>
+{:else if current === 'review' && hub}
+	<section class="zz-card" aria-labelledby="rv">
+		<div class="zz-between hd"><h2 id="rv" class="zz-h2s">Reviews</h2><span class="zz-monos">LINKS ONLY</span></div>
+		{#each hub.reviews as r (r.url)}
+			<a class="line" href={r.url} target="_blank" rel="noreferrer"><span class="grow"><b class="nm">{r.source === 'youtube' ? r.title : r.source === 'prydwen' ? 'Prydwen review' : 'zzz-build guide'}</b><span class="zz-sub" style="display: block; font-size: 13px">{SOURCE[r.source] ?? r.url}</span></span><span class="zz-lime" style="font-size: 20px">{r.source === 'youtube' ? '▶' : '↗'}</span></a>
+		{:else}<p class="zz-sub">No review links yet.</p>{/each}
+		<p class="zz-sub" style="font-size: 12px; margin: 0">Review text stays on each site; the app shows links.</p>
+	</section>
 {:else}
 	<section class="zz-card" aria-labelledby="ti">
 		<div class="zz-between hd"><h2 id="ti" class="zz-h2s">Tier by activity</h2><span class="zz-monos">FROM USAGE STATS AND THE TIER LIST</span></div>
@@ -234,6 +349,11 @@
 			<tbody>
 				<tr><td>Overall</td><td>{#if v.tier}<span class="zz-tag solid">{v.tier}</span>{:else}—{/if}</td><td class="zz-sub">The synced tier list</td></tr>
 				{#each byMode as u (u.mode)}<tr><td>{modeName(u.mode)}</td><td><span class="zz-tag out zz-lime">{u.appearance.toFixed(1)}%</span></td><td class="zz-sub">Share of {u.stage} clears with {c.name}</td></tr>{/each}
+				<!-- Modes without usage stats: an approved guide naming the agent for the mode counts; else no data. -->
+				{#each [['Hollow Zero', 'hollow-zero'], ['Enigma of the Labyrinth', 'labyrinth']] as const as [label, modeId] (modeId)}
+					{@const g = hub?.howto.find((x) => x.status === 'approved' && x.subjects.includes(modeId))}
+					<tr><td>{label}</td><td>{#if g}<span class="zz-tag" style="background: #8ec5ff; color: #0a0a0a">GUIDE</span>{:else}<span class="zz-tag" style="background: #3a3a3a; color: #c9c9c2">—</span>{/if}</td><td class="zz-sub">{g ? 'Approved guide' : 'No data yet'}</td></tr>
+				{/each}
 			</tbody>
 		</table>
 	</section>
@@ -287,6 +407,15 @@
 	.tiles4 .zz-card { display: flex; flex-direction: column; gap: 8px; }
 	details { border-top: 1px solid #2c2c2c; padding: 8px 0; }
 	summary { cursor: pointer; color: #f1f1ec; }
+	.draft { background: #8ec5ff; color: #0a0a0a; font: 700 11px 'JetBrains Mono', monospace; padding: 4px 8px; }
+	.vl { align-items: flex-start; }
+	.outfits { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+	.outfit { padding: 12px; gap: 6px; color: #f1f1ec !important; text-decoration: none; }
+	.oart { height: 220px; display: flex; align-items: center; justify-content: center; font: 400 60px Anton, sans-serif; color: #f1f1ec; }
+	.vid { gap: 16px; }
+	.thumb { position: relative; width: 130px; height: 74px; flex: none; background: #0f0f0f; border: 1px solid #2c2c2c; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+	.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+	.thumb i { position: relative; font-style: normal; color: #f1f1ec; font-size: 18px; }
 	.tbl { width: 100%; border-collapse: collapse; margin-top: 8px; }
 	.tbl th { text-align: left; font: 600 10px 'JetBrains Mono', monospace; color: #a3a39c; padding: 6px 8px 6px 0; }
 	.tbl td { padding: 10px 8px 10px 0; border-top: 1px solid #2c2c2c; }

@@ -1,8 +1,10 @@
-// Search & Ask (mockup ZZZ-Search-Ask.dc.html): instant results by name across agents, items (W-Engines
-// and the catalog), events and announcements. Works with AI off; the page asks the model only when you
-// press Ask. Phase 9C replaces the name match with the full-text index over wiki, guides and news.
+// Search & Ask (mockup ZZZ-Search-Ask.dc.html): instant results from the full-text index (Phase 9C: agents,
+// items, wiki lore and terms, voice lines, story, guides, news, videos, events), grouped as the mockup
+// groups them. Before the first index build it falls back to a name match. Works with AI off; the page
+// asks the model only when you press Ask.
 
 import { getDb, t } from '@gp/db';
+import { searchIndex } from '@gp/server';
 import { and, desc, eq, like } from 'drizzle-orm';
 import { aiOffReason } from '#lib/server/ai.ts';
 import type { PageServerLoad } from './$types';
@@ -27,6 +29,52 @@ export const load: PageServerLoad = ({ params, url, locals }) => {
 			.all()
 			.map((w) => w.id),
 	);
+	// Index kinds → the mockup's groups, in its order.
+	const GROUPS: [string, string[]][] = [
+		['Agents', ['agent']],
+		['Items', ['weapon', 'disc', 'bangboo', 'material', 'enemy']],
+		['Activities', ['activity']],
+		['Story & terms', ['lore', 'faction', 'term', 'system', 'npc', 'story', 'voice']],
+		['Guides', ['guide']],
+		['News', ['news', 'video', 'event']],
+	];
+	const KIND_LABEL: Record<string, string> = {
+		agent: 'Agent',
+		weapon: 'W-Engine',
+		disc: 'Drive Disc',
+		bangboo: 'Bangboo',
+		material: 'Material',
+		enemy: 'Enemy',
+		lore: 'Lore',
+		faction: 'Faction',
+		term: 'Term',
+		system: 'System',
+		npc: 'NPC',
+		story: 'Story',
+		voice: 'Voice line',
+		activity: 'Mode',
+		guide: 'Guide',
+		news: 'News',
+		video: 'Video',
+		event: 'Event',
+	};
+	const hits = q ? searchIndex(db, game, q, { limit: 40 }) : [];
+	if (hits.length) {
+		const groups = GROUPS.map(([label, kinds]) => ({
+			label,
+			items: hits
+				.filter((h) => kinds.includes(h.kind))
+				.slice(0, 6)
+				.map((h) => ({
+					title: h.title,
+					meta: KIND_LABEL[h.kind] ?? h.kind,
+					snippet: h.snippet.replace(/[[\]]/g, ''),
+					href: h.url,
+					external: /^https?:/.test(h.url),
+				})),
+		})).filter((g) => g.items.length);
+		return { title: 'Search & Ask', q, groups, ai: aiOffReason() === null };
+	}
 	const groups = q
 		? [
 				{

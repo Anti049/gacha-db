@@ -313,11 +313,14 @@ export async function dashboardView(r: GameReader, pool: 'owned' | 'projected' =
 	};
 }
 
-export type DatabaseKind = 'weapons' | 'discs' | 'bangboo' | 'materials';
+export type DatabaseKind = 'weapons' | 'discs' | 'bangboo' | 'materials' | 'enemies';
+/** Phase 9C Database tabs read from the knowledge tables by the host app (not through GameReader). */
+export type KnowledgeKind = 'story' | 'missions' | 'terms' | 'systems' | 'lore' | 'banners';
 const CATALOG_OF: Record<Exclude<DatabaseKind, 'weapons'>, CatalogKind> = {
 	discs: 'disc',
 	bangboo: 'bangboo',
 	materials: 'material',
+	enemies: 'enemy',
 };
 
 export interface DatabaseItem {

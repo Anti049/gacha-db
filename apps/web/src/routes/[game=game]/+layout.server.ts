@@ -23,7 +23,7 @@ export const load: LayoutServerLoad = async ({ params, url, locals }) => {
 		base: gameFromHost(url.host) ? '' : `/${game}`,
 		// Phase 9.4: proposals waiting for review, shown on the Team Builder rail icon (admins only).
 		pendingRules: locals.user?.role === 'admin' ? pendingCount(game) : 0,
-		// Knowledge-hub pages (Phase 9C) join the rail as they are built.
-		extraPages: [] as string[],
+		// Knowledge-hub pages (Phase 9C) on the rail.
+		extraPages: ['/activities', '/news', '/timeline', '/guides'] as string[],
 	};
 };

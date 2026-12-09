@@ -5,3 +5,4 @@ export * from './dailies';
 export * from './engine-input';
 export * from './enka-showcase';
 export * from './goals';
+export * from './search';

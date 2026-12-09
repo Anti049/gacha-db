@@ -75,6 +75,8 @@ setInterval(() => {
 	if (!rulesDue || runner.isRunning('rules')) return;
 	rulesDue = false;
 	void runner.run('rules');
+	// Phase 9C: new or changed kits also get guide drafts and investment-value proposals (no-ops when AI is off).
+	if (!runner.isRunning('guides-ai')) void runner.run('guides-ai');
 }, 30_000);
 
 // dailies-guard (Phase 9B.6): a version update pauses gacha-dailies over the maintenance window; the poll

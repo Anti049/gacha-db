@@ -18,12 +18,14 @@
 | `DAILIES_URL`, `DAILIES_TOKEN` | worker, web | 9B.5 |
 | `DAILIES_WEBHOOK_SECRET` | worker | 9B.4 |
 | `DAILIES_PROFILE_ID` | worker | 9B.7 (optional: whose goals set the stamina target; default the first admin's profile) |
+| `YOUTUBE_API_KEY` | worker | 9C.1 |
+| `GP_WIKI`, `GP_WIKI_MAX_*`, `GP_ARTICLES_MAX`, `GP_YOUTUBE_OFFICIAL` | worker | 9C.3 (optional) |
 | `ORIGIN` | web | 12.1 |
 | `TAG`, `APPDATA` | compose | 12.4 |
 
 [Phase 9B](12-phase-9b-controlling-the-daily-automation-vm.md) adds `DAILIES_URL`, `DAILIES_TOKEN` and `DAILIES_WEBHOOK_SECRET` (worker), and the same token and secret in gacha-dailies' own environment.
 
-[Phase 9C](13-phase-9c-knowledge-hub-search-guides-activities.md) adds `YOUTUBE_API_KEY` (worker).
+[Phase 9C](13-phase-9c-knowledge-hub-search-guides-activities.md) adds `YOUTUBE_API_KEY` (worker; without it no videos are read) and the optional `GP_WIKI=off`, `GP_WIKI_MAX_AGENTS`, `GP_WIKI_MAX_OUTFITS`, `GP_WIKI_MAX_STORY`, `GP_ARTICLES_MAX` and `GP_YOUTUBE_OFFICIAL` (the official channel id; default `UC2SpC8rL9LaeQriE4YNdyzA`, @ZZZ_Official).
 
 [Phase 6](08-phase-6-web-app.md).12 adds `PUBLIC_ROOT_DOMAIN` (web, optional: unset keeps path URLs). [Phase 12](17-phase-12-containers-ci-releases-and-unraid.md).1 adds `PROTOCOL_HEADER` and `HOST_HEADER` (web), used instead of `ORIGIN` when subdomains are on.
 

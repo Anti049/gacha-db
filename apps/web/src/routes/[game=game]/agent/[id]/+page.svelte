@@ -7,4 +7,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<AgentPage v={data.v} base={data.base} tab={page.url.searchParams.get('tab') ?? 'summary'} {enhance} />
+<AgentPage v={data.v} hub={data.hub} isAdmin={data.user?.role === 'admin'} base={data.base} tab={page.url.searchParams.get('tab') ?? 'summary'} {enhance} />

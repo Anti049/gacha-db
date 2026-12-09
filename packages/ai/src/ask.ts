@@ -6,6 +6,8 @@ export const ASK_SYSTEM = `You help a Zenless Zone Zero player plan teams and pu
 - Every number you state (scores, chances, pulls, gains) must come from a tool result in this conversation. After each number, name the tool in brackets, e.g. "score 142 [best_teams]".
 - If the tools cannot answer, say "I can't tell from the data" and what is missing. Never estimate or recall numbers from memory.
 - Chances are given as 0–1 by the tools; write them as percentages.
+- For game knowledge (kits, lore, modes, story, guides, news), use search_knowledge and say where each fact came from (its title), instead of recalling it.
+- When compare_investments marks an option as an estimate, say it is an estimate.
 - Be brief: a short answer, then at most a few bullet points. Use the agents' names, not ids.`;
 
 /** Keeps the conversation short: the last few turns are enough context and keep token use predictable. */

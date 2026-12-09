@@ -12,6 +12,7 @@ import { inventoryJob, pollJob, targetsJob } from './dailies';
 import { refreshAll } from './engine-refresh';
 import { gapsJob } from './gaps';
 import { KINDS } from './kinds';
+import { articlesJob, guidesAiJob, reviewsJob, searchJob, videosJob, wikiJob } from './knowledge';
 import { backupDb, pruneSnapshots } from './maintenance';
 import { releaseFields } from './manual';
 import { fillMaterials } from './materials';
@@ -146,6 +147,31 @@ export const jobs: Job[] = [
 	{ name: 'rules', cron: '20 5 * * *', run: async (db, params) => rulesJob(db, params) },
 	// Patch impact per profile (Phase 9.7): after version.update, or on demand with ?version=3.4.
 	{ name: 'patch', run: async (db, params) => patchJob(db, params) },
+	// Knowledge hub (Phase 9C): the wiki daily (revision ids first, so only changed pages are fetched;
+	// ?only=agents,story,… narrows it), zzz-build articles every 2 hours, videos daily (YouTube Data API),
+	// review links weekly, AI guide drafts daily and on new kits, and the search index after each of them.
+	{
+		name: 'wiki',
+		cron: '15 5 * * *',
+		run: async (db, params) => ({ wiki: await wikiJob(db, params), search: await searchJob(db) }),
+	},
+	{
+		name: 'articles',
+		cron: '25 */2 * * *',
+		run: async (db) => ({ articles: await articlesJob(db), search: await searchJob(db) }),
+	},
+	{
+		name: 'videos',
+		cron: '40 6 * * *',
+		run: async (db) => ({ videos: await videosJob(db), search: await searchJob(db) }),
+	},
+	{ name: 'reviews', cron: '35 5 * * 3', run: async (db) => reviewsJob(db) },
+	{
+		name: 'guides-ai',
+		cron: '50 5 * * *',
+		run: async (db, params) => ({ guides: await guidesAiJob(db, params), search: await searchJob(db) }),
+	},
+	{ name: 'search', run: async (db) => searchJob(db) },
 	// gacha-dailies (Phase 9B): status and run history every 5 minutes (catches missed webhooks, stuck runs,
 	// the after-maintenance run); stamina targets from the farming plan each morning before the usual run
 	// time; inventory screenshots OCR'd after the VM captures them. All skip when DAILIES_URL is unset.

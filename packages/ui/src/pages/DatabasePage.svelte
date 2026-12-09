@@ -8,12 +8,28 @@
 	import MetaLine from '../components/MetaLine.svelte';
 	import Tile from '../components/Tile.svelte';
 	import { monogram } from '../data/colors';
-	import type { databaseView } from '../data/views';
-	type View = Awaited<ReturnType<typeof databaseView>>;
+	import type { DatabaseItem, databaseView } from '../data/views';
+	type View = Omit<Awaited<ReturnType<typeof databaseView>>, 'kind' | 'selected'> & { kind: string; selected: DatabaseItem | null };
 	let { v, base, meta = null }: { v: View; base: string; meta?: { version: string | null; syncedAt: string } | null } = $props();
 
-	const KINDS = [['weapons', 'W-Engines'], ['discs', 'Drive Discs'], ['bangboo', 'Bangboo'], ['materials', 'Materials']] as const;
-	const KIND_LABEL: Record<string, string> = { weapons: 'W-Engine', discs: 'Drive Disc set', bangboo: 'Bangboo', materials: 'Material' };
+	const KINDS = [
+		['weapons', 'W-Engines'],
+		['discs', 'Drive Discs'],
+		['bangboo', 'Bangboo'],
+		['materials', 'Materials'],
+		['story', 'Story'],
+		['missions', 'Missions'],
+		['terms', 'Terms'],
+		['enemies', 'Enemies'],
+		['systems', 'Systems'],
+		['lore', 'NPCs & lore'],
+		['banners', 'Banner archive'],
+	] as const;
+	const KIND_LABEL: Record<string, string> = { weapons: 'W-Engine', discs: 'Drive Disc set', bangboo: 'Bangboo', materials: 'Material', enemies: 'Enemy' };
+	/** Phase 9C kinds: wiki text (credited) and the banner archive, rendered as summary + sections. */
+	const TEXT_KINDS = new Set(['story', 'missions', 'terms', 'systems', 'lore', 'banners']);
+	const isText = $derived(TEXT_KINDS.has(v.kind));
+	const REC_TITLE: Record<string, string> = { story: 'Agents in it', missions: 'Agents in it', terms: 'Related agents', systems: 'Related agents', lore: 'Related agents', banners: 'Featured', materials: 'Needed by', enemies: 'Your best teams' };
 	let search = $state('');
 	let rarity = $state('');
 	let type = $state('');
@@ -45,7 +61,7 @@
 <header>
 	<MetaLine {meta} />
 	<h1 class="zz-h1" style="margin-top: 4px">Database</h1>
-	<p class="zz-lead" style="max-width: 820px">Every W-Engine, Drive Disc set, Bangboo and material, synced each patch and searchable. Each item lists the agents it is recommended for, ranked the same way as on that agent's page.</p>
+	<p class="zz-lead" style="max-width: 820px">Every W-Engine, Drive Disc set, Bangboo and material, plus the story, missions and terms, synced each patch and searchable. Each item lists the agents it is recommended for, ranked the same way as on that agent's page.</p>
 </header>
 
 <nav class="zz-row" style="gap: 6px; flex-wrap: wrap" aria-label="Kinds">
@@ -74,7 +90,7 @@
 						<span><b>{i.name}</b><span class="zz-monos" style="display: block">{[i.rarity ? `${i.rarity}-rank` : null, i.type].filter(Boolean).join(' · ')}</span></span>
 					</a>
 				</li>
-			{:else}<li class="zz-sub">Nothing here yet: the catalog syncs weekly.</li>{/each}
+			{:else}<li class="zz-sub">Nothing here yet: {isText ? 'the wiki syncs weekly' : 'the catalog syncs weekly'}.</li>{/each}
 		</ul>
 	</aside>
 
@@ -86,7 +102,7 @@
 					<h2 class="nm">{s.name}</h2>
 					<div class="zz-row" style="gap: 8px; flex-wrap: wrap">
 						{#if s.rarity}<span class="rk" style="background: {rankBg(s.rarity)}">{s.rarity}</span>{/if}
-						<span class="ch b">{s.type ?? KIND_LABEL[v.kind]}</span>
+						<span class="ch b">{s.type ?? KIND_LABEL[v.kind] ?? v.kind}</span>
 						{#if d.signatureFor}<a class="ch" href="{base}/agent/{d.signatureFor}">Signature W-Engine</a>{/if}
 					</div>
 					{#if v.ownedSelected}<span class="zz-monob zz-good">YOU OWN THIS</span>{/if}
@@ -95,6 +111,15 @@
 
 			<div class="zz-cols" style="gap: 16px; align-items: flex-start">
 				<div class="col" style="flex: 1.3 1 420px">
+					{#if isText}
+						<section class="zz-card" aria-labelledby="sum-h">
+							<h3 id="sum-h" class="zz-h3">{v.kind === 'banners' ? 'Channel' : 'Summary'}</h3>
+							{#if d.summary}<p class="prose">{d.summary as string}</p>{/if}
+							{#each (d.sections as { heading: string; text: string }[] | undefined) ?? [] as sec (sec.heading)}<span class="zz-monob" style="display: block; margin-top: 10px">{sec.heading.toUpperCase()}</span><p class="prose">{sec.text}</p>{/each}
+							{#each Object.entries((d.facts as Record<string, string> | undefined) ?? {}) as [k, val] (k)}<div class="box"><span>{k.toUpperCase()}</span><b>{val}</b></div>{/each}
+							{#if d.url}<span class="zz-monos">{v.kind === 'banners' ? 'FROM THE OFFICIAL NOTICE · ' : 'FROM THE ZZZ WIKI · CC BY-SA · '}<a href={d.url as string} target="_blank" rel="noreferrer" style="color: inherit; text-decoration: underline">OPEN THE SOURCE</a></span>{/if}
+						</section>
+					{:else}
 					<section class="zz-card" aria-labelledby="eff-h">
 						<h3 id="eff-h" class="zz-h3">{v.kind === 'materials' ? 'Where to get it' : v.kind === 'bangboo' ? 'Skills' : 'Effect'}</h3>
 						{#if v.kind === 'weapons'}
@@ -117,17 +142,18 @@
 							<div class="boxes">{#each stats as st (st.label)}<div class="box"><span>{st.label.toUpperCase()}</span><b>{st.value}</b></div>{/each}</div>
 						</section>
 					{/if}
+					{/if}
 				</div>
 				<section class="zz-card" style="flex: 1 1 340px" aria-labelledby="rec-h">
-					<h3 id="rec-h" class="zz-h3">{v.kind === 'materials' ? 'Needed by' : 'Recommended for'}</h3>
-					<span class="zz-monos">{v.kind === 'materials' ? 'FROM EACH AGENT’S FULL BUILD' : 'FROM EACH AGENT’S BUILD GUIDE'}</span>
+					<h3 id="rec-h" class="zz-h3">{REC_TITLE[v.kind] ?? 'Recommended for'}</h3>
+					<span class="zz-monos">{isText ? (v.kind === 'banners' ? 'FROM THE NOTICE' : 'FROM THE WIKI') : v.kind === 'materials' ? 'FROM EACH AGENT’S FULL BUILD' : 'FROM EACH AGENT’S BUILD GUIDE'}</span>
 					{#each v.recommended as r (r.id + r.position)}
 						<a class="rec" href="{base}/agent/{r.id}">
 							<Tile name={r.name} src={r.iconUrl} attribute={r.attribute ?? null} size={40} />
 							<span class="grow"><b>{r.name}</b>{#if r.note}<span class="zz-monos" style="display: block">{r.note.toUpperCase()}</span>{/if}</span>
 							<span class="pos">{r.position}</span>
 						</a>
-					{:else}<p class="zz-sub" style="margin: 12px 0 0">Not part of any agent's build.</p>{/each}
+					{:else}<p class="zz-sub" style="margin: 12px 0 0">{isText ? 'No agents listed.' : "Not part of any agent's build."}</p>{/each}
 				</section>
 			</div>
 		</div>

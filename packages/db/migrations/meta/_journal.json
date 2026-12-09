@@ -78,6 +78,20 @@
 			"when": 1796780668190,
 			"tag": "0010_dailies",
 			"breakpoints": true
+		},
+		{
+			"idx": 11,
+			"version": "6",
+			"when": 1796785255802,
+			"tag": "0011_knowledge_hub",
+			"breakpoints": true
+		},
+		{
+			"idx": 12,
+			"version": "6",
+			"when": 1796786209948,
+			"tag": "0012_investment_values",
+			"breakpoints": true
 		}
 	]
 }

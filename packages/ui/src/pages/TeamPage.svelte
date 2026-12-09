@@ -27,6 +27,7 @@
 		enhance = () => {},
 		teamExtra,
 		after,
+		guide,
 	}: {
 		v: View;
 		saved: Saved[];
@@ -39,6 +40,8 @@
 		teamExtra?: Snippet<[TeamListEntry]>;
 		/** Optional panels between the builder and the team list (Phase 9: Ask your roster, Rule review). */
 		after?: Snippet;
+		/** Optional panels after the team list for the team in the builder (Phase 9C: the team guide). */
+		guide?: Snippet<[TeamListEntry]>;
 	} = $props();
 
 	const ASSIGN = [['', 'Not assigned'], ['shiyu:A', 'Shiyu side A'], ['shiyu:B', 'Shiyu side B'], ['assault:1', 'Deadly Assault boss 1'], ['assault:2', 'Deadly Assault boss 2'], ['assault:3', 'Deadly Assault boss 3']] as const;
@@ -252,6 +255,8 @@
 	{/each}
 	{#if filtered.length > shownCount}<button class="zz-btn more" type="button" onclick={() => (shownCount += 10)}>Show {Math.min(10, filtered.length - shownCount)} more</button>{/if}
 </section>
+
+{#if guide && live}{@render guide(live)}{/if}
 
 <style>
 	.col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }

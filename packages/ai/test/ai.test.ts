@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { openDb, t } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
 import type { TeamScore } from '@gp/engine';
+import { sql } from 'drizzle-orm';
 import {
 	AiBudgetExceeded,
 	aiUnavailable,
@@ -187,6 +188,71 @@ describe('tools and caches', () => {
 			mode: 'deadly-assault',
 			total: 88,
 			teams: [{ total: 88 }],
+		});
+	});
+
+	test('search_knowledge reads the full-text index; odd punctuation cannot break the query', async () => {
+		const db = fresh();
+		const p = db
+			.insert(t.profiles)
+			.values({ name: 'Me', settings: {} })
+			.returning({ id: t.profiles.id })
+			.get();
+		db.run(
+			sql`INSERT INTO search_index (game, kind, ref, title, body, url) VALUES ('zzz', 'lore', 'Ellen Joe/Lore', 'Ellen — lore', 'She always carries a lollipop.', 'agent/1191?tab=lore')`,
+		);
+		const tool = rosterTools(db, p.id).find((x) => x.name === 'search_knowledge');
+		expect(await tool?.run({ query: 'lollipop' })).toEqual([
+			{
+				kind: 'lore',
+				title: 'Ellen — lore',
+				excerpt: 'She always carries a [lollipop].',
+				link: 'agent/1191?tab=lore',
+			},
+		]);
+		expect(await tool?.run({ query: '(lolli" *' })).toHaveLength(1);
+		expect(await tool?.run({ query: '!!' })).toEqual([]);
+	});
+
+	test('get_activity and get_item read the knowledge tables and point at in-app pages', async () => {
+		const db = fresh();
+		const p = db
+			.insert(t.profiles)
+			.values({ name: 'Me', settings: {} })
+			.returning({ id: t.profiles.id })
+			.get();
+		db.insert(t.activities)
+			.values({
+				game: 'zzz',
+				id: 'hollow-zero',
+				name: 'Hollow Zero',
+				kind: 'Permanent',
+				reset: 'Weekly progress resets every Monday.',
+				facts: ['The largest Hollow.'],
+				url: 'https://zenless-zone-zero.fandom.com/wiki/Hollow_Zero',
+			})
+			.run();
+		db.insert(t.catalog)
+			.values({
+				game: 'zzz',
+				kind: 'material',
+				id: 'm1',
+				name: 'Dennies',
+				rarity: null,
+				data: {},
+				provenance: { source: 'hoyowiki', fetchedAt: 'now', confidence: 'official' },
+			} as never)
+			.run();
+		const tools = rosterTools(db, p.id);
+		expect(await tools.find((x) => x.name === 'get_activity')?.run({ name: 'hollow zero' })).toMatchObject({
+			name: 'Hollow Zero',
+			page: 'activities?id=hollow-zero',
+			source: 'ZZZ wiki: Hollow Zero',
+		});
+		expect(await tools.find((x) => x.name === 'get_item')?.run({ name: 'denn' })).toMatchObject({
+			kind: 'material',
+			name: 'Dennies',
+			page: 'database/materials/m1',
 		});
 	});
 

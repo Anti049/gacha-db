@@ -6,6 +6,7 @@ export * from './claude';
 export * from './config';
 export * from './extract';
 export * from './fake';
+export * from './guides';
 export * from './ollama';
 export * from './patch';
 export * from './summary';

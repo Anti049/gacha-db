@@ -62,6 +62,22 @@ if (cmd === 'import-hoyolab' || cmd === 'import-gacha-log') {
 	}
 }
 
+// `job <name> [key=value …]`: runs one worker job now (wiki, articles, search, guides-ai, …) and prints
+// what it did. Same code the scheduler runs, so it is the quickest way to fill a fresh install.
+if (cmd === 'job') {
+	const { jobs } = await import('./jobs');
+	const db = getDb();
+	migrateDb(db);
+	const job = jobs.find((j) => j.name === game);
+	if (!job) {
+		console.error(`Unknown job "${game}". Jobs: ${jobs.map((j) => j.name).join(', ')}`);
+		process.exit(1);
+	}
+	const params = Object.fromEntries(process.argv.slice(4).map((a) => a.split('=') as [string, string]));
+	console.log(JSON.stringify(await job.run(db, params), null, 2));
+	process.exit(0);
+}
+
 if (cmd === 'rotate-secret') {
 	const db = getDb();
 	migrateDb(db);

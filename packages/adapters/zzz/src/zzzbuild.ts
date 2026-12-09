@@ -241,3 +241,93 @@ export const zzzBuildBuilds: Source<Build> = {
 		return { records, raw, unmatched };
 	},
 };
+
+// ── Phase 9C: zzz-build news articles (headline, share summary, date, image and link only) ──
+
+/** Article URLs from the news index (/patch-notes), newest first as the page lists them. */
+export function parseArticleList(html: string): string[] {
+	return items(html)
+		.map((it) => it.url ?? '')
+		.filter((u) => u.startsWith(`${SITE}/news/`));
+}
+
+export interface ArticleRecord {
+	url: string;
+	title: string;
+	summary: string | null;
+	publishedAt: string | null;
+	image: string | null;
+	/** Videos the article embeds (creator videos): kept as links in Media & videos. */
+	videos: {
+		id: string;
+		title: string;
+		channel: string | null;
+		channelUrl: string | null;
+		publishedAt: string | null;
+		thumb: string | null;
+		url: string;
+	}[];
+	/** The article's how-to (agent guide) name, when it has one: listed as an external guide. */
+	howTo: string | null;
+}
+
+/**
+ * One article page's JSON-LD: the Article node's headline, description (the site's own share summary),
+ * publish date and first image; embedded VideoObjects; a HowTo's name. The article body is never read.
+ */
+export function parseArticle(html: string): ArticleRecord | null {
+	const nodes = jsonLd(html);
+	const a = nodes.find((n) => n['@type'] === 'Article' || n['@type'] === 'NewsArticle');
+	if (!a) return null;
+	const img = (Array.isArray(a.image) ? a.image[0] : a.image) as { url?: string } | string | undefined;
+	const videos = nodes
+		.filter((n) => n['@type'] === 'VideoObject')
+		.flatMap((v) => {
+			const url = String(v.contentUrl ?? '');
+			const id =
+				url.match(/[?&]v=([\w-]{6,})/)?.[1] ?? String(v.embedUrl ?? '').match(/embed\/([\w-]{6,})/)?.[1];
+			if (!id) return [];
+			const creator = v.creator as { name?: string; url?: string } | undefined;
+			const thumb = Array.isArray(v.thumbnailUrl) ? v.thumbnailUrl[0] : v.thumbnailUrl;
+			return [
+				{
+					id,
+					title: String(v.name ?? ''),
+					channel: creator?.name ?? null,
+					channelUrl: creator?.url ?? null,
+					publishedAt: v.uploadDate ? String(v.uploadDate) : null,
+					thumb: thumb ? String(thumb) : null,
+					url: `https://www.youtube.com/watch?v=${id}`,
+				},
+			];
+		});
+	const how = nodes.find((n) => n['@type'] === 'HowTo');
+	return {
+		url: String(a.url ?? a.mainEntityOfPage ?? ''),
+		title: String(a.headline ?? ''),
+		summary: a.description ? String(a.description) : null,
+		publishedAt: a.datePublished ? String(a.datePublished) : null,
+		image: typeof img === 'string' ? img : (img?.url ?? null),
+		videos,
+		howTo: how?.name ? String(how.name) : null,
+	};
+}
+
+/** Fetches the news index and every article on it (one request every 3 s). */
+export async function fetchArticles(max = 20): Promise<ArticleRecord[]> {
+	const index = await getText(`${SITE}/patch-notes`, { minGapMs: GAP });
+	const out: ArticleRecord[] = [];
+	for (const url of parseArticleList(index).slice(0, max)) {
+		const a = parseArticle(await getText(url, { minGapMs: GAP }));
+		if (a) out.push({ ...a, url: a.url || url });
+	}
+	return out;
+}
+
+/** zzz-build's build page for an agent (a review/guide link; nothing is fetched). */
+export const zzzBuildAgentUrl = (name: string) =>
+	`${SITE}/agents/${name
+		.toLowerCase()
+		.replace(/&/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')}/build`;

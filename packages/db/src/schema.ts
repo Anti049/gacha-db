@@ -635,3 +635,189 @@ export const inventoryProposals = sqliteTable('inventory_proposals', {
 	status: text('status').notNull().default('proposed'), // proposed | confirmed | rejected
 	createdAt: text('created_at').notNull(),
 });
+
+// ── Phase 9C: the knowledge hub (wiki pages, voice lines, outfits, media, story, activities, news, guides) ──
+// Wiki text is CC BY-SA from the ZZZ Fandom wiki: every row keeps its page URL so the page can credit it.
+// Third-party sites (zzz-build, YouTube, review sites) are stored as titles, summaries they publish for
+// sharing, dates and links only, never their article text.
+
+// One wiki page read into plain-text sections: agent lore, factions, terms, activities, systems.
+export const wikiPages = sqliteTable(
+	'wiki_pages',
+	{
+		game: text('game').notNull(),
+		title: text('title').notNull(),
+		kind: text('kind').notNull(), // lore | faction | term | activity | system | npc
+		subjectId: text('subject_id'), // the agent a lore page is about
+		summary: text('summary'),
+		sections: text('sections', { mode: 'json' }).$type<{ heading: string; text: string }[]>().notNull(),
+		facts: text('facts', { mode: 'json' }).$type<Record<string, string>>().notNull().default({}),
+		revid: integer('revid'),
+		url: text('url').notNull(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.title] })],
+);
+
+// Voice-over lines per agent, in the wiki's order. `audio` is the wiki's file name: the page plays it
+// from the wiki (no copy is stored).
+export const voiceLines = sqliteTable(
+	'voice_lines',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		key: text('key').notNull(),
+		group: text('group').notNull(), // Menu | Hollow | Quality Time | …
+		title: text('title').notNull(),
+		text: text('text').notNull(),
+		audio: text('audio'),
+		sort: integer('sort').notNull(),
+		url: text('url').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId, t.key] })],
+);
+
+// Agent outfits from the wiki: name, kind (Default, paid, event), description, how to get it.
+export const outfits = sqliteTable(
+	'outfits',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(),
+		characterId: text('character_id'),
+		name: text('name').notNull(),
+		kind: text('kind'),
+		description: text('description'),
+		obtain: text('obtain'),
+		image: text('image'), // the wiki's file name, shown from the wiki
+		url: text('url').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+// Videos and official media: YouTube uploads from the channels you chose, and official videos the wiki
+// lists. Title, channel, date and link only.
+export const media = sqliteTable(
+	'media',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(), // youtube:<videoId>
+		kind: text('kind').notNull(), // video | official
+		title: text('title').notNull(),
+		channel: text('channel'),
+		channelId: text('channel_id'),
+		publishedAt: text('published_at'),
+		thumb: text('thumb'),
+		url: text('url').notNull(),
+		// Agent ids the title mentions, matched by name.
+		mentions: text('mentions', { mode: 'json' }).$type<string[]>().notNull().default([]),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+// Story entries (episodes, agent stories, commissions): title, kind, chapter, the agents in it, summary.
+export const story = sqliteTable(
+	'story',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(), // the wiki page title
+		kind: text('kind').notNull(), // Main Story | Agent Story | Commission | Event Story
+		title: text('title').notNull(),
+		chapter: text('chapter'),
+		sort: text('sort'), // "2.6.4" for season.chapter.episode, so episodes order naturally
+		summary: text('summary'),
+		characters: text('characters', { mode: 'json' }).$type<string[]>().notNull().default([]), // agent ids
+		url: text('url').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+// Game modes for the Activities page: what it is, when it resets, what it pays (from the wiki page).
+export const activities = sqliteTable(
+	'activities',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(), // shiyu | deadly-assault | hollow-zero | …
+		name: text('name').notNull(),
+		kind: text('kind').notNull(), // Endgame | Permanent | Event
+		reset: text('reset'),
+		rewards: text('rewards'),
+		facts: text('facts', { mode: 'json' }).$type<string[]>().notNull().default([]),
+		mode: text('mode'), // the usage/endgame mode key, when there is one
+		url: text('url').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+// News feed items from sites other than HoYoLAB (which has its own announcements table): zzz-build
+// articles today. Headline, the site's own share summary, date, image and link.
+export const articles = sqliteTable(
+	'articles',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(), // the article URL
+		source: text('source').notNull(), // zzz-build
+		title: text('title').notNull(),
+		summary: text('summary'),
+		publishedAt: text('published_at'),
+		image: text('image'),
+		url: text('url').notNull(),
+		mentions: text('mentions', { mode: 'json' }).$type<string[]>().notNull().default([]),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+
+// The Guides index: wiki pages (linked), external guides (linked), AI drafts waiting for review, approved
+// guides, and guides people write here. Body is markdown for drafts and written guides only.
+export const guides = sqliteTable(
+	'guides',
+	{
+		id: integer('id').primaryKey({ autoIncrement: true }),
+		game: text('game').notNull(),
+		category: text('category').notNull(), // basics | activities | agents | teams
+		label: text('label').notNull(), // SYSTEM | ROUTINE | ENDGAME | PERMANENT | HOW TO PLAY | REVIEW | ROTATION
+		title: text('title').notNull(),
+		status: text('status').notNull(), // wiki | external | draft | approved | yours
+		subjects: text('subjects', { mode: 'json' }).$type<string[]>().notNull().default([]), // agent ids or a mode id
+		body: text('body'),
+		url: text('url'),
+		sourceKey: text('source_key'), // stable key for synced rows (url or draft key), so a resync updates in place
+		authorUserId: integer('author_user_id'),
+		model: text('model'),
+		// What an AI draft was made from (a hash of the kit or team), so an unchanged source is not drafted again.
+		sourceHash: text('source_hash'),
+		createdAt: text('created_at').notNull(),
+		updatedAt: text('updated_at').notNull(),
+	},
+	(t) => [uniqueIndex('guides_source_key').on(t.game, t.sourceKey)],
+);
+
+// Review links per agent: a site's review page or a video review. Links only (Prydwen stays link-only).
+export const reviews = sqliteTable(
+	'reviews',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		source: text('source').notNull(), // prydwen | zzz-build | youtube
+		title: text('title').notNull(),
+		url: text('url').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId, t.url] })],
+);
+
+// What a Mindscape or signature W-Engine adds to an agent's teams (Phase 9C.5), per agent and investment
+// ("M1"…"M6", "W"). The guides-ai job proposes values from the kit text; an admin approves them on the
+// Guides page. compareInvestments uses approved values and a flat estimate for the rest.
+export const investmentValues = sqliteTable(
+	'investment_values',
+	{
+		game: text('game').notNull(),
+		characterId: text('character_id').notNull(),
+		investment: text('investment').notNull(), // M1…M6 | W
+		gain: real('gain').notNull(), // team score points per endgame team that uses the agent
+		why: text('why'),
+		source: text('source').notNull(), // ai:<model> | manual
+		status: text('status').notNull(), // proposed | approved | rejected
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.characterId, t.investment] })],
+);

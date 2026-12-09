@@ -10,6 +10,7 @@ import {
 	buildScore,
 	calibrate,
 	chanceWithin,
+	compareInvestments,
 	convolve,
 	DEFAULT_WEIGHTS,
 	type EngineCharacter,
@@ -335,4 +336,34 @@ test('build score explains what to change', () => {
 	const s = buildScore(gear, rec);
 	expect(s.parts.map((p) => p.pts)).toEqual([20, 30, 13, 10]);
 	expect(s.parts[0]?.hint).toBe('Best: Incarcerating Grip');
+});
+
+test('compareInvestments ranks options by gain per pull and flags estimates', () => {
+	const x = input(['1561', '1331', '1411', '1661'], { projected: new Set(['1651']) });
+	const r = compareInvestments(
+		[
+			{ kind: 'agent', id: '1651', label: 'New agent' },
+			{ kind: 'mindscape', id: '1561', label: 'M1' },
+			{ kind: 'weapon', id: '1561', label: 'Signature W-Engine' },
+		],
+		x,
+	);
+	expect(r).toHaveLength(3);
+	// Sorted by per100, highest first; each cost is the expected pulls of its channel.
+	for (let i = 1; i < r.length; i++) expect((r[i - 1]?.per100 ?? 0) >= (r[i]?.per100 ?? 0)).toBe(true);
+	const agent = r.find((o) => o.kind === 'agent');
+	expect(agent?.estimate).toBe(false);
+	expect(agent?.expectedPulls).toBeGreaterThan(50);
+	expect(r.find((o) => o.kind === 'weapon')?.estimate).toBe(true);
+	expect(r.find((o) => o.kind === 'weapon')?.expectedPulls).toBeLessThan(agent?.expectedPulls ?? 0);
+});
+
+test('compareInvestments uses an approved value instead of the estimate', () => {
+	const x = input(['1561', '1331', '1411', '1661']);
+	const opt = [{ kind: 'weapon' as const, id: '1561', label: 'W' }];
+	const est = compareInvestments(opt, x)[0];
+	const approved = compareInvestments(opt, x, undefined, new Map([['1561:W', 7]]))[0];
+	expect(est?.estimate).toBe(true);
+	expect(approved?.estimate).toBe(false);
+	expect(approved?.gain).toBe(7 * (approved?.teams ?? 0));
 });

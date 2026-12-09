@@ -2,6 +2,8 @@
 
 import type { GameId } from '@gp/core';
 import { getDb, t } from '@gp/db';
+import { compareInvestments, type InvestmentOption } from '@gp/engine';
+import { approvedInvestments, buildInput, currentPity } from '@gp/server';
 import { teamView } from '@gp/ui/data';
 import { fail } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
@@ -27,6 +29,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			.all()
 			.sort((a, b) => a.name.localeCompare(b.name)),
 		initial: (url.searchParams.get('ids') ?? '').split(',').filter(Boolean),
+		advice: pullAdvice(locals.profileId, params.game),
 		// Phase 9: AI panels show only when AI is on; the review queue only for admins.
 		ai: aiOffReason() === null,
 		review:
@@ -103,3 +106,60 @@ export const actions: Actions = {
 		return { ok: true };
 	},
 };
+
+/**
+ * Pull advice (Phase 9C): for every wanted agent, the options worth comparing — the agent itself (or its
+ * next Mindscape when owned) and its signature W-Engine when it is not equipped — ranked by the engine's
+ * gain per expected pull.
+ */
+function pullAdvice(profileId: number, game: string) {
+	const db = getDb();
+	const x = buildInput(db, profileId, game);
+	const wanted = db
+		.select({ id: t.wishlist.characterId })
+		.from(t.wishlist)
+		.where(and(eq(t.wishlist.profileId, profileId), eq(t.wishlist.game, game), eq(t.wishlist.wanted, true)))
+		.all()
+		.map((w) => w.id)
+		.slice(0, 4);
+	const sig = new Map(
+		db
+			.select({ id: t.weapons.id, name: t.weapons.name, for: t.weapons.signatureFor })
+			.from(t.weapons)
+			.where(eq(t.weapons.game, game))
+			.all()
+			.filter((w) => w.for)
+			.map((w) => [w.for as string, w]),
+	);
+	const equipped = new Set(
+		db
+			.select({ w: t.roster.weaponId })
+			.from(t.roster)
+			.where(eq(t.roster.profileId, profileId))
+			.all()
+			.map((r) => r.w),
+	);
+	const name = (id: string) => x.characters.find((c) => c.id === id)?.name ?? id;
+	const options: InvestmentOption[] = wanted.flatMap((id) => {
+		const owned = x.owned.get(id);
+		const s = sig.get(id);
+		return [
+			owned
+				? { kind: 'mindscape' as const, id, label: `${name(id)} M${owned.rank + 1}` }
+				: { kind: 'agent' as const, id, label: name(id) },
+			...(s && !equipped.has(s.id)
+				? [{ kind: 'weapon' as const, id, label: `${name(id)} signature W-Engine` }]
+				: []),
+		];
+	});
+	if (!options.length) return { asked: [] as string[], rows: [] };
+	return {
+		asked: wanted.map(name),
+		rows: compareInvestments(
+			options,
+			x,
+			currentPity(db, profileId, game),
+			approvedInvestments(db, game),
+		).slice(0, 5),
+	};
+}

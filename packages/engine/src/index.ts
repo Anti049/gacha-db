@@ -7,6 +7,7 @@ export * from './endgame';
 export * from './farming';
 export * from './income';
 export * from './input';
+export * from './invest';
 export * from './odds';
 export * from './pity';
 export * from './score';
