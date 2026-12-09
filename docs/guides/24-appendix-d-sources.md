@@ -8,6 +8,7 @@
 - ZZZ wiki (Phase 9C): [zenless-zone-zero.fandom.com](https://zenless-zone-zero.fandom.com/wiki/Zenless_Zone_Zero_Wiki), read through its [MediaWiki API](https://www.mediawiki.org/wiki/API:Main_page); text under CC BY-SA 3.0
 - zzz-build news (Phase 9C): [zzz-build.com/patch-notes](https://www.zzz-build.com/patch-notes)
 - YouTube Data API v3 (Phase 9C): [playlistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list)
+- Build cards (Phase 9D): [satori](https://github.com/vercel/satori) and [resvg-js](https://github.com/thx/resvg-js); fonts Anton and Space Grotesk from [Fontsource](https://fontsource.org) (SIL OFL)
 - SvelteKit: [svelte.dev/docs/kit](https://svelte.dev/docs/kit)
 - Drizzle on Bun SQLite: [orm.drizzle.team/docs/connect-bun-sqlite](https://orm.drizzle.team/docs/connect-bun-sqlite)
 - Croner: [github.com/Hexagon/croner](https://github.com/Hexagon/croner)

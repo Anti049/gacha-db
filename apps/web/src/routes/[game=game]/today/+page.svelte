@@ -144,10 +144,28 @@
 			{:else}<p class="zz-sub" style="margin: 10px 0 0">No active codes.</p>{/each}
 		</section>
 
+		{#if data.webEvents.length}
+			<section class="zz-card" aria-labelledby="web">
+				<div class="zz-titlerow"><h2 id="web" class="zz-h2s">Web events</h2><span class="zz-monol">HoYoLAB · until done</span></div>
+				{#each data.webEvents as w (w.id)}
+					<div class="item">
+						<span class="mark todo" aria-hidden="true"></span>
+						<div class="body">
+							<div class="zz-between"><strong>{#if w.url}<a href={w.url} target="_blank" rel="noreferrer" style="color: inherit">{w.name}</a>{:else}{w.name}{/if}</strong><span class="zz-monol">{left(w.endAt)}</span></div>
+							<div class="zz-between" style="margin-top: 4px">
+								<span class="zz-sub" style="font-size: 12px">{w.amount ? `${w.amount} Polychromes` : 'Rewards in the notice'}</span>
+								<form method="POST" action="?/webdone" use:enhance><input type="hidden" name="id" value={w.id} /><button class="zz-btn">Done</button></form>
+							</div>
+						</div>
+					</div>
+				{/each}
+			</section>
+		{/if}
+
 		{#if data.ending.length}
 			<section class="zz-card" aria-labelledby="ending">
 				<h2 id="ending" class="zz-h2s">Ending soon</h2>
-				{#each data.ending as e (e.id)}<div class="item"><span class="mark todo" aria-hidden="true"></span><div class="body"><div class="zz-between"><strong>{e.name}</strong><span class="zz-monol">{left(e.endAt)}</span></div></div></div>{/each}
+				{#each data.ending as e (e.id)}<div class="item"><span class="mark todo" aria-hidden="true"></span><div class="body"><div class="zz-between"><strong><a href="{data.base}/events/{e.id}" style="color: inherit">{e.name}</a></strong><span class="zz-monol">{left(e.endAt)}</span></div></div></div>{/each}
 			</section>
 		{/if}
 	</div>

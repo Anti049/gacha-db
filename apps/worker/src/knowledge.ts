@@ -34,6 +34,9 @@ import {
 	AiDisabled,
 	type AiProvider,
 	agentGuidePrompt,
+	EVENT_GUIDE_KEY,
+	EVENT_SYSTEM,
+	eventPrompt,
 	GUIDE_SYSTEM,
 	hashOf,
 	INVEST_SYSTEM,
@@ -347,6 +350,37 @@ export async function wikiJob(db: Db, params: Record<string, string> = {}, deps:
 				});
 			},
 			'activity',
+		);
+	}
+
+	// Event pages for the event guides (Phase 9D.5): every event still running (or ended this week), by name.
+	if (want('events')) {
+		const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
+		const live = db
+			.select({ id: t.events.id, name: t.events.name, endAt: t.events.endAt })
+			.from(t.events)
+			.where(eq(t.events.game, GAME))
+			.all()
+			.filter((e) => e.endAt >= since);
+		const byTitle = new Map(live.map((e) => [e.name.replace(/["“”]/g, '').trim(), e.id]));
+		result.events = await eachChanged(
+			db,
+			deps,
+			[...byTitle.keys()],
+			60,
+			(p) => {
+				const g = parseGeneric(p.text, 6);
+				putPage(db, {
+					title: p.title,
+					kind: 'event',
+					subjectId: byTitle.get(p.title) ?? null,
+					summary: g.summary,
+					sections: g.sections,
+					facts: g.facts,
+					revid: p.revid,
+				});
+			},
+			'event',
 		);
 	}
 
@@ -688,6 +722,55 @@ export async function guidesAiJob(
 			});
 			made++;
 		}
+		// Event stage notes (9D.5): one draft per event that has a wiki page, redone when the page changes.
+		for (const page of db
+			.select()
+			.from(t.wikiPages)
+			.where(and(eq(t.wikiPages.game, GAME), eq(t.wikiPages.kind, 'event')))
+			.all()) {
+			if (made >= GUIDES_PER_RUN || !page.subjectId || !page.sections.length) continue;
+			const ev = db
+				.select()
+				.from(t.events)
+				.where(and(eq(t.events.game, GAME), eq(t.events.id, page.subjectId)))
+				.get();
+			if (!ev || ev.endAt < new Date().toISOString()) continue;
+			const key = EVENT_GUIDE_KEY(ev.id);
+			const hash = hashOf({ revid: page.revid, req: ev.requirements });
+			const prev = db
+				.select()
+				.from(t.guides)
+				.where(and(eq(t.guides.game, GAME), eq(t.guides.sourceKey, key)))
+				.get();
+			if (prev && (prev.status === 'approved' || prev.sourceHash === hash)) continue;
+			const reply = await provider.chat({
+				system: EVENT_SYSTEM,
+				messages: [
+					{
+						role: 'user',
+						content: eventPrompt({
+							name: ev.name,
+							requirements: ev.requirements,
+							summary: page.summary,
+							sections: page.sections,
+						}),
+					},
+				],
+				maxTokens: 400,
+			});
+			upsertGuide(db, {
+				category: 'events',
+				label: 'STAGE NOTES',
+				title: `${ev.name}: stage notes`,
+				status: 'draft',
+				subjects: [ev.id],
+				body: reply.text.trim(),
+				sourceKey: key,
+				model: reply.model,
+				sourceHash: hash,
+			});
+			made++;
+		}
 		// Investment values (9C.5): proposals for agents that have none yet, reviewed on the Guides page.
 		const valued = new Set(
 			db
@@ -842,7 +925,19 @@ export function searchJob(db: Db) {
 			body: JSON.stringify(c.data ?? {})
 				.replace(/["{}[\]]/g, ' ')
 				.slice(0, 2000),
-			url: `database/${c.kind === 'disc' ? 'discs' : c.kind === 'material' ? 'materials' : c.kind}/${c.id}`,
+			// Tabs are plural except Bangboo: disc → discs, material → materials, enemy → enemies.
+			url: `database/${{ disc: 'discs', material: 'materials', enemy: 'enemies', bangboo: 'bangboo' }[c.kind] ?? c.kind}/${c.id}`,
+		});
+	// HoYoWiki's generic menus (Phase 9D): systems and NPCs & lore tabs, ids prefixed "hw-".
+	for (const e of db.select().from(t.wikiEntries).where(eq(t.wikiEntries.game, GAME)).all())
+		rows.push({
+			kind: e.grp === 'lore' ? 'lore' : 'system',
+			ref: `hw-${e.entryId}`,
+			title: e.name,
+			body: [e.kind, ...e.fields.map((f) => `${f.key}: ${f.value}`), ...e.sections.map((x) => x.text)]
+				.join('\n')
+				.slice(0, 8000),
+			url: `database/${e.grp}/hw-${e.entryId}`,
 		});
 	const name = new Map(chars.map((c) => [c.id, c.name]));
 	for (const p of db.select().from(t.wikiPages).where(eq(t.wikiPages.game, GAME)).all()) {
@@ -894,7 +989,7 @@ export function searchJob(db: Db) {
 			ref: e.id,
 			title: e.name,
 			body: (e.rewardTypes ?? []).join(', '),
-			url: 'calendar',
+			url: `events/${e.id}`, // the event guide (Phase 9D.5)
 		});
 	for (const a of db.select().from(t.activities).where(eq(t.activities.game, GAME)).all())
 		rows.push({

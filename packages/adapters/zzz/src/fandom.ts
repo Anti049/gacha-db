@@ -360,3 +360,33 @@ export const agentTitle = (c: { name: string; kit?: { fullName?: string } | null
 export function agentIds(names: string[], known: Named[]): string[] {
 	return [...new Set(names.flatMap((n) => matchName(n, known)?.id ?? []))];
 }
+
+// ── Achievements (Phase 9D, optional feature) ──
+
+export interface AchievementRecord {
+	id: string;
+	name: string;
+	category: string;
+	group: string | null;
+	description: string | null;
+	rank: string | null;
+	url: string;
+}
+
+/** An achievement page's {{Achievement Infobox}}; pages without one (lists, navboxes) give null. */
+export function parseAchievement(title: string, wikitext: string): AchievementRecord | null {
+	const box = templates(wikitext, 'Achievement Infobox')[0];
+	if (!box) return null;
+	const p = box.params;
+	const name = wikiPlain(p.title ?? '') || title.replace(/\s*\(Achievement\)$/, '');
+	if (!p.id || !p.category) return null;
+	return {
+		id: p.id.trim(),
+		name,
+		category: wikiPlain(p.category),
+		group: p.group ? wikiPlain(p.group) : null,
+		description: p.description ? wikiPlain(p.description) : null,
+		rank: p.rank ? wikiPlain(p.rank) : null,
+		url: pageUrl(title),
+	};
+}

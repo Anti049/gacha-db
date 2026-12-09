@@ -89,3 +89,35 @@ export function parseInvest(reply: string): InvestProposal[] {
 		];
 	});
 }
+
+// ── Event stage notes (Phase 9D.5) ──
+
+/** The source key of an event's AI stage notes. */
+export const EVENT_GUIDE_KEY = (eventId: string) => `ai:event:${eventId}`;
+
+export const EVENT_SYSTEM = `You write short stage notes for one Zenless Zone Zero event from the wiki text you are given.
+Use only that text: do not invent stages, enemies, puzzle answers, rewards or numbers that are not in it.
+Write a numbered list of up to 6 notes, one per stage or step the text describes, each one sentence on what to bring or do.
+If the text describes no stages (a login bonus, a shop), write one sentence saying so. No headings. Under 160 words.`;
+
+export interface EventFacts {
+	name: string;
+	requirements: string | null;
+	summary: string | null;
+	sections: { heading: string; text: string }[];
+}
+
+/** The prompt for one event's notes: its unlock requirement and the wiki sections, trimmed to stay small. */
+export function eventPrompt(e: EventFacts): string {
+	return [
+		`Event: ${e.name}`,
+		e.requirements ? `Unlock: ${e.requirements}` : '',
+		e.summary ? `Summary: ${e.summary}` : '',
+		'Wiki text:',
+		...e.sections.slice(0, 8).map((s) => `## ${s.heading}\n${s.text.slice(0, 1200)}`),
+		'',
+		`Write the stage notes for "${e.name}".`,
+	]
+		.filter(Boolean)
+		.join('\n');
+}

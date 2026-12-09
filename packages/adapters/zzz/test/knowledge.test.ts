@@ -155,3 +155,20 @@ test('firstParagraph skips nested lead templates; headings drop icons', () => {
 	);
 	expect(headingText('{{Icon|Frost}} Frost')).toBe('Frost');
 });
+
+// Achievement infoboxes become checklist rows; pages without one are skipped.
+import { parseAchievement } from '../src/fandom';
+
+test('parseAchievement reads the infobox', () => {
+	const text =
+		'{{Achievement Infobox\n|title        = Another Good Deed\n|id           = 3003025\n|category     = Exploration\n|group        = Investigation Zone Adventures\n|description  = Successfully rescue the trapped TOPS investigator in the [[Timesworn Hills]] area.\n|rank         = Bronze\n}}';
+	expect(parseAchievement('Another Good Deed (Achievement)', text)).toMatchObject({
+		id: '3003025',
+		name: 'Another Good Deed',
+		category: 'Exploration',
+		group: 'Investigation Zone Adventures',
+		description: 'Successfully rescue the trapped TOPS investigator in the Timesworn Hills area.',
+		rank: 'Bronze',
+	});
+	expect(parseAchievement('Achievements', 'no box here')).toBeNull();
+});

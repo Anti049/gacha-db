@@ -81,3 +81,50 @@ export function buildScore(gear: Gear, rec: RecommendedBuild): BuildScore {
 export function bestOwnedWeapon(rec: RecommendedBuild, ownedWeaponNames: string[]): string | undefined {
 	return rec.weapons.find((w) => ownedWeaponNames.some((o) => same(o, w)));
 }
+
+export interface Wearer {
+	id: string;
+	gear: Gear;
+	rec: RecommendedBuild;
+}
+export interface DiscSwap {
+	from: string; // the agent who gains
+	to: string; // the agent the disc comes from (gets the first agent's disc back)
+	slot: number;
+	gain: number; // build score change for `from`
+	cost: number; // build score change for `to` (usually negative)
+	give: GearDisc;
+	take: GearDisc;
+}
+
+/**
+ * Disc optimizer, limited to what HoYoLAB reports: only discs your agents already wear. For every pair of
+ * agents and every slot, trade the two discs and re-score both builds; keep trades where the first agent gains
+ * and the pair gains overall. Discs in storage are never considered because no source lists them.
+ */
+export function discSwaps(wearers: Wearer[], limit = 5): DiscSwap[] {
+	const out: DiscSwap[] = [];
+	const score = (w: Wearer, discs: GearDisc[]) => buildScore({ ...w.gear, discs }, w.rec).total;
+	const base = new Map(wearers.map((w) => [w.id, score(w, w.gear.discs)]));
+	for (const a of wearers)
+		for (const b of wearers) {
+			if (a === b) continue;
+			for (const da of a.gear.discs) {
+				const db = b.gear.discs.find((d) => d.slot === da.slot);
+				if (!db) continue;
+				const aNew = score(
+					a,
+					a.gear.discs.map((d) => (d === da ? db : d)),
+				);
+				const bNew = score(
+					b,
+					b.gear.discs.map((d) => (d === db ? da : d)),
+				);
+				const gain = aNew - (base.get(a.id) ?? 0);
+				const cost = bNew - (base.get(b.id) ?? 0);
+				if (gain > 0 && gain + cost > 0)
+					out.push({ from: a.id, to: b.id, slot: da.slot, gain, cost, give: da, take: db });
+			}
+		}
+	return out.sort((x, y) => y.gain + y.cost - (x.gain + x.cost) || y.gain - x.gain).slice(0, limit);
+}

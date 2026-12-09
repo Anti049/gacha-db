@@ -9,6 +9,10 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<!-- Installable (Phase 9D.6): the manifest, the iOS home-screen icon and the browser chrome colour. -->
+	<link rel="manifest" href="/manifest.webmanifest" />
+	<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+	<meta name="theme-color" content="#141414" />
 </svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>

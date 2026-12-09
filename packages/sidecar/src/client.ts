@@ -79,6 +79,8 @@ export interface RosterAgent {
 		subs: { name: string; value: string }[];
 	}[];
 	skills: { type: number | string; level: number }[];
+	/** Final stats from the character screen (Phase 9D build card); absent for partial agents and older sidecars. */
+	stats?: { name: string; value: string }[];
 }
 export interface CalendarBanner {
 	kind: 'agent' | 'weapon' | 'standard' | 'bangboo';

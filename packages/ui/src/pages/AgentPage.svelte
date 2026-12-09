@@ -107,6 +107,8 @@
 			<button class="zz-btn" class:on={v.wish?.planned} name="field" value="planned" aria-pressed={v.wish?.planned ?? false}>{v.wish?.planned ? 'Planned ✓' : 'Plan to pull'}</button>
 			<!-- Same form, other action: adds a level-60 goal for this agent on Goals & Farming. -->
 			<button class="zz-btn" formaction="{base}/goals?/add">Add a goal</button>
+			<!-- Phase 9D: open this agent on Compare agents (a plain link inside the action row). -->
+			<a class="zz-btn" href="{base}/compare?ids={c.id}">Compare</a>
 		</form>
 	</div>
 </header>

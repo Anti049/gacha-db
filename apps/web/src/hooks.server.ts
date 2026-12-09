@@ -19,10 +19,21 @@ export const init: ServerInit = () => {
 	if (dev || process.env.MIGRATIONS_DIR) migrateDb(getDb());
 };
 
+import { isLang, LANG_COOKIE } from '#lib/i18n/index.ts';
+
 export const PROFILE_COOKIE = 'gp_profile';
 
-/** Paths that work without signing in: the login page itself and the iCal feed (it has its own token). */
-const PUBLIC = [/^\/login(\/|$)/, /^\/api\/ical\//, /^\/assets\/[a-f0-9]{64}$/];
+/**
+ * Paths that work without signing in: the login page itself, the iCal feed (it has its own token), uploaded
+ * assets, read-only share pages (their random token is the key; Phase 9D.4) and the PWA manifest and worker.
+ */
+const PUBLIC = [
+	/^\/login(\/|$)/,
+	/^\/api\/ical\//,
+	/^\/assets\/[a-f0-9]{64}$/,
+	/^\/s\/[A-Za-z0-9_-]{20,}$/,
+	/^\/(manifest\.webmanifest|service-worker\.js)$/,
+];
 
 export const handle: Handle = async ({ event, resolve }) => {
 	// 308 keeps the method and body, so form posts survive the move to the right host.
@@ -75,5 +86,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// else from the first path segment.
 	const first = event.url.pathname.split('/')[1] ?? '';
 	const game = gameFromHost(event.url.host) ?? (GAME_IDS.includes(first) ? first : '');
-	return resolve(event, { transformPageChunk: ({ html }) => html.replace('%gp.game%', game) });
+	// Interface language (Phase 9D.6): the cookie, else English; also written into <html lang>.
+	const lang = event.cookies.get(LANG_COOKIE);
+	event.locals.lang = isLang(lang) ? lang : 'en';
+	return resolve(event, {
+		transformPageChunk: ({ html }) =>
+			html.replace('%gp.game%', game).replace('<html lang="en"', `<html lang="${event.locals.lang}"`),
+	});
 };

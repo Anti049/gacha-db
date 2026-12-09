@@ -29,7 +29,7 @@
 	/** Phase 9C kinds: wiki text (credited) and the banner archive, rendered as summary + sections. */
 	const TEXT_KINDS = new Set(['story', 'missions', 'terms', 'systems', 'lore', 'banners']);
 	const isText = $derived(TEXT_KINDS.has(v.kind));
-	const REC_TITLE: Record<string, string> = { story: 'Agents in it', missions: 'Agents in it', terms: 'Related agents', systems: 'Related agents', lore: 'Related agents', banners: 'Featured', materials: 'Needed by', enemies: 'Your best teams' };
+	const REC_TITLE: Record<string, string> = { story: 'Agents in it', missions: 'Agents in it', terms: 'Related agents', systems: 'Related agents', lore: 'Related agents', banners: 'Featured', materials: 'Needed by', enemies: 'Your agents for it' };
 	let search = $state('');
 	let rarity = $state('');
 	let type = $state('');
@@ -117,11 +117,11 @@
 							{#if d.summary}<p class="prose">{d.summary as string}</p>{/if}
 							{#each (d.sections as { heading: string; text: string }[] | undefined) ?? [] as sec (sec.heading)}<span class="zz-monob" style="display: block; margin-top: 10px">{sec.heading.toUpperCase()}</span><p class="prose">{sec.text}</p>{/each}
 							{#each Object.entries((d.facts as Record<string, string> | undefined) ?? {}) as [k, val] (k)}<div class="box"><span>{k.toUpperCase()}</span><b>{val}</b></div>{/each}
-							{#if d.url}<span class="zz-monos">{v.kind === 'banners' ? 'FROM THE OFFICIAL NOTICE · ' : 'FROM THE ZZZ WIKI · CC BY-SA · '}<a href={d.url as string} target="_blank" rel="noreferrer" style="color: inherit; text-decoration: underline">OPEN THE SOURCE</a></span>{/if}
+							{#if d.url}<span class="zz-monos">{v.kind === 'banners' ? 'FROM THE OFFICIAL NOTICE · ' : d.source === 'hoyowiki' ? 'FROM HOYOWIKI (OFFICIAL) · ' : 'FROM THE ZZZ WIKI · CC BY-SA · '}<a href={d.url as string} target="_blank" rel="noreferrer" style="color: inherit; text-decoration: underline">OPEN THE SOURCE</a></span>{/if}
 						</section>
 					{:else}
 					<section class="zz-card" aria-labelledby="eff-h">
-						<h3 id="eff-h" class="zz-h3">{v.kind === 'materials' ? 'Where to get it' : v.kind === 'bangboo' ? 'Skills' : 'Effect'}</h3>
+						<h3 id="eff-h" class="zz-h3">{v.kind === 'materials' ? 'Where to get it' : v.kind === 'bangboo' ? 'Skills' : v.kind === 'enemies' ? 'Weaknesses' : 'Effect'}</h3>
 						{#if v.kind === 'weapons'}
 							{#if refinements.length}<div class="zz-row" style="gap: 6px; margin: 12px 0">{#each refinements as _, r (r)}<button class="zz-btn" class:on={refinement === r} type="button" onclick={() => (refinement = r)}>R{r + 1}</button>{/each}</div>{/if}
 							{#if d.effectName}<span class="zz-monob" style="display: block; margin-top: 8px">{(d.effectName as string).toUpperCase()}</span>{/if}
@@ -130,6 +130,13 @@
 						{:else if v.kind === 'discs'}
 							<span class="zz-monob" style="display: block; margin-top: 10px">2-PIECE</span><p class="prose">{d.twoPiece as string}</p>
 							<span class="zz-monob" style="display: block">4-PIECE</span><p class="prose">{d.fourPiece as string}</p>
+						{:else if v.kind === 'enemies'}
+							<div class="zz-row" style="gap: 6px; flex-wrap: wrap; margin-top: 12px">
+								{#each (d.weakness as string[] | undefined) ?? [] as w (w)}<span class="tag weak">WEAK · {w.toUpperCase()}</span>{/each}
+								{#each (d.resistance as string[] | undefined) ?? [] as w (w)}<span class="tag res">RESISTS · {w.toUpperCase()}</span>{/each}
+								{#if !((d.weakness as string[] | undefined)?.length || (d.resistance as string[] | undefined)?.length)}<span class="zz-sub">The wiki lists no weakness or resistance.</span>{/if}
+							</div>
+							{#each (d.intel as { title: string; text: string }[] | undefined) ?? [] as it (it.title)}<span class="zz-monob" style="display: block; margin-top: 12px">{it.title.toUpperCase()}</span><p class="prose">{it.text}</p>{/each}
 						{:else if v.kind === 'bangboo'}
 							{#each (d.skills as { name: string; text: string }[] | undefined) ?? [] as sk (sk.name)}<span class="zz-monob" style="display: block; margin-top: 10px">{sk.name.toUpperCase()}</span><p class="prose">{sk.text}</p>{/each}
 						{:else}
@@ -146,14 +153,14 @@
 				</div>
 				<section class="zz-card" style="flex: 1 1 340px" aria-labelledby="rec-h">
 					<h3 id="rec-h" class="zz-h3">{REC_TITLE[v.kind] ?? 'Recommended for'}</h3>
-					<span class="zz-monos">{isText ? (v.kind === 'banners' ? 'FROM THE NOTICE' : 'FROM THE WIKI') : v.kind === 'materials' ? 'FROM EACH AGENT’S FULL BUILD' : 'FROM EACH AGENT’S BUILD GUIDE'}</span>
+					<span class="zz-monos">{isText ? (v.kind === 'banners' ? 'FROM THE NOTICE' : 'FROM THE WIKI') : v.kind === 'materials' ? 'FROM EACH AGENT’S FULL BUILD' : v.kind === 'enemies' ? 'YOUR ROSTER · HITS A WEAKNESS' : 'FROM EACH AGENT’S BUILD GUIDE'}</span>
 					{#each v.recommended as r (r.id + r.position)}
 						<a class="rec" href="{base}/agent/{r.id}">
 							<Tile name={r.name} src={r.iconUrl} attribute={r.attribute ?? null} size={40} />
 							<span class="grow"><b>{r.name}</b>{#if r.note}<span class="zz-monos" style="display: block">{r.note.toUpperCase()}</span>{/if}</span>
 							<span class="pos">{r.position}</span>
 						</a>
-					{:else}<p class="zz-sub" style="margin: 12px 0 0">{isText ? 'No agents listed.' : "Not part of any agent's build."}</p>{/each}
+					{:else}<p class="zz-sub" style="margin: 12px 0 0">{isText ? 'No agents listed.' : v.kind === 'enemies' ? 'None of your agents hits a weakness it lists.' : "Not part of any agent's build."}</p>{/each}
 				</section>
 			</div>
 		</div>
@@ -187,4 +194,7 @@
 	.box b { font: 700 15px Archivo, sans-serif; color: #f1f1ec; }
 	.rec { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #2c2c2c; color: #f1f1ec !important; text-decoration: none; margin-top: 4px; }
 	.pos { font: 400 26px Anton, sans-serif; color: #d4f34a; }
+	.tag { font: 700 11px 'JetBrains Mono', monospace; padding: 4px 8px; color: #0a0a0a; }
+	.tag.weak { background: #d4f34a; }
+	.tag.res { background: #ff8a3d; }
 </style>

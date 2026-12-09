@@ -4,7 +4,8 @@ import type { GameId } from '@gp/core';
 import { GAME_IDS, gameFromHost, gameUrl, rootDomain, rootUrl } from './hosts-core.ts';
 
 /** Shared pages live on the bare root. */
-export const SHARED = ['/accounts', '/settings', '/admin', '/login', '/logout'];
+// Root-host pages (share links included: one URL per link, whichever game host made it).
+export const SHARED = ['/accounts', '/settings', '/admin', '/login', '/logout', '/s'];
 
 /** The URL to redirect to, or null when the request is already on the right host. */
 export function properUrl(url: URL): string | null {

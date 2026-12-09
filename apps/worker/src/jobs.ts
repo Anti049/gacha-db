@@ -8,6 +8,7 @@ import { patchJob, rulesJob } from './ai';
 import { digestJob } from './alerts/digest';
 import { publishStates } from './alerts/mqtt';
 import { calendarSources } from './calendar';
+import { achievementsJob, cyclesJob, ledgerJob, wikiEntriesJob } from './completeness';
 import { inventoryJob, pollJob, targetsJob } from './dailies';
 import { refreshAll } from './engine-refresh';
 import { gapsJob } from './gaps';
@@ -100,7 +101,14 @@ export const jobs: Job[] = [
 	// Account data through the sidecar (Phase 4).
 	{ name: 'notes', cron: '*/30 * * * *', run: notesJob },
 	{ name: 'roster', cron: '10 */6 * * *', run: rosterJob },
-	{ name: 'endgame', cron: '30 */6 * * *', run: endgameJob },
+	// Your results, then the cycle archive (official dates arrive with them).
+	{
+		name: 'endgame',
+		cron: '30 */6 * * *',
+		run: async (db) => ({ runs: await endgameJob(db), cycles: await cyclesJob(db) }),
+	},
+	// HoYoLAB's income ledger (Phase 9D.4): past months once, the current month daily.
+	{ name: 'ledger', cron: '50 2 * * *', run: ledgerJob },
 	// Mimo once a day, for profiles that turned it on in Settings.
 	{ name: 'mimo', cron: '20 1 * * *', run: mimoJob },
 	// Daily check-in just after the server's daily reset: 00:07 server time (GP_CHECKIN_CRON overrides),
@@ -118,7 +126,11 @@ export const jobs: Job[] = [
 	{
 		name: 'meta',
 		cron: '20 */6 * * *',
-		run: (db) => syncAll(db, ['zzz-build'], ['tiers', 'usage', 'events']),
+		// The endgame cycle archive takes the fresh usage stats right after (Phase 9D.2).
+		run: async (db) => ({
+			sync: await syncAll(db, ['zzz-build'], ['tiers', 'usage', 'events']),
+			cycles: await cyclesJob(db),
+		}),
 	},
 	// Static game data: agents, W-Engines (Enka + wiki), then builds and materials.
 	{
@@ -136,6 +148,10 @@ export const jobs: Job[] = [
 		cron: '45 4 * * 1',
 		run: async (db) => ({ sync: await syncAll(db, ['hoyowiki'], ['catalog']), materials: fillMaterials(db) }),
 	},
+	// The other HoYoWiki menus (gameplay systems, NPCs, districts, factions, encyclopedia), weekly (Phase 9D.1).
+	{ name: 'wiki-entries', cron: '15 5 * * 2', run: async (db) => wikiEntriesJob(db) },
+	// The achievement checklist, only while a profile has it turned on (Phase 9D.4, optional).
+	{ name: 'achievements', cron: '35 5 * * 2', run: async (db) => achievementsJob(db) },
 	// banner.soon / banner.live / banner.ending / event.ending / source.down as time passes.
 	{ name: 'timers', cron: '* * * * *', run: async (db) => ({ fired: runTimers(db) }) },
 	// Data gaps for the admin inbox and alerts (Phase 8.10).

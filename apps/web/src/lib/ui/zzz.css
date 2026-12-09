@@ -134,6 +134,10 @@
 		sans-serif;
 	color: #d4f34a;
 	padding: 4px 0;
+	text-decoration: none;
+}
+.zz-lang:hover {
+	text-decoration: underline;
 }
 
 /* Page */
@@ -306,6 +310,10 @@
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 12px;
+}
+/* Card title with its label at the far right (the Phase 9D mockups). */
+.zz-titlerow.split {
+	justify-content: space-between;
 }
 
 /* Cards */
@@ -536,4 +544,16 @@
 	.zz-h1 {
 		font-size: 36px;
 	}
+}
+
+/* Offline note above the page (Phase 9D.6). */
+.zz-offline {
+	background: #ff8a3d;
+	color: #0a0a0a;
+	font:
+		700 12px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	padding: 8px 12px;
+	letter-spacing: 0.5px;
 }

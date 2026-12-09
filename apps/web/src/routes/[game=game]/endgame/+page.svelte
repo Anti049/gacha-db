@@ -29,7 +29,10 @@
 
 <header>
 	<MetaLine meta={data.meta} />
-	<h1 class="zz-h1" style="margin-top: 4px">Endgame</h1>
+	<div class="zz-between" style="align-items: flex-end; gap: 12px; flex-wrap: wrap">
+		<h1 class="zz-h1" style="margin-top: 4px">Endgame</h1>
+		<a class="zz-btn" href="{data.base}/endgame/archive">Archive and stage pages →</a>
+	</div>
 	<p class="zz-lead" style="max-width: 820px">Which of your squads to send where. Stages, bosses and meta usage come from the synced usage stats; your results come from your HoYoLAB sign-in.</p>
 </header>
 

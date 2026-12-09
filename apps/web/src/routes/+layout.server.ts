@@ -14,4 +14,5 @@ export const load: LayoutServerLoad = ({ locals }) => ({
 		: [],
 	profileId: locals.profileId,
 	user: locals.user,
+	lang: locals.lang,
 });

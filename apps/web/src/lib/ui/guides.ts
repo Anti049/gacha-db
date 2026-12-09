@@ -11,6 +11,7 @@ export const GUIDE_CATEGORIES = [
 	['activities', 'Activities'],
 	['agents', 'Agents'],
 	['teams', 'Teams'],
+	['events', 'Events'],
 ] as const;
 /** Where a guide card leads: external guides open the site; the rest open the guide page. */
 export const guideHref = (base: string, g: { id: number; status: string; url: string | null }) =>

@@ -821,3 +821,110 @@ export const investmentValues = sqliteTable(
 	},
 	(t) => [primaryKey({ columns: [t.game, t.characterId, t.investment] })],
 );
+
+// ── Phase 9D: completeness ──
+
+// Generic HoYoWiki entries from the menus without a table of their own (gameplay systems, NPCs, districts,
+// factions, city, encyclopedia). The Database page groups them into its Systems and NPCs & lore tabs.
+export const wikiEntries = sqliteTable(
+	'wiki_entries',
+	{
+		game: text('game').notNull(),
+		entryId: text('entry_id').notNull(),
+		menuId: integer('menu_id').notNull(),
+		kind: text('kind').notNull(), // the menu's label: Resonium, Gear, NPC, District…
+		grp: text('grp').notNull(), // systems | lore
+		name: text('name').notNull(),
+		iconUrl: text('icon_url'),
+		imageUrl: text('image_url'), // links to the wiki's picture; never copied
+		fields: text('fields', { mode: 'json' }).$type<{ key: string; value: string }[]>().notNull(),
+		sections: text('sections', { mode: 'json' }).$type<{ heading: string; text: string }[]>().notNull(),
+		provenance: prov(),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.entryId] })],
+);
+
+// One Shiyu Defense or Deadly Assault cycle: its dates, stages (with enemies and weaknesses when known)
+// and the most used teams while it ran. A cycle closes when the next one starts.
+export const endgameCycles = sqliteTable(
+	'endgame_cycles',
+	{
+		game: text('game').notNull(),
+		mode: text('mode').notNull(), // shiyu | deadly-assault
+		cycleId: text('cycle_id').notNull(), // the official schedule id when an account synced it, else est-<start>
+		startAt: text('start_at').notNull(),
+		endAt: text('end_at'), // null when no source gave the end yet
+		datesFrom: text('dates_from').notNull(), // official | estimate
+		buff: text('buff'),
+		stages: text('stages', { mode: 'json' })
+			.$type<
+				{
+					stage: string;
+					enemies: { name: string; id: string | null; weakness: string[]; resistance: string[] }[];
+				}[]
+			>()
+			.notNull(),
+		topTeams: text('top_teams', { mode: 'json' })
+			.$type<{ members: string[]; appearance: number; stage: string }[]>()
+			.notNull(),
+		usageAsOf: text('usage_as_of'),
+		closedAt: text('closed_at'),
+		updatedAt: now(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.mode, t.cycleId] })],
+);
+
+// Monthly income from HoYoLAB's ledger (the in-game "diary"): one row per account, month and currency.
+export const ledger = sqliteTable(
+	'ledger',
+	{
+		accountId: integer('account_id').notNull(),
+		game: text('game').notNull(),
+		month: text('month').notNull(), // YYYY-MM
+		currency: text('currency').notNull(), // polychrome | tapes
+		total: integer('total').notNull(),
+		sources: text('sources', { mode: 'json' }).$type<Record<string, number>>().notNull(), // by income source
+		fetchedAt: text('fetched_at').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.accountId, t.month, t.currency] })],
+);
+
+// Read-only share links: a random token that shows one profile's roster and builds without signing in.
+export const shareLinks = sqliteTable('share_links', {
+	token: text('token').primaryKey(),
+	profileId: integer('profile_id').notNull(),
+	game: text('game').notNull(),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	revokedAt: text('revoked_at'),
+});
+
+// Achievements (optional feature): the list from the wiki and the ones you ticked yourself.
+export const achievements = sqliteTable(
+	'achievements',
+	{
+		game: text('game').notNull(),
+		id: text('id').notNull(),
+		category: text('category').notNull(),
+		name: text('name').notNull(),
+		grp: text('grp'), // the wiki's group inside the category ("Investigation Zone Adventures")
+		description: text('description'),
+		rank: text('rank'), // Bronze | Silver | Gold
+		provenance: prov(),
+	},
+	(t) => [primaryKey({ columns: [t.game, t.id] })],
+);
+export const achievementTicks = sqliteTable(
+	'achievement_ticks',
+	{
+		profileId: integer('profile_id').notNull(),
+		game: text('game').notNull(),
+		achievementId: text('achievement_id').notNull(),
+		doneAt: text('done_at')
+			.notNull()
+			.$defaultFn(() => new Date().toISOString()),
+	},
+	(t) => [primaryKey({ columns: [t.profileId, t.game, t.achievementId] })],
+);

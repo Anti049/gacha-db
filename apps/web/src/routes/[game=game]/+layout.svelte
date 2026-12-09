@@ -7,6 +7,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { rootUrl } from '#lib/hosts.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import GameRail from '#lib/ui/GameRail.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -29,6 +30,19 @@
 			search?.focus();
 		}
 	}
+	// Offline (Phase 9D.6): the service worker serves the last stored copy of each page; say so above it.
+	let online = $state(true);
+	$effect(() => {
+		online = navigator.onLine;
+		const on = () => (online = true);
+		const off = () => (online = false);
+		addEventListener('online', on);
+		addEventListener('offline', off);
+		return () => {
+			removeEventListener('online', on);
+			removeEventListener('offline', off);
+		};
+	});
 	const submit = (e: SubmitEvent) => {
 		e.preventDefault();
 		if (q.trim()) goto(`${data.base}/search?q=${encodeURIComponent(q.trim())}`);
@@ -40,20 +54,21 @@
 
 <div class="zz">
 	<div aria-hidden="true" class="zz-water"><div>{water}</div></div>
-	<GameRail game={data.game} base={data.base} pendingRules={data.pendingRules} extra={data.extraPages} />
+	<GameRail game={data.game} base={data.base} pendingRules={data.pendingRules} extra={data.extraPages} lang={data.lang} />
 	<main id="main" class="zz-main">
+		{#if !online}<div class="zz-offline" role="status">{t(data.lang, 'offline')}</div>{/if}
 		{#if data.enabled}
 			<form role="search" class="zz-search" onsubmit={submit}>
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
-				<input bind:this={search} bind:value={q} placeholder="Search {data.info?.short ?? data.game} or ask a question…" aria-label="Search or ask a question" />
+				<input bind:this={search} bind:value={q} placeholder={t(data.lang, 'search.placeholder', { game: data.info?.short ?? data.game })} aria-label={t(data.lang, 'search.label')} />
 				<span class="zz-key" aria-hidden="true">/</span>
 			</form>
 			{@render children()}
 		{:else}
 			<div class="zz-meta">{name} · coming soon</div>
 			<h1 class="zz-h1">{data.info?.name ?? data.game}</h1>
-			<p class="zz-lead">This game's data sources and planner arrive in a later phase.</p>
-			<div><a class="zz-btn" href={rootUrl('/')}>Back to all games</a></div>
+			<p class="zz-lead">{t(data.lang, 'soon.lead')}</p>
+			<div><a class="zz-btn" href={rootUrl('/')}>{t(data.lang, 'soon.back')}</a></div>
 		{/if}
 	</main>
 </div>

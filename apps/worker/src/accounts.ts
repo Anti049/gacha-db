@@ -94,7 +94,12 @@ export function rosterJob(db: Db) {
 					rank: ag.rank,
 					weaponId: ag.weapon?.id ?? null,
 					weaponRank: ag.weapon?.refinement ?? null,
-					gear: { weaponLevel: ag.weapon?.level ?? null, discs: ag.discs, skills: ag.skills },
+					gear: {
+						weaponLevel: ag.weapon?.level ?? null,
+						discs: ag.discs,
+						skills: ag.skills,
+						stats: ag.stats ?? [],
+					},
 					source: 'hoyolab',
 					updatedAt: now(),
 				};

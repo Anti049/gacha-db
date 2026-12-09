@@ -132,6 +132,39 @@ function knowledgeView(game: string, kind: KnowledgeKind, id: string | null) {
 					detail: { summary: p.summary, sections: p.sections, url: p.url, facts: p.facts },
 				};
 			});
+		// Phase 9D: HoYoWiki's own menus for the same tabs (Resonium, Gear, Combat… / NPCs, districts, factions).
+		// Their ids carry a "hw-" prefix so they never clash with Fandom titles.
+		if (kind === 'systems' || kind === 'lore') {
+			const taken = new Set(items.map((i) => i.name.toLowerCase()));
+			for (const e of db
+				.select()
+				.from(t.wikiEntries)
+				.where(and(eq(t.wikiEntries.game, game), eq(t.wikiEntries.grp, kind)))
+				.all()) {
+				if (taken.has(e.name.toLowerCase())) continue;
+				const text = [...e.fields.map((f) => f.value), ...e.sections.map((x) => x.text)]
+					.join(' ')
+					.toLowerCase();
+				items.push({
+					id: `hw-${e.entryId}`,
+					name: e.name,
+					rarity: null,
+					type: e.kind,
+					iconUrl: e.iconUrl,
+					related: chars
+						.filter((c) => c.name.length > 2 && text.includes(c.name.toLowerCase()))
+						.map((c) => c.id),
+					detail: {
+						summary: '',
+						sections: e.sections,
+						url: e.provenance.url ?? null,
+						facts: Object.fromEntries(e.fields.map((f) => [f.key, f.value])),
+						source: 'hoyowiki',
+					},
+				});
+			}
+			items.sort((a, b) => a.name.localeCompare(b.name));
+		}
 	}
 	const selected = items.find((i) => i.id === id) ?? items[0] ?? null;
 	const recommended = selected ? rec(selected.related, kind === 'banners' ? 'Featured' : '') : [];

@@ -20,6 +20,7 @@
 | `DAILIES_PROFILE_ID` | worker | 9B.7 (optional: whose goals set the stamina target; default the first admin's profile) |
 | `YOUTUBE_API_KEY` | worker | 9C.1 |
 | `GP_WIKI`, `GP_WIKI_MAX_*`, `GP_ARTICLES_MAX`, `GP_YOUTUBE_OFFICIAL` | worker | 9C.3 (optional) |
+| `GP_HOYOWIKI` | worker | 9D.1 (optional: `off` skips the extra HoYoWiki menus) |
 | `ORIGIN` | web | 12.1 |
 | `TAG`, `APPDATA` | compose | 12.4 |
 
@@ -34,3 +35,5 @@ The Cloudflare Tunnel option in 12.7 adds `TUNNEL_TOKEN` (compose) and sets `PRO
 ---
 
 [← Appendix B — What each phase builds on](22-appendix-b-what-each-phase-builds-on.md) · [Contents](README.md) · [Appendix D — Sources →](24-appendix-d-sources.md)
+
+[Phase 9D](14-phase-9d-completeness-databases-endgame-archive-build.md) adds only the optional `GP_HOYOWIKI=off`. The interface language is a per-browser cookie (`gp_lang`), not an environment variable.

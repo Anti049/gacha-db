@@ -11,6 +11,7 @@ from typing import Any
 
 import genshin
 from fastapi import APIRouter
+from genshin.models import zzz
 from pydantic import BaseModel
 
 from . import fake
@@ -74,6 +75,12 @@ def map_agent(a: Any) -> dict:
             for d in discs
         ],
         "skills": [{"type": value(s.type), "level": s.level} for s in skills],
+        # Final stats as the character screen shows them (ATK, CRIT, PEN…), for the build card.
+        "stats": [
+            {"name": p.name, "value": p.final or p.value}
+            for p in (getattr(a, "properties", None) or [])
+            if getattr(p, "name", None)
+        ],
     }
 
 
@@ -324,6 +331,48 @@ async def income(body: WithCookies) -> dict:
     if fake_mode():
         return fake.INCOME
     return map_diary(await client(body, ZZZ).get_zzz_diary())
+
+
+class DiaryReq(WithCookies):
+    month: str | None = None  # "YYYYMM"; the current month when empty
+
+
+@router.post("/zzz/diary")
+async def diary(body: DiaryReq) -> dict:
+    """One month of the income ledger, plus the months HoYoLAB still keeps (for the ledger job's backfill)."""
+    if fake_mode():
+        return fake.diary(body.month)
+    d = await client(body, ZZZ).get_zzz_diary(month=body.month)
+    return {**map_diary(d), "monthOptions": list(d.month_options)}
+
+
+class DiaryDetailReq(WithCookies):
+    month: str  # "YYYYMM"
+    type: str = "MatserTapeData"  # ZZZCurrencyType value (HoYoLAB's own spelling)
+
+
+# HoYoLAB pages its detail list 20 at a time; a month rarely tops a few hundred entries.
+DETAIL_PAGES = 30
+
+
+@router.post("/zzz/diary-detail")
+async def diary_detail(body: DiaryDetailReq) -> dict:
+    """One currency's income for a month, summed by source (the summary route only splits Polychromes)."""
+    if fake_mode():
+        return fake.diary_detail(body.month, body.type)
+    c = client(body, ZZZ)
+    kind = zzz.ZZZCurrencyType(body.type)
+    by_source: dict[str, int] = {}
+    total = 0
+    for page in range(1, DETAIL_PAGES + 1):
+        d = await c.get_zzz_diary_detail(body.month, type=kind, page=page, page_size=100)
+        for it in d.items:
+            key = str(value(it.source))
+            by_source[key] = by_source.get(key, 0) + it.num
+            total += it.num
+        if page * 100 >= d.total or not d.items:
+            break
+    return {"month": body.month, "type": body.type, "total": total, "bySource": by_source}
 
 
 class GachaLogReq(BaseModel):

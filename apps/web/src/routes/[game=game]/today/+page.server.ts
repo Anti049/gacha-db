@@ -8,6 +8,7 @@ import { dailiesConfigured } from '@gp/server';
 import { fail } from '@sveltejs/kit';
 import { and, asc, desc, eq, gt, isNull, lte } from 'drizzle-orm';
 import { readSettings, updateSettings } from '#lib/server/cache.ts';
+import { isWebEvent } from '#lib/server/events.ts';
 import { serverReader } from '#lib/server/reader.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -202,11 +203,41 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			.orderBy(asc(t.events.endAt))
 			.all(),
 		checklist: CHECKLIST.map((item) => ({ item, done: ticks.includes(item) })),
+		// Phase 9D.5: HoYoLAB web events that pay currency stay here as "do it" items until you mark them done.
+		webEvents: webEvents(params.game, locals.profileId),
 		linked: !!account,
 	};
 };
 
+function webEvents(game: string, profileId: number) {
+	const done = new Set((readSettings(profileId).webEventsDone as string[] | undefined) ?? []);
+	const iso = new Date().toISOString();
+	return getDb()
+		.select()
+		.from(t.events)
+		.where(and(eq(t.events.game, game), gt(t.events.endAt, iso)))
+		.all()
+		.filter(isWebEvent)
+		.filter((e) => !done.has(e.id))
+		.map((e) => ({
+			id: e.id,
+			name: e.name,
+			endAt: e.endAt,
+			amount: e.currencyAmount,
+			url: e.provenance.url ?? null,
+		}));
+}
+
 export const actions: Actions = {
+	// A web event done: hidden from Today for good (ids of ended events are pruned with the next tick).
+	webdone: async ({ request, locals }) => {
+		const id = String((await request.formData()).get('id') ?? '');
+		if (!id) return fail(400, { error: 'Missing event' });
+		updateSettings(locals.profileId, (s) => {
+			s.webEventsDone = [...new Set([...((s.webEventsDone as string[] | undefined) ?? []), id])].slice(-50);
+		});
+		return { ok: true };
+	},
 	tick: async ({ request, locals }) => {
 		const item = String((await request.formData()).get('item') ?? '');
 		if (!CHECKLIST.includes(item)) return fail(400, { error: 'Unknown item' });

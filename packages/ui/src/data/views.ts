@@ -323,6 +323,16 @@ const CATALOG_OF: Record<Exclude<DatabaseKind, 'weapons'>, CatalogKind> = {
 	enemies: 'enemy',
 };
 
+/** An agent attribute as the wiki names enemy weaknesses: variants fold into their base attribute. */
+export function baseAttribute(attr: string | null | undefined): string {
+	const a = (attr ?? '').toLowerCase();
+	return (
+		{ frost: 'ice', 'honed edge': 'physical', 'auric ink': 'ether', electric: 'electric', elec: 'electric' }[
+			a
+		] ?? a
+	);
+}
+
 export interface DatabaseItem {
 	id: string;
 	name: string;
@@ -367,7 +377,8 @@ export async function databaseView(r: GameReader, kind: DatabaseKind, id: string
 			id: c.id,
 			name: c.name,
 			rarity: c.rarity ?? null,
-			type: null,
+			// Enemies carry the wiki's type (Organic, Ethereal, Robot…), which feeds the Type filter.
+			type: kind === 'enemies' ? ((c.data as { type?: string | null }).type ?? null) : null,
 			iconUrl: c.iconUrl ?? null,
 			detail: c.data,
 		}));
@@ -429,7 +440,24 @@ export async function databaseView(r: GameReader, kind: DatabaseKind, id: string
 					]
 				: [];
 		});
+	if (selected && kind === 'enemies') {
+		// Agents you own whose attribute (or its variant: Frost is Ice, Honed Edge is Physical…) hits a weakness.
+		const weak = ((selected.detail as { weakness?: string[] }).weakness ?? []).map((w) => w.toLowerCase());
+		const mine = new Set(roster.map((x) => x.characterId));
+		recommended = chars
+			.filter((c) => mine.has(c.id) && weak.includes(baseAttribute(c.attribute)))
+			.map((c) => ({
+				id: c.id,
+				name: c.name,
+				iconUrl: c.iconUrl ?? null,
+				attribute: c.attribute,
+				position: c.rarity,
+				note: `${c.attribute} · ${c.role}`,
+			}));
+	}
 	recommended.sort((a, b) => a.position.localeCompare(b.position, undefined, { numeric: true }));
+	// Enemies list your agents by rank: S before A (the plain sort above would put A first).
+	if (kind === 'enemies') recommended.reverse();
 	for (const r of recommended) {
 		const attr = name(r.id)?.attribute;
 		if (!r.attribute && attr) r.attribute = attr;

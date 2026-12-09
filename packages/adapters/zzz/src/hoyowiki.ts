@@ -18,6 +18,38 @@ export interface WikiItem {
 	entry_page_id: string;
 	name: string;
 	icon_url: string;
+	/** List filters: for enemies, enemy_weakness / enemy_resistance hold the attributes ("Ether", "Fire"…). */
+	filter_values?: Record<string, { values?: string[] } | undefined>;
+}
+
+/**
+ * The HoYoWiki menus Phase 9D stores as generic entries (not agents, W-Engines or the catalog kinds).
+ * `group` picks the Database tab: gameplay systems or NPCs & lore.
+ */
+export const ENTRY_MENUS = [
+	{ id: 16, label: 'Resonium', group: 'systems' },
+	{ id: 25, label: 'Gear', group: 'systems' },
+	{ id: 17, label: 'Combat', group: 'systems' },
+	{ id: 19, label: 'Hollow Exploration', group: 'systems' },
+	{ id: 18, label: 'Business', group: 'systems' },
+	{ id: 20, label: 'Arcade', group: 'systems' },
+	{ id: 9, label: 'NPC', group: 'lore' },
+	{ id: 21, label: 'District', group: 'lore' },
+	{ id: 22, label: 'Faction', group: 'lore' },
+	{ id: 23, label: 'City', group: 'lore' },
+	{ id: 26, label: 'Ridu Encyclopedia', group: 'lore' },
+] as const;
+export type EntryMenu = (typeof ENTRY_MENUS)[number];
+
+/** A generic wiki entry: its base-info fields, its text blocks and its first gallery picture (a link). */
+export interface WikiEntryRecord {
+	menuId: number;
+	entryId: string;
+	name: string;
+	iconUrl: string | null;
+	imageUrl: string | null;
+	fields: { key: string; value: string }[];
+	sections: { heading: string; text: string }[];
 }
 export interface WikiModule {
 	name: string;
@@ -162,6 +194,96 @@ export function parseWeaponEntry(mods: WikiModule[]) {
 	return out;
 }
 
+/** HTML from a "customize" module → text blocks split at headings; each table row becomes "cell: cell". */
+function htmlText(html: string): { heading: string; text: string }[] {
+	const rows = html.replace(/<tr[^>]*>([\s\S]*?)<\/tr>/gi, (_, row: string) => {
+		const cells = [...row.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)]
+			.map((c) =>
+				// A heading inside a cell names the row's item ("[Mobile] Energy-Saving Vehicle: When…").
+				plain((c[1] ?? '').replace(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi, '$1: ')).replace(/\s*\n\s*/g, ' '),
+			)
+			.filter(Boolean);
+		// Header rows ("Resonia | Description") carry no information once the rows are joined.
+		if (cells.length > 1 && cells.every((c) => c.length < 16)) return '';
+		return `<p>${cells.join(': ')}</p>`;
+	});
+	const out: { heading: string; text: string }[] = [];
+	// The text before the first heading belongs to an untitled block.
+	const parts = rows.split(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i);
+	for (let i = 0; i < parts.length; i += 2) {
+		const heading = i === 0 ? '' : plain(parts[i - 1] ?? '');
+		const text = plain((parts[i] ?? '').replace(/<\/(p|li)>/gi, '\n'))
+			.replace(/\n{2,}/g, '\n')
+			.trim();
+		if (text) out.push({ heading, text: text.slice(0, 6000) });
+	}
+	return out;
+}
+
+/** A base-info value as text: link lists like $[{"name": "…"}]$ become their names. */
+function fieldText(v: string): string {
+	const link = v.match(/^\$(\[.*\])\$$/s);
+	if (!link) return plain(v);
+	try {
+		return (JSON.parse(link[1] ?? '[]') as { name: string }[]).map((x) => x.name).join(', ');
+	} catch {
+		return '';
+	}
+}
+
+/** Any entry of the generic menus → fields, text blocks and a picture link. Empty "customize" modules are skipped. */
+export function parseWikiEntry(menuId: number, item: WikiItem, mods: WikiModule[]): WikiEntryRecord {
+	const b = comp<BaseInfo>(mods, 'baseInfo');
+	const fields = (b?.list ?? [])
+		.filter((r) => r.key && r.key !== 'Name')
+		.map((r) => ({ key: r.key, value: fieldText(r.value?.[0] ?? '') }))
+		.filter((r) => r.value && !/^coming soon$/i.test(r.value));
+	const sections: { heading: string; text: string }[] = [];
+	const research = comp<{ list: { title: string; desc: string }[] }>(mods, 'textual_research');
+	for (const r of research?.list ?? []) {
+		const text = plain(r.desc);
+		if (text) sections.push({ heading: r.title, text });
+	}
+	for (const m of mods)
+		for (const c of m.components) {
+			if (c.component_id !== 'customize' || c.data.length < 20) continue;
+			// customize data is either raw HTML or {"data": "<html>"}.
+			let html = c.data;
+			try {
+				html = (JSON.parse(c.data) as { data?: string }).data ?? '';
+			} catch {}
+			for (const blk of htmlText(html))
+				sections.push({ heading: blk.heading || m.name || item.name, text: blk.text });
+		}
+	const gallery = comp<{ list: { img: string }[] }>(mods, 'gallery_character');
+	return {
+		menuId,
+		entryId: item.entry_page_id,
+		name: plain(item.name),
+		iconUrl: item.icon_url || null,
+		imageUrl: gallery?.list?.[0]?.img || null,
+		fields,
+		sections,
+	};
+}
+
+/** Lists and reads every entry of the generic menus (a few hundred calls at the polite gap). */
+export async function fetchWikiEntries(
+	menus: readonly EntryMenu[] = ENTRY_MENUS,
+	skip: (menuId: number, item: WikiItem) => boolean = () => false,
+): Promise<WikiEntryRecord[]> {
+	const out: WikiEntryRecord[] = [];
+	for (const m of menus) {
+		const { items } = await wikiList(m.id);
+		for (const it of items) {
+			if (skip(m.id, it)) continue;
+			const { modules } = await wikiEntry(it.entry_page_id);
+			out.push(parseWikiEntry(m.id, it, modules));
+		}
+	}
+	return out;
+}
+
 /** Catalog entry → item. Field positions are used as a fallback because labels may be German. */
 export function parseCatalogEntry(kind: CatalogKind, item: WikiItem, mods: WikiModule[]): Patch<CatalogItem> {
 	const base: Patch<CatalogItem> = {
@@ -186,6 +308,19 @@ export function parseCatalogEntry(kind: CatalogKind, item: WikiItem, mods: WikiM
 	}
 	if (kind === 'material')
 		base.data = { obtain: (baseField(mods, ['Obtain', 'Erhalt']) ?? '').split('\n').filter(Boolean) };
+	if (kind === 'enemy') {
+		// Weakness and resistance live on the list item's filters, not in the entry; the rest is base info.
+		const fv = item.filter_values ?? {};
+		const intel = comp<{ list: { title: string; desc: string }[] }>(mods, 'textual_research');
+		base.data = {
+			weakness: fv.enemy_weakness?.values ?? [],
+			resistance: fv.enemy_resistance?.values ?? [],
+			faction: baseField(mods, ['Faction', 'Fraktion']) ?? null,
+			type: baseField(mods, ['Type', 'Typ']) ?? null,
+			version: baseField(mods, ['Version Released']) ?? null,
+			intel: (intel?.list ?? []).map((x) => ({ title: x.title, text: plain(x.desc) })).filter((x) => x.text),
+		};
+	}
 	return base;
 }
 

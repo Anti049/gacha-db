@@ -69,7 +69,24 @@ export function digestText(db: Db, profileId: number, now = new Date()): { title
 				.where(and(eq(t.accountState.accountId, acc.id), eq(t.accountState.kind, 'income')))
 				.get()?.data as { polychromeBySource?: { amount: number }[] } | undefined)
 		: undefined;
-	if (income?.polychromeBySource)
+	// Phase 9D.4: the ledger gives last month too, so the line compares; without it, the notes' running total.
+	const ledgerRows = acc
+		? db
+				.select()
+				.from(t.ledger)
+				.where(and(eq(t.ledger.accountId, acc.id), eq(t.ledger.currency, 'polychrome')))
+				.all()
+				.sort((a, b) => b.month.localeCompare(a.month))
+		: [];
+	const thisMonth = now.toISOString().slice(0, 7);
+	const ledgerNow = ledgerRows.find((r) => r.month === thisMonth);
+	const ledgerPrev = ledgerRows.find((r) => r.month < thisMonth);
+	if (ledgerNow)
+		lines.push(
+			'',
+			`POLYCHROME THIS MONTH: ${ledgerNow.total}${ledgerPrev ? ` (all of ${ledgerPrev.month}: ${ledgerPrev.total})` : ''}`,
+		);
+	else if (income?.polychromeBySource)
 		lines.push('', `POLYCHROME THIS MONTH: ${income.polychromeBySource.reduce((s, x) => s + x.amount, 0)}`);
 
 	const days = db

@@ -227,3 +227,41 @@ def test_gacha_log_rejects_a_link_without_authkey(api):
 def test_fake_mode(api, monkeypatch):
     monkeypatch.setenv("SIDECAR_FAKE", "1")
     assert api.post("/zzz/gacha-info", json=COOKIES, headers=AUTH).json()["pity"]["agent"]["pity"] == 34
+
+
+def test_diary_detail_sums_by_source_across_pages(api, monkeypatch):
+    """The detail route pages until the total is read and adds each source's amounts."""
+    pages = {
+        1: [
+            NS(source=zzz.PolychromeIncomeType.EVENT, num=60),
+            NS(source=zzz.PolychromeIncomeType.MAIL, num=1),
+        ]
+        * 50,
+        2: [NS(source=zzz.PolychromeIncomeType.EVENT, num=2)],
+    }
+
+    async def detail(self, month, *, type, page=1, page_size=20, uid=None, lang=None):
+        return NS(items=pages.get(page, []), total=101)
+
+    monkeypatch.setattr(genshin.Client, "get_zzz_diary_detail", detail)
+    body = {**COOKIES, "month": "202611", "type": "MatserTapeData"}
+    r = api.post("/zzz/diary-detail", json=body, headers=AUTH).json()
+    assert r["total"] == 50 * 61 + 2
+    assert r["bySource"] == {"event_rewards": 50 * 60 + 2, "mail_rewards": 50}
+
+
+def test_diary_lists_months(api, monkeypatch):
+    async def diary(self, uid=None, *, month=None, lang=None):
+        return NS(
+            data_month=month or "202612",
+            month_options=["202612", "202611"],
+            income=NS(
+                polychrome_incomes=[NS(source=zzz.PolychromeIncomeType.DAILY, num=500, percent=100)],
+                currencies=[NS(type=zzz.ZZZCurrencyType.POLYCHROME, name="Polychrome", num=500)],
+            ),
+        )
+
+    monkeypatch.setattr(genshin.Client, "get_zzz_diary", diary)
+    r = api.post("/zzz/diary", json={**COOKIES, "month": "202611"}, headers=AUTH).json()
+    assert r["month"] == "202611" and r["monthOptions"] == ["202612", "202611"]
+    assert r["polychromeBySource"][0] == {"source": "daily_activity_rewards", "amount": 500, "percent": 100}

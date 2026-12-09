@@ -26,4 +26,6 @@
 		{enhance}
 	/>
 {/if}
+<!-- Phase 9D.4: the longer view (income ledger, pull statistics, share link) lives on its own page. -->
+<div><a class="zz-btn" href="{data.base}/account">Your account over time →</a></div>
 {#if data.ai}<AskBox game={data.game} placeholder="e.g. What are my odds of getting the next banner agent with 120 pulls?" />{/if}

@@ -6,6 +6,8 @@ declare global {
 			user: { id: number; name: string; role: 'admin' | 'member' } | null;
 			/** The active profile, always one the user owns (0 when signed out). */
 			profileId: number;
+			/** Interface language from the gp_lang cookie (Phase 9D.6). */
+			lang: import('#lib/i18n/index.ts').Lang;
 		}
 	}
 }

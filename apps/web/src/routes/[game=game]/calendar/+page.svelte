@@ -77,7 +77,7 @@
 			<div class="axis">{#each ticks as t (t)}<span style="left: {x(t)}%">{month(t).toUpperCase()} {String(new Date(t).getUTCDate()).padStart(2, '0')}</span>{/each}</div>
 			{#each rows as r (r.id)}
 				{@const l = look(r)}
-				<div class="lbl" title={r.title}>{#if r.url}<a href={r.url} rel="noreferrer" target="_blank">{label(r)}</a>{:else}{label(r)}{/if}{#if r.manual} <span class="zz-tag" style="background: #c9c9c2; color: #0a0a0a; font-size: 9px">MANUAL</span>{/if}</div>
+				<div class="lbl" title={r.title}>{#if r.kind === 'event'}<a href="{data.base}/events/{r.id.replace(/^event:/, '')}">{label(r)}</a>{:else if r.url}<a href={r.url} rel="noreferrer" target="_blank">{label(r)}</a>{:else}{label(r)}{/if}{#if r.manual} <span class="zz-tag" style="background: #c9c9c2; color: #0a0a0a; font-size: 9px">MANUAL</span>{/if}</div>
 				<div class="track">
 					<span class="bar" style="left: {x(r.start)}%; width: {Math.max(0.8, x(r.end) - x(r.start))}%; background: {l.color}" title="{r.start ? fmt(r.start) : 'After the update'} – {fmt(r.end)}">{l.tag}</span>
 				</div>

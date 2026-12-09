@@ -39,3 +39,58 @@ export function pityFromLog(
 	}
 	return out;
 }
+
+export interface PullStats {
+	pulls: number; // every pull logged (all channels but Bangboo)
+	sRanks: number;
+	avgPity: number | null; // pulls per S-rank, counting the S-rank pull itself
+	medianPity: number | null;
+	recentPity: number | null; // the last five S-ranks' average
+	fiftyFifty: { won: number; lost: number; rate: number | null }; // limited agent channel only
+	perS: { itemId: string; bannerType: string; pity: number; time: string; won: boolean | null }[];
+}
+
+/**
+ * Statistics from the imported signal history. A 50/50 counts only on the limited agent channel when the
+ * previous S-rank there did not leave a guarantee: a standard-pool agent then is a loss, anything else a win.
+ * Guaranteed S-ranks are excluded from the rate. Bangboo pulls are ignored throughout.
+ */
+export function pullStats(pulls: PullRow[]): PullStats {
+	const sorted = [...pulls]
+		.filter((p) => p.bannerType !== 'bangboo')
+		.sort((a, b) => a.gachaId.length - b.gachaId.length || a.gachaId.localeCompare(b.gachaId));
+	const count: Record<string, number> = {};
+	const guaranteed: Record<string, boolean> = {};
+	const perS: PullStats['perS'] = [];
+	for (const p of sorted) {
+		count[p.bannerType] = (count[p.bannerType] ?? 0) + 1;
+		if (p.rarity !== 'S') continue;
+		const standard =
+			(p.bannerType === 'agent' && STANDARD_S_AGENTS.has(p.itemId)) ||
+			(p.bannerType === 'weapon' && STANDARD_S_WEAPONS.has(p.itemId));
+		const was = guaranteed[p.bannerType] ?? false;
+		perS.push({
+			itemId: p.itemId,
+			bannerType: p.bannerType,
+			pity: count[p.bannerType] ?? 0,
+			time: p.time,
+			won: p.bannerType === 'agent' && !was ? !standard : null,
+		});
+		count[p.bannerType] = 0;
+		guaranteed[p.bannerType] = standard;
+	}
+	const pities = perS.map((s) => s.pity);
+	const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : null);
+	const mid = [...pities].sort((a, b) => a - b);
+	const won = perS.filter((s) => s.won === true).length;
+	const lost = perS.filter((s) => s.won === false).length;
+	return {
+		pulls: sorted.length,
+		sRanks: perS.length,
+		avgPity: avg(pities),
+		medianPity: mid.length ? (mid[Math.floor((mid.length - 1) / 2)] ?? null) : null,
+		recentPity: avg(pities.slice(-5)),
+		fiftyFifty: { won, lost, rate: won + lost ? Math.round((won * 100) / (won + lost)) : null },
+		perS,
+	};
+}
