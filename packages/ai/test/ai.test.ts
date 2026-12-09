@@ -14,6 +14,7 @@ import {
 	ClaudeProvider,
 	DEFAULT_AI,
 	FakeProvider,
+	jsonFromReply,
 	type KitAgent,
 	MeteredProvider,
 	OllamaProvider,
@@ -51,6 +52,26 @@ describe('rule extraction', () => {
 		const { proposals, dropped } = parseExtraction(fx('reply-bad-quote.txt'), velina, all);
 		expect(proposals).toEqual([]);
 		expect(dropped).toEqual(['pair with Kafka: quote not in the kit']);
+	});
+
+	test('one bad item is dropped alone; an over-long reason is shortened, not rejected', () => {
+		const good = jsonFromReply(fx('reply-good.txt')) as { tags: Record<string, unknown>[] };
+		const longWhy = `${'Disorder triggers keep her Energy topped up during long fights. '.repeat(6)}`;
+		const reply = JSON.stringify({
+			...good,
+			tags: [
+				{ tag: 'Not A Tag', why: 'bad format', quote: 'x'.repeat(10) },
+				{ ...good.tags[0], why: longWhy },
+			],
+		});
+		const { proposals, dropped } = parseExtraction(reply, velina, all);
+		expect(dropped).toEqual([
+			'tag 1: tag Invalid string: must match pattern /^(needs|gives|role):[a-z][a-z-]*$/',
+		]);
+		const tag = proposals.find((p) => p.kind === 'tag');
+		expect(tag?.why.length).toBeLessThanOrEqual(200);
+		expect(tag?.why.endsWith('…')).toBe(true);
+		expect(proposals.map((p) => p.kind)).toEqual(['aa', 'tag', 'synergy']);
 	});
 
 	test('prose instead of JSON proposes nothing', () => {

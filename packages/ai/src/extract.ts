@@ -11,36 +11,29 @@ const ROLES = ['Attack', 'Stun', 'Anomaly', 'Support', 'Defense', 'Rupture', 'Ar
 const ATTRIBUTES = ['Physical', 'Fire', 'Ice', 'Electric', 'Ether', 'Wind', 'Lumiflux'] as const;
 
 const Quote = z.string().trim().min(8).max(400);
+/** A reason to show the reviewer: one sentence, shortened (at a word) rather than rejected when long. */
+const Why = z
+	.string()
+	.trim()
+	.min(3)
+	.transform((w) => (w.length <= 200 ? w : `${w.slice(0, 199).replace(/\s+\S*$/, '')}…`));
+const AA = z.object({
+	roles: z.array(z.enum(ROLES)).optional(),
+	sameFaction: z.boolean().optional(),
+	sameAttribute: z.boolean().optional(),
+	attributes: z.array(z.enum(ATTRIBUTES)).optional(),
+	quote: Quote,
+});
+const Tag = z.object({ tag: z.string().regex(/^(needs|gives|role):[a-z][a-z-]*$/), why: Why, quote: Quote });
+const Pair = z.object({ with: z.string().trim().min(1), points: z.number(), why: Why, quote: Quote });
+/**
+ * The reply's outline. Each item is checked on its own afterwards (parseExtraction), so one bad
+ * proposal is dropped with its reason instead of taking the whole reply with it.
+ */
 export const ExtractionSchema = z.object({
-	aaCondition: z
-		.object({
-			roles: z.array(z.enum(ROLES)).optional(),
-			sameFaction: z.boolean().optional(),
-			sameAttribute: z.boolean().optional(),
-			attributes: z.array(z.enum(ATTRIBUTES)).optional(),
-			quote: Quote,
-		})
-		.nullable()
-		.optional(),
-	tags: z
-		.array(
-			z.object({
-				tag: z.string().regex(/^(needs|gives|role):[a-z][a-z-]*$/),
-				why: z.string().trim().min(3).max(200),
-				quote: Quote,
-			}),
-		)
-		.default([]),
-	pairs: z
-		.array(
-			z.object({
-				with: z.string().trim().min(1),
-				points: z.number(),
-				why: z.string().trim().min(3).max(200),
-				quote: Quote,
-			}),
-		)
-		.default([]),
+	aaCondition: z.unknown().optional(),
+	tags: z.array(z.unknown()).default([]),
+	pairs: z.array(z.unknown()).default([]),
 });
 
 export interface KitAgent {
@@ -75,6 +68,7 @@ Rules:
 - "quote" must be copied exactly from the kit text you were given. No quote, no proposal.
 - aaCondition: only if asked for it; describe what ANOTHER squad member must be for the Additional Ability to activate.
 - tags: lowercase words joined by hyphens, e.g. needs:disorder, gives:ice-res-shred, needs:stun.
+- why: one short sentence (under 200 characters).
 - pairs: only with agents named in the kit text or listed under "Other agents"; positive points for synergy, negative for a clash. Most kits need 0–3 pairs.
 - Specialties: ${ROLES.join(', ')}. Attributes: ${ATTRIBUTES.join(', ')}.
 - Never invent numbers about damage; this is about who works together.`;
@@ -158,7 +152,15 @@ export function parseExtraction(
 		dropped.push(`${what}: quote not in the kit`);
 		return false;
 	};
-	const aa = parsed.data.aaCondition;
+	/** Checks one item; a failure is dropped with its first issue, the rest of the reply still counts. */
+	const check = <T>(schema: z.ZodType<T>, item: unknown, what: string): T | null => {
+		const r = schema.safeParse(item);
+		if (r.success) return r.data;
+		const issue = r.error.issues[0];
+		dropped.push(`${what}: ${issue?.path.join('.') || 'item'} ${issue?.message ?? 'invalid'}`);
+		return null;
+	};
+	const aa = parsed.data.aaCondition ? check(AA, parsed.data.aaCondition, 'aaCondition') : null;
 	if (aa && quoted(aa.quote, 'aaCondition')) {
 		const { quote, ...cond } = aa;
 		if (Object.keys(cond).length)
@@ -172,10 +174,14 @@ export function parseExtraction(
 			});
 		else dropped.push('aaCondition: empty');
 	}
-	for (const tg of parsed.data.tags)
-		if (quoted(tg.quote, `tag ${tg.tag}`))
+	for (const [i, item] of parsed.data.tags.entries()) {
+		const tg = check(Tag, item, `tag ${i + 1}`);
+		if (tg && quoted(tg.quote, `tag ${tg.tag}`))
 			out.push({ kind: 'tag', a: agent.id, b: tg.tag, points: 0, why: tg.why, quote: tg.quote });
-	for (const p of parsed.data.pairs) {
+	}
+	for (const [i, item] of parsed.data.pairs.entries()) {
+		const p = check(Pair, item, `pair ${i + 1}`);
+		if (!p) continue;
 		const other = resolveAgent(p.with, all);
 		if (!other || other.id === agent.id) {
 			dropped.push(`pair with ${p.with}: unknown agent`);
