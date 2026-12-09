@@ -3,10 +3,14 @@
 //   bun apps/worker/src/cli.ts sync zzz --only codes,banners   just those kinds
 //   bun apps/worker/src/cli.ts sync zzz --skip builds,catalog  everything else (the two slow ones skipped)
 //   add --no-icons to skip the icon download
+//   uv run python -m sidecar.login_cli | bun apps/worker/src/cli.ts import-hoyolab [--profile 1]
+//   bun apps/worker/src/cli.ts import-gacha-log "<signal history URL>" [--profile 1]
 import type { RecordKind } from '@gp/core';
 import { getDb } from '@gp/db';
 import { migrateDb } from '@gp/db/migrate';
+import { seed } from '@gp/db/seed';
 import { ADAPTERS } from './adapters';
+import { importGachaLog, importHoyolab, parseCookies } from './imports';
 import { syncGame } from './sync';
 
 const list = (flag: string) => {
@@ -15,6 +19,39 @@ const list = (flag: string) => {
 };
 
 const [cmd, game] = process.argv.slice(2);
+
+/** The profile to import into: --profile N, else the first profile (created by the seed if none exists). */
+function profileId(db: ReturnType<typeof getDb>) {
+	const i = process.argv.indexOf('--profile');
+	if (i > -1) return Number(process.argv[i + 1]);
+	return seed(db, process.env.USER ?? 'Me');
+}
+
+if (cmd === 'import-hoyolab' || cmd === 'import-gacha-log') {
+	const db = getDb();
+	migrateDb(db);
+	try {
+		if (cmd === 'import-hoyolab') {
+			// Cookies come on stdin so they never appear in shell history or the process list.
+			const linked = await importHoyolab(db, profileId(db), parseCookies(await Bun.stdin.text()));
+			console.log(
+				linked.length
+					? linked.map((l) => `linked ${l.game} ${l.uid} (${l.nickname})`).join('\n')
+					: 'no supported game accounts on this login',
+			);
+		} else {
+			const url = game ?? '';
+			const r = await importGachaLog(db, profileId(db), url);
+			console.log(`read ${r.read} pulls, ${r.added} new`);
+		}
+		process.exit(0);
+	} catch (e) {
+		// Only the error code and message: never the cookies.
+		console.error(e instanceof Error ? e.message : String(e));
+		process.exit(1);
+	}
+}
+
 if (cmd !== 'sync' || !game || !ADAPTERS[game]) {
 	console.log(
 		`usage: bun apps/worker/src/cli.ts sync <${Object.keys(ADAPTERS).join('|')}> [--only kinds] [--skip kinds] [--no-icons]`,

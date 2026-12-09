@@ -11,3 +11,13 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun test
+  # The Python HoYoLAB sidecar (Phase 4): lint and tests with a fake genshin.py client.
+  sidecar:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/hoyo-sidecar } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run pytest

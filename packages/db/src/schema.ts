@@ -267,7 +267,11 @@ export const accounts = sqliteTable('accounts', {
 	provider: text('provider').notNull(), // hoyolab | enka-uid | kuro-log
 	game: text('game'),
 	uid: text('uid'),
-	secret: blob('secret'), // AES-GCM ciphertext of cookies
+	// What HoYoLAB reports for the game account (Phase 4): shown on the Accounts page.
+	nickname: text('nickname'),
+	server: text('server'),
+	level: integer('level'),
+	secret: blob('secret', { mode: 'buffer' }), // AES-GCM ciphertext of cookies
 	lastSyncAt: text('last_sync_at'),
 	status: text('status').notNull(),
 });
@@ -378,4 +382,48 @@ export const checkins = sqliteTable(
 		reward: text('reward'),
 	},
 	(t) => [primaryKey({ columns: [t.profileId, t.game, t.day] })],
+);
+
+// ── Account data from the sidecar (Phase 4) ──
+
+// Latest per-account readings: real-time notes, balances and pity, monthly income.
+export const accountState = sqliteTable(
+	'account_state',
+	{
+		accountId: integer('account_id').notNull(),
+		kind: text('kind').notNull(), // notes | gacha | income
+		data: text('data', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
+		fetchedAt: text('fetched_at').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.accountId, t.kind] })],
+);
+
+// Your own Shiyu Defense and Deadly Assault results, one row per account, mode and cycle.
+export const endgameRuns = sqliteTable(
+	'endgame_runs',
+	{
+		accountId: integer('account_id').notNull(),
+		game: text('game').notNull(),
+		mode: text('mode').notNull(), // shiyu | deadly-assault
+		cycleId: text('cycle_id').notNull(),
+		startAt: text('start_at'),
+		endAt: text('end_at'),
+		summary: text('summary', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
+		detail: text('detail', { mode: 'json' }),
+		fetchedAt: text('fetched_at').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.accountId, t.mode, t.cycleId] })],
+);
+
+// Code redemption results per account, so each code is tried once per account.
+export const redeemed = sqliteTable(
+	'redeemed',
+	{
+		accountId: integer('account_id').notNull(),
+		code: text('code').notNull(),
+		status: text('status').notNull(), // redeemed | already_redeemed | error
+		error: text('error'),
+		at: text('at').notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.accountId, t.code] })],
 );

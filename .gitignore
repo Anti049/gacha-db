@@ -8,3 +8,5 @@ __pycache__/
 *.sqlite*
 .tsbuild/
 *.tsbuildinfo
+.pytest_cache/
+.ruff_cache/

@@ -22,7 +22,7 @@ export function missedJobs(db: Db, jobs: Job[], now = new Date()): string[] {
 		}
 		const next = new Cron(job.cron, {
 			paused: true,
-			...(process.env.TZ ? { timezone: process.env.TZ } : {}),
+			...((job.timezone ?? process.env.TZ) ? { timezone: job.timezone ?? process.env.TZ } : {}),
 		}).nextRun(new Date(last.at));
 		if (next && next < now) missed.push(job.name);
 	}

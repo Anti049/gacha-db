@@ -56,8 +56,10 @@ export const zzz: GameAdapter = {
 		kit: ['hoyowiki'],
 		iconUrl: ['enka-store', 'hoyowiki'],
 		role: ['enka-store', 'hoyowiki'],
-		startAt: ['hoyolab-news', 'zzz-build'],
-		endAt: ['hoyolab-news', 'zzz-build'],
+		// The in-game calendar (Phase 4, read with a signed-in account) is the most exact for times and A ranks.
+		startAt: ['hoyolab-calendar', 'hoyolab-news', 'zzz-build'],
+		endAt: ['hoyolab-calendar', 'hoyolab-news', 'zzz-build'],
+		featuredA: ['hoyolab-calendar', 'hoyolab-news'],
 		premiumCurrency: ['hoyolab-news', 'ocr', 'zzz-build', 'estimate'],
 		rewards: ['hoyo-codes', 'ennead'],
 	},

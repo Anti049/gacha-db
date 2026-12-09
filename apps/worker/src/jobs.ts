@@ -2,15 +2,19 @@
 // (Phase 4: notes, roster, endgame, checkin; Phase 7: digest; Phase 9: rules).
 import type { GameAdapter, RecordKind } from '@gp/core';
 import type { Db } from '@gp/db';
+import { checkinJob, endgameJob, hoyolabAccounts, notesJob, redeemJob, rosterJob } from './accounts';
 import { ADAPTERS } from './adapters';
+import { calendarSources } from './calendar';
 import { backupDb, pruneSnapshots } from './maintenance';
-import { type SourceRun, syncGame } from './sync';
+import { runSource, type SourceRun, syncGame } from './sync';
 import { runTimers } from './timers';
 
 export interface Job {
 	name: string;
 	/** Cron expression; undefined for jobs only triggered by events or the run API (ocr). */
 	cron?: string;
+	/** IANA zone for the cron; defaults to TZ. Check-in uses the game server's zone. */
+	timezone?: string;
 	/** What the job did, for the log line and the health endpoint. */
 	run(db: Db): Promise<unknown>;
 }
@@ -29,11 +33,54 @@ async function syncAll(db: Db, sources: string[], only?: RecordKind[]) {
 	};
 }
 
+/**
+ * The game server's zone as an IANA name. POSIX "Etc/GMT" zones have the sign flipped: UTC−5 is Etc/GMT+5.
+ * America is UTC−5 (the default), Europe UTC+1, Asia and TW/HK/MO UTC+8; GP_SERVER_UTC_OFFSET picks one.
+ */
+export function serverZone(offset = Number(process.env.GP_SERVER_UTC_OFFSET ?? -5)) {
+	return offset === 0 ? 'Etc/UTC' : `Etc/GMT${offset < 0 ? '+' : '-'}${Math.abs(offset)}`;
+}
+
 export const jobs: Job[] = [
-	// HoYoLAB notices → versions, banners, announcements, events.
-	{ name: 'news', cron: '*/15 * * * *', run: (db) => syncAll(db, ['hoyolab-news']) },
-	// Code lists → code.new (auto-redeem in Phase 4, alerts in Phase 7).
-	{ name: 'codes', cron: '5 * * * *', run: (db) => syncAll(db, ['hoyo-codes', 'ennead']) },
+	// HoYoLAB notices → versions, banners, announcements, events; then the in-game calendar when an account is signed in.
+	{
+		name: 'news',
+		cron: '*/15 * * * *',
+		run: async (db) => {
+			const news = await syncAll(db, ['hoyolab-news']);
+			if (!hoyolabAccounts(db, 'zzz').length || !ADAPTERS.zzz) return { news };
+			const cal = calendarSources(db);
+			const runs = [
+				await runSource(db, ADAPTERS.zzz, 'banners', cal.banners),
+				await runSource(db, ADAPTERS.zzz, 'events', cal.events),
+			];
+			return {
+				news,
+				calendar: runs.map((r) => ({ kind: r.kind, ok: r.ok, changed: r.changed, error: r.error })),
+			};
+		},
+	},
+	// Code lists → code.new, then redeem new codes on every signed-in account.
+	{
+		name: 'codes',
+		cron: '5 * * * *',
+		run: async (db) => ({ sync: await syncAll(db, ['hoyo-codes', 'ennead']), redeem: await redeemJob(db) }),
+	},
+	// Account data through the sidecar (Phase 4).
+	{ name: 'notes', cron: '*/30 * * * *', run: notesJob },
+	{ name: 'roster', cron: '10 */6 * * *', run: rosterJob },
+	{ name: 'endgame', cron: '30 */6 * * *', run: endgameJob },
+	// Daily check-in just after the server's daily reset: 00:07 server time (GP_CHECKIN_CRON overrides),
+	// jittered 0–10 minutes so the request never lands at the same second every day.
+	{
+		name: 'checkin',
+		cron: process.env.GP_CHECKIN_CRON ?? '7 0 * * *',
+		timezone: serverZone(),
+		run: async (db) => {
+			await Bun.sleep(Math.floor(Math.random() * 10 * 60_000));
+			return checkinJob(db);
+		},
+	},
 	// Community tiers, team usage and the event schedule.
 	{
 		name: 'meta',

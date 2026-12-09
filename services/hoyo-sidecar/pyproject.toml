@@ -1,0 +1,28 @@
+[project]
+name = "hoyo-sidecar"
+version = "0.1.0"
+description = "HoYoLAB bridge for Gacha Planner: sign-in, ZZZ roster/notes/endgame/calendar, check-in, codes, Mimo"
+requires-python = ">=3.12"
+dependencies = [
+    # Pinned exactly: genshin.py calls private HoYoLAB endpoints. Upgrade on purpose, run the tests, then bump.
+    # [auth] adds rsa, which password sign-in needs to encrypt the password.
+    "genshin[auth]==1.7.32",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+src = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]

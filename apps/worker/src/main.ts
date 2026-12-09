@@ -20,7 +20,12 @@ for (const job of jobs) {
 	// protect: skip a tick while the previous run is still going.
 	new Cron(
 		job.cron,
-		{ name: job.name, protect: true, ...(process.env.TZ ? { timezone: process.env.TZ } : {}) },
+		// Each job's own zone (check-in uses server time), else TZ.
+		{
+			name: job.name,
+			protect: true,
+			...((job.timezone ?? process.env.TZ) ? { timezone: job.timezone ?? process.env.TZ } : {}),
+		},
 		async () => {
 			await runner.run(job.name);
 		},
