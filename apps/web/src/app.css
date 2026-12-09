@@ -5,6 +5,10 @@
 @import "@fontsource/anton";
 @import "@fontsource-variable/archivo";
 @import "@fontsource-variable/jetbrains-mono";
+/* The system pages (hub, settings, admin) use Inter and Space Grotesk, as in the mockups. */
+@import "@fontsource-variable/inter";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
 /* The shared screens live in packages/ui: let Tailwind see their class names too. */
 @source "../../../packages/ui/src";
 

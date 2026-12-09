@@ -189,3 +189,14 @@ export function verifyWebhook(
 		return { ok: false, reason: 'too old' };
 	return { ok: true, event };
 }
+
+/** The Automation page's switches (stored in app_settings 'dailies.prefs'), all honoured by the worker. */
+export interface DailiesPrefs {
+	/** 9B.7: set each tool's stamina target from the farming plan. */
+	targets: boolean;
+	/** 9B.6: pause over maintenance, then update and run. */
+	guard: boolean;
+	/** 9B.8: ask runs the planner starts to capture inventory screenshots. */
+	inventory: boolean;
+}
+export const DEFAULT_DAILIES_PREFS: DailiesPrefs = { targets: true, guard: true, inventory: false };

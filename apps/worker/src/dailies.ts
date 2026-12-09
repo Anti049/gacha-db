@@ -9,8 +9,10 @@ import {
 	DAILIES_GAMES,
 	DailiesClient,
 	type DailiesGameResult,
+	type DailiesPrefs,
 	type DailiesRun,
 	type DailiesWebhook,
+	DEFAULT_DAILIES_PREFS,
 	dailiesConfigured,
 	goalsPlan,
 } from '@gp/server';
@@ -36,6 +38,12 @@ function setState(db: Db, key: string, value: unknown) {
 		.onConflictDoUpdate({ target: t.appSettings.key, set: { value, updatedAt: nowIso() } })
 		.run();
 }
+
+/** The Automation page's switches, with defaults for a fresh install. */
+export const prefs = (db: Db): DailiesPrefs => ({
+	...DEFAULT_DAILIES_PREFS,
+	...(getState<Partial<DailiesPrefs>>(db, 'dailies.prefs') ?? {}),
+});
 
 // ── Storing runs: each function reports transitions, so webhooks and polls emit an event only once ──
 
@@ -279,6 +287,7 @@ export async function guardVersion(
 	now = Date.now(),
 ) {
 	if (!payload.updateAt || !payload.version) return null;
+	if (!prefs(db).guard) return null;
 	const game = payload.game ?? 'zzz';
 	const start = Date.parse(payload.updateAt);
 	const end = new Date(start + maintenanceHours(versionNoticeText(db, game, payload.version)) * 3_600_000);
@@ -315,6 +324,7 @@ export function dailiesProfile(db: Db): number | null {
 export async function targetsJob(db: Db, given?: DailiesClient) {
 	if (!given && !dailiesConfigured()) return { skipped: 'gacha-dailies is not configured' };
 	const client = given ?? new DailiesClient();
+	if (!prefs(db).targets) return { skipped: 'stamina targets are off' };
 	const profileId = dailiesProfile(db);
 	if (!profileId) return { skipped: 'no profile' };
 	const set: { tool: string; activity: string }[] = [];

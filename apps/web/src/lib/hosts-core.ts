@@ -46,12 +46,13 @@ export function gameUrl(game: GameId, path = '/'): string {
 export const rootUrl = (path = '/') => (rootDomain() ? `${scheme()}://${rootDomain()}${path}` : path);
 
 /** Every game the app knows; `enabled` ones have an adapter, the rest show "coming soon". */
-export const GAMES: { id: GameId; name: string; short: string; enabled: boolean }[] = [
-	{ id: 'zzz', name: 'Zenless Zone Zero', short: 'ZZZ', enabled: true },
-	{ id: 'genshin', name: 'Genshin Impact', short: 'GI', enabled: false },
-	{ id: 'hsr', name: 'Honkai: Star Rail', short: 'HSR', enabled: false },
-	{ id: 'wuwa', name: 'Wuthering Waves', short: 'WuWa', enabled: false },
-	{ id: 'endfield', name: 'Arknights: Endfield', short: 'AE', enabled: false },
-	{ id: 'silverpalace', name: 'Silver Palace', short: 'SP', enabled: false },
+export const GAMES: { id: GameId; name: string; short: string; enabled: boolean; color: string }[] = [
+	// Order and colours from the mockups' sidebar (Main.dc.html).
+	{ id: 'zzz', name: 'Zenless Zone Zero', short: 'ZZZ', enabled: true, color: '#D4F34A' },
+	{ id: 'wuwa', name: 'Wuthering Waves', short: 'WuWa', enabled: false, color: '#7FD6D0' },
+	{ id: 'genshin', name: 'Genshin Impact', short: 'GI', enabled: false, color: '#E2C27A' },
+	{ id: 'hsr', name: 'Honkai: Star Rail', short: 'HSR', enabled: false, color: '#9C8CF0' },
+	{ id: 'endfield', name: 'Arknights: Endfield', short: 'AE', enabled: false, color: '#F2B33D' },
+	{ id: 'silverpalace', name: 'Silver Palace', short: 'SP', enabled: false, color: '#C7CCD6' },
 ];
 export const GAME_IDS = GAMES.map((g) => g.id) as string[];

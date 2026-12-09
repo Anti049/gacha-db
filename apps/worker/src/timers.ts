@@ -85,5 +85,42 @@ export function runTimers(db: Db, now = new Date()): string[] {
 				since: s.lastOk,
 				error: s.lastError,
 			});
+
+	// Battery full (from the 30-minute notes sync), at most once per account per day.
+	for (const row of db
+		.select({ s: t.accountState, a: t.accounts })
+		.from(t.accountState)
+		.innerJoin(t.accounts, eq(t.accounts.id, t.accountState.accountId))
+		.where(eq(t.accountState.kind, 'notes'))
+		.all()) {
+		const b = (row.s.data as { battery?: { current: number; max: number } } | null)?.battery;
+		if (b && b.max > 0 && b.current >= b.max)
+			once('battery.full', {
+				id: `${row.a.id}:${iso.slice(0, 10)}`,
+				profileId: row.a.profileId,
+				game: row.a.game,
+				current: b.current,
+				max: b.max,
+			});
+	}
+
+	// Shiyu Defense or Deadly Assault not cleared with under a day left in the cycle, once per cycle.
+	const dayLeft = new Date(now.getTime() + 24 * 3600_000).toISOString();
+	for (const r of db
+		.select({ r: t.endgameRuns, a: t.accounts })
+		.from(t.endgameRuns)
+		.innerJoin(t.accounts, eq(t.accounts.id, t.endgameRuns.accountId))
+		.where(and(gt(t.endgameRuns.endAt, iso), lte(t.endgameRuns.endAt, dayLeft)))
+		.all()) {
+		const sum = r.r.summary as { cleared?: boolean; hasData?: boolean };
+		const cleared = r.r.mode === 'shiyu' ? sum.cleared === true : sum.hasData === true;
+		if (!cleared)
+			once('endgame.uncleared', {
+				id: `${r.a.id}:${r.r.mode}:${r.r.cycleId}`,
+				profileId: r.a.profileId,
+				mode: r.r.mode,
+				endAt: r.r.endAt,
+			});
+	}
 	return fired;
 }

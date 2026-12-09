@@ -202,6 +202,28 @@ export function route(db: Db, e: DomainEvent): Routed[] {
 					: `Result: ${p.result}`,
 			);
 			break;
+		case 'battery.full':
+			add(
+				[Number(p.profileId)],
+				'battery.full',
+				String(p.id),
+				'full',
+				'Battery Charge is full',
+				`${p.current}/${p.max}: spend it before it caps.`,
+				{ url: `${base()}/zzz/today` },
+			);
+			break;
+		case 'endgame.uncleared':
+			add(
+				[Number(p.profileId)],
+				'endgame.uncleared',
+				String(p.id),
+				'uncleared',
+				`${p.mode === 'shiyu' ? 'Shiyu Defense' : 'Deadly Assault'} not cleared`,
+				`It resets ${fmt(p.endAt)}. Your best teams for it are on the Endgame page.`,
+				{ url: `${base()}/zzz/endgame` },
+			);
+			break;
 		case 'account.reauth':
 			add(
 				[Number(p.profileId)],

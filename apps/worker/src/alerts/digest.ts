@@ -126,7 +126,9 @@ export function digestText(db: Db, profileId: number, now = new Date()): { title
 /** The digest job: emails every profile that has an address. */
 export async function digestJob(db: Db) {
 	let sent = 0;
-	for (const p of db.select({ id: t.profiles.id }).from(t.profiles).all()) {
+	for (const p of db.select({ id: t.profiles.id, settings: t.profiles.settings }).from(t.profiles).all()) {
+		// Settings → "Weekly digest" off for this profile.
+		if ((p.settings as { digest?: boolean } | null)?.digest === false) continue;
 		const cfg = await channelConfig(db, p.id);
 		if (!cfg.email) continue;
 		const { title, body } = digestText(db, p.id);

@@ -16,37 +16,116 @@ export interface Alert {
 	at: string;
 }
 
-/** Every alert the notifier can send, with its label for Settings and its default channels (Phase 7.1). */
+/**
+ * Every alert the notifier can send: the label and hint Settings shows (wording from the Settings mockup)
+ * and the default channels (Phase 7.1). Listed in the order Settings shows them.
+ */
 export const ALERT_TYPES = {
-	'wanted.announced': { label: 'Wanted agent announced', channels: ['discord', 'email', 'push'] },
-	'wanted.scheduled': { label: 'Wanted agent banner scheduled', channels: ['discord', 'email'] },
-	'banner.soon': { label: 'Banner starts in 3 days', channels: ['discord', 'push'] },
-	'banner.live': { label: 'Banner live now', channels: ['discord', 'push'] },
-	'banner.ending': { label: 'Banner ends in 2 days (not yet pulled)', channels: ['discord', 'push'] },
-	'event.ending': { label: 'Event with currency ends in 2 days', channels: ['push'] },
-	'code.new': { label: 'New redemption code', channels: ['discord'] },
-	'code.redeemed': { label: 'Code redeemed automatically', channels: ['discord'] },
-	'checkin.failed': { label: 'Check-in failed or needs a captcha', channels: ['discord', 'email'] },
-	'account.reauth': { label: 'Account needs sign-in again', channels: ['discord', 'email'] },
-	'source.down': { label: 'Data source broken for 24 h', channels: ['email'] },
-	// Admin alerts (Phase 8.10): sent only to profiles owned by admins (to every profile before sign-in
-	// exists), through the admin Discord webhook when one is set.
-	'admin.source.failed': { label: 'Admin: a source failed 3 runs in a row', channels: ['discord', 'email'] },
-	'admin.source.recovered': { label: 'Admin: a failing source works again', channels: ['discord'] },
-	'admin.data.gap': { label: 'Admin: data is missing', channels: ['discord'] },
-	'admin.manual.superseded': { label: 'Admin: a source replaced a manual entry', channels: ['discord'] },
-	// Phase 9.3: optional, off by default (no channels until you pick some in Settings).
-	'admin.rule.proposed': { label: 'Admin: AI proposed team rules to review', channels: [] },
-	// gacha-dailies (Phase 9B.5).
-	'admin.dailies.failed': {
-		label: 'Admin: in-game dailies failed (with screenshot)',
+	'wanted.announced': {
+		label: 'Wanted agent announced',
+		hint: 'As soon as an “Agent Record” or channel notice names them',
+		channels: ['discord', 'email', 'push'],
+	},
+	'wanted.scheduled': {
+		label: 'Wanted agent banner scheduled',
+		hint: 'When the channel notice gives the banner its dates',
 		channels: ['discord', 'email'],
 	},
-	'admin.dailies.vm': { label: 'Admin: the dailies VM did not start', channels: ['discord', 'email'] },
-	'admin.dailies.overdue': {
-		label: 'Admin: in-game dailies still running past their timeout',
+	'banner.soon': {
+		label: '3 days before a wanted banner',
+		hint: 'With the pull forecast and earn-it checklist',
+		channels: ['discord', 'push'],
+	},
+	'banner.live': { label: 'Wanted banner is live', hint: '', channels: ['discord', 'push'] },
+	'banner.ending': {
+		label: '2 days before a wanted banner ends',
+		hint: 'Mentions any checklist items left',
+		channels: ['discord', 'push'],
+	},
+	'endgame.uncleared': {
+		label: 'Shiyu Defense or Deadly Assault not cleared',
+		hint: 'The day before reset · needs HoYoLAB sign-in',
+		channels: ['discord', 'push'],
+	},
+	'battery.full': { label: 'Battery full', hint: 'Needs HoYoLAB sign-in', channels: [] },
+	'code.new': {
+		label: 'New redemption codes',
+		hint: 'Includes whether auto-redeem worked',
 		channels: ['discord'],
 	},
-	'admin.dailies.finished': { label: 'Admin: in-game dailies summary', channels: [] },
-} as const satisfies Record<string, { label: string; channels: Channel[] }>;
+	'code.redeemed': {
+		label: 'Code redeemed automatically',
+		hint: 'One message per code on each linked account',
+		channels: [],
+	},
+	'event.ending': {
+		label: 'Event with Polychromes ends in 2 days',
+		hint: 'Only events whose rewards include Polychromes',
+		channels: ['push'],
+	},
+	'checkin.failed': {
+		label: 'Check-in failed or missed',
+		hint: 'Usually means the HoYoLAB session expired',
+		channels: ['discord', 'email'],
+	},
+	'account.reauth': {
+		label: 'HoYoLAB sign-in expired',
+		hint: 'Link the account again on Accounts & imports',
+		channels: ['discord', 'email'],
+	},
+	'source.down': {
+		label: 'Data source down for 24 hours',
+		hint: 'Plans keep using the last good data meanwhile',
+		channels: ['email'],
+	},
+	// Admin alerts (Phase 8.10): sent only to profiles owned by admins (to every profile before sign-in
+	// exists), through the admin Discord webhook when one is set.
+	'admin.source.failed': {
+		label: 'Source failing',
+		hint: 'After 3 failed runs in a row, and again after 24 hours down',
+		channels: ['discord', 'email'],
+	},
+	'admin.data.gap': {
+		label: 'Data needs a fallback',
+		hint: 'Missing banner start, event amount, icon or kit text — with a link to the pre-filled form',
+		channels: ['discord'],
+	},
+	'admin.source.recovered': {
+		label: 'Source recovered',
+		hint: 'Lists the fallbacks it may now replace',
+		channels: ['discord'],
+	},
+	'admin.manual.superseded': {
+		label: 'Manual value superseded',
+		hint: 'Says whether your value matched the synced one',
+		channels: ['discord'],
+	},
+	// Phase 9.3: optional, off by default (no channels until you pick some in Settings).
+	'admin.rule.proposed': {
+		label: 'AI proposed team rules',
+		hint: 'Waiting in the Team Builder’s rule review',
+		channels: [],
+	},
+	// gacha-dailies (Phase 9B.5).
+	'admin.dailies.failed': {
+		label: 'In-game dailies failed',
+		hint: 'With the VM’s screenshot from the moment it stopped',
+		channels: ['discord', 'email'],
+	},
+	'admin.dailies.vm': {
+		label: 'Dailies VM did not start',
+		hint: 'Nothing ran; check the VM host',
+		channels: ['discord', 'email'],
+	},
+	'admin.dailies.overdue': {
+		label: 'In-game dailies running too long',
+		hint: 'Past every game’s timeout',
+		channels: ['discord'],
+	},
+	'admin.dailies.finished': {
+		label: 'In-game dailies summary',
+		hint: 'Each game’s result after every run',
+		channels: [],
+	},
+} as const satisfies Record<string, { label: string; hint: string; channels: Channel[] }>;
 export type AlertType = keyof typeof ALERT_TYPES;

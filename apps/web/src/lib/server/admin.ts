@@ -272,6 +272,10 @@ export async function importRecords(
 	text: string,
 	mode: 'override' | 'fallback',
 	dryRun: boolean,
+	/** Fields every row gets (e.g. the catalog kind on the Bangboo tab). */
+	extra: Record<string, unknown> = {},
+	/** Save the rows that pass and skip the rest (the Game data page's "Save N valid rows"). */
+	validOnly = false,
 ): Promise<{ rows: ImportRow[]; saved: number; parseError?: string }> {
 	requireAdmin(user);
 	let records: Record<string, unknown>[];
@@ -281,6 +285,7 @@ export async function importRecords(
 			const parsed = JSON.parse(trimmed);
 			records = Array.isArray(parsed) ? parsed : [parsed];
 		} else records = parseCsv(trimmed).map((r) => parseForm(kind, r));
+		records = records.map((r) => ({ ...r, ...extra }));
 	} catch (e) {
 		return { rows: [], saved: 0, parseError: e instanceof Error ? e.message : String(e) };
 	}
@@ -289,12 +294,16 @@ export async function importRecords(
 		const { errors, entityId, exists } = checkEntry(game, kind, fields);
 		return { line: i + 1, entityId, action: exists ? ('edit' as const) : ('add' as const), errors };
 	});
-	if (dryRun || rows.some((r) => r.errors.length)) return { rows, saved: 0 };
+	if (dryRun || (!validOnly && rows.some((r) => r.errors.length))) return { rows, saved: 0 };
+	// Only rows without errors are written (all of them, unless validOnly let invalid ones through).
+	const keep = records.map((_, i) => !rows[i]?.errors.length);
+	records = records.filter((_, i) => keep[i]);
+	const kept = rows.filter((_, i) => keep[i]);
 	const db = getDb();
 	const now = new Date().toISOString();
 	db.transaction((tx) => {
 		records.forEach((fields, i) => {
-			const entityId = rows[i]?.entityId ?? '';
+			const entityId = kept[i]?.entityId ?? '';
 			tx.insert(t.manualEntries)
 				.values({
 					game,
@@ -324,3 +333,18 @@ export async function importRecords(
 	await runJob('merge-manual', true, { game, kind });
 	return { rows, saved: records.length };
 }
+
+/**
+ * The Game data page's tabs (mockup Admin-Data.dc.html): each URL slug and the manual kind it edits.
+ * Bangboo and materials are catalog items, so they carry their catalog kind.
+ */
+export const EDIT_TABS = [
+	{ slug: 'characters', label: 'Characters', kind: 'characters' },
+	{ slug: 'weapons', label: 'W-Engines', kind: 'weapons' },
+	{ slug: 'bangboo', label: 'Bangboo', kind: 'catalog', catalogKind: 'bangboo' },
+	{ slug: 'banners', label: 'Banners', kind: 'banners' },
+	{ slug: 'events', label: 'Events', kind: 'events' },
+	{ slug: 'materials', label: 'Materials', kind: 'catalog', catalogKind: 'material' },
+] as const satisfies readonly { slug: string; label: string; kind: ManualKind; catalogKind?: string }[];
+export type EditTab = (typeof EDIT_TABS)[number];
+export const editTab = (slug: string): EditTab | undefined => EDIT_TABS.find((x) => x.slug === slug);

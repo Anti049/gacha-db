@@ -1,0 +1,419 @@
+/*
+  The system pages' look (hub, accounts, settings, admin, automation), copied from the mockups'
+  inline styles (Main / Settings / Admin / Automation .dc.html). Every value here is the mockup's own;
+  change them there first. Scoped under .sys so the game pages keep their themes.
+*/
+.sys {
+	min-height: 100vh;
+	background: #0e1014;
+	color: #e6e8ee;
+	font-family: "Inter Variable", Inter, system-ui, sans-serif;
+	/* The mockups use the browser's normal line height, not Tailwind's 1.5. */
+	line-height: normal;
+	display: flex;
+	flex-wrap: wrap;
+}
+.sys a {
+	color: #c9ceda;
+	text-decoration: none;
+}
+.sys a:hover {
+	color: #ffffff;
+}
+.sys .u {
+	text-decoration: underline;
+}
+
+/* Sidebar */
+.sys-nav {
+	flex: 1 1 240px;
+	max-width: 280px;
+	box-sizing: border-box;
+	padding: 28px 20px;
+	border-right: 1px solid #1f232c;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.sys-brand {
+	font-family: "Space Grotesk", sans-serif;
+	font-weight: 700;
+	font-size: 20px;
+	padding: 0 12px 12px;
+}
+.sys-profile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 0 12px 14px;
+	font-size: 12px;
+	color: #8a91a0;
+}
+.sys-select {
+	min-height: 44px;
+	border-radius: 10px;
+	border: 1px solid #2a2f3a;
+	background: #161a22;
+	color: #e6e8ee;
+	font:
+		600 14px "Inter Variable",
+		Inter,
+		sans-serif;
+	padding: 0 10px;
+}
+.sys-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 12px;
+	border-radius: 10px;
+	font-size: 14px;
+}
+.sys .sys-link[aria-current="page"] {
+	background: #1a1e27;
+	color: #ffffff;
+	font-weight: 600;
+}
+.sys-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	flex: none;
+}
+.sys-section {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #8a91a0;
+	padding: 18px 12px 6px;
+}
+.sys-count {
+	margin-left: auto;
+	padding: 1px 8px;
+	border-radius: 99px;
+	background: #3a1e22;
+	color: #ff8a8a;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+/* Page */
+.sys-main {
+	flex: 999 1 560px;
+	min-width: 0;
+	box-sizing: border-box;
+	padding: 32px 40px 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.sys-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 16px;
+}
+.sys-eyebrow {
+	font-size: 13px;
+	color: #8a91a0;
+}
+.sys-h1 {
+	margin: 6px 0 0;
+	font:
+		700 34px "Space Grotesk",
+		sans-serif;
+	letter-spacing: -0.02em;
+}
+.sys-cols {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+}
+.sys-col-main {
+	flex: 3 1 520px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.sys-col-side {
+	flex: 2 1 320px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.sys-card {
+	background: #141821;
+	border: 1px solid #1f232c;
+	border-radius: 14px;
+	padding: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.sys-h2 {
+	margin: 0;
+	font:
+		700 18px "Space Grotesk",
+		sans-serif;
+}
+.sys-h2-row {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+.sys-muted {
+	color: #9aa1af;
+}
+.sys-small {
+	font-size: 13px;
+	color: #9aa1af;
+}
+.sys-tiny {
+	font-size: 12px;
+	color: #9aa1af;
+}
+.sys-note {
+	margin: 0;
+	font-size: 13px;
+	color: #9aa1af;
+}
+.sys-strong {
+	font-size: 14px;
+	font-weight: 600;
+}
+.sys-ok {
+	color: #7ee2a8;
+}
+.sys-bad {
+	color: #ff8a8a;
+}
+.sys-warn {
+	color: #f5b971;
+}
+.sys-row {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+.sys-line {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 12px 0;
+	border-top: 1px solid #1f232c;
+	font-size: 14px;
+}
+.sys-mono {
+	font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+	font-size: 12px;
+	color: #9aa1af;
+}
+
+/* Controls */
+.sys-btn {
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 10px;
+	border: 1px solid #2a2f3a;
+	background: #161a22;
+	color: #e6e8ee;
+	font:
+		600 14px "Inter Variable",
+		Inter,
+		sans-serif;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	text-decoration: none;
+}
+.sys .sys-btn:hover {
+	color: #ffffff;
+	border-color: #3a404d;
+}
+.sys-btn.primary {
+	border: 0;
+	background: #e6e8ee;
+	color: #0e1014;
+}
+.sys .sys-btn.primary:hover {
+	background: #ffffff;
+	color: #0e1014;
+}
+.sys-btn.wide {
+	width: 100%;
+}
+.sys .sys-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.sys-input {
+	min-height: 44px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1px solid #2a2f3a;
+	background: #0e1014;
+	color: #e6e8ee;
+	font:
+		14px "Inter Variable",
+		Inter,
+		sans-serif;
+}
+textarea.sys-input {
+	padding: 12px;
+	min-height: 110px;
+	font:
+		13px / 1.5 "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	resize: vertical;
+}
+.sys .sys-input:focus-visible,
+.sys .sys-select:focus-visible,
+.sys .sys-btn:focus-visible {
+	outline: 2px solid #8ec5ff;
+	outline-offset: 2px;
+}
+.sys-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 13px;
+	color: #9aa1af;
+}
+/* A checkbox row: box, title, hint under it. */
+.sys-check {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	min-height: 44px;
+	padding: 8px 0;
+	border-top: 1px solid #1f232c;
+	cursor: pointer;
+}
+.sys-check input {
+	width: 20px;
+	height: 20px;
+	margin-top: 2px;
+	accent-color: #8ec5ff;
+	flex: none;
+}
+.sys-check .t {
+	font-size: 14px;
+	font-weight: 600;
+}
+.sys-check .h {
+	font-size: 13px;
+	color: #9aa1af;
+	margin-top: 3px;
+}
+
+/* Pills */
+.pill {
+	padding: 2px 8px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+	background: #1a1e27;
+	color: #9aa1af;
+}
+.pill.ok {
+	background: #15291f;
+	color: #7ee2a8;
+}
+.pill.bad {
+	background: #3a1e22;
+	color: #ff8a8a;
+}
+.pill.warn {
+	background: #33281a;
+	color: #f5b971;
+}
+.pill.manual {
+	background: #2a2140;
+	color: #c49bff;
+}
+.pill.info {
+	background: #172434;
+	color: #8ec5ff;
+}
+.tagbox {
+	flex: none;
+	font-size: 11px;
+	font-weight: 700;
+	color: #0e1014;
+	padding: 3px 8px;
+	border-radius: 4px;
+}
+
+/* Tables */
+.sys-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+.sys-table th {
+	padding: 10px 12px;
+	text-align: left;
+	border-bottom: 1px solid #1f232c;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #8a91a0;
+}
+.sys-table td {
+	padding: 10px 12px;
+	text-align: left;
+	border-bottom: 1px solid #1f232c;
+	vertical-align: top;
+}
+
+/* Stat tiles (admin) */
+.sys-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 176px));
+	gap: 12px;
+}
+.sys-stat {
+	background: #141821;
+	border: 1px solid #1f232c;
+	border-radius: 14px;
+	padding: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.sys-stat b {
+	font:
+		700 22px "Space Grotesk",
+		sans-serif;
+}
+.sys-stat span {
+	font-size: 13px;
+	color: #9aa1af;
+}
+
+@media (max-width: 720px) {
+	.sys-nav {
+		max-width: none;
+		border-right: 0;
+		border-bottom: 1px solid #1f232c;
+	}
+	.sys-main {
+		padding: 24px 16px 40px;
+	}
+}

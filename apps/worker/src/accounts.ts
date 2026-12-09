@@ -176,6 +176,13 @@ export const serverDay = (d = new Date()) =>
 /** checkin: claims the daily reward for each linked game; already claimed counts as done. */
 export function checkinJob(db: Db) {
 	return forEachAccount(db, undefined, async (a, cookies) => {
+		// Settings → "Check in" off for this profile: leave the account alone.
+		const settings = (db
+			.select({ s: t.profiles.settings })
+			.from(t.profiles)
+			.where(eq(t.profiles.id, a.profileId))
+			.get()?.s ?? {}) as { checkin?: boolean };
+		if (settings.checkin === false) return 'skipped';
 		const game = a.game ?? 'zzz';
 		const day = serverDay();
 		let result = 'claimed';
