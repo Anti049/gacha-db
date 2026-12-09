@@ -12,56 +12,60 @@
 	const KIND = { synergy: 'Synergy', anti: 'Clash', tag: 'Kit tag', aa: 'Additional Ability' } as Record<string, string>;
 </script>
 
-<section class="card review" aria-labelledby="review-h">
+<section class="zz-card review" aria-labelledby="review-h">
 	<div class="row">
-		<h2 id="review-h" class="display h2 grow">Rule review <span class="ai-tag">AI</span> <span class="muted small">({proposals.length} waiting)</span></h2>
-		{#if last}<form method="POST" action="?/undoRule" use:enhance><button class="btn btn-ghost small">Undo last ({last.status})</button></form>{/if}
-		<button class="btn btn-ghost small" type="button" onclick={() => (open = !open)} aria-expanded={open}>{open ? 'Hide' : 'Show'}</button>
+		<h2 id="review-h" class="zz-h2s">Rule review</h2>
+		<span class="zz-monob zz-orange">{proposals.length} WAITING</span>
+		<span class="grow"></span>
+		<button class="zz-btn sm" type="button" onclick={() => (open = !open)} aria-expanded={open}>{open ? 'Hide' : 'Show'}</button>
 	</div>
+	<p class="dim">AI proposals from each patch's kit text and guides. Nothing affects scores until you approve it.</p>
 	{#if open}
 		{#each proposals as p (p.id)}
-			<article class="p card-2">
-				<div class="row">
-					<span class="tag">{KIND[p.kind] ?? p.kind}</span>
-					<strong class="grow">{p.aName} {p.kind === 'tag' || p.kind === 'aa' ? '·' : '+'} {p.bLabel}</strong>
-					{#if p.kind === 'synergy' || p.kind === 'anti'}<span class="mono" class:bad={p.points < 0}>{p.points > 0 ? '+' : ''}{p.points}</span>{/if}
+			<article class="p">
+				<div class="grow col">
+					<span class="zz-monos">{(KIND[p.kind] ?? p.kind).toUpperCase()}{p.url ? ' · SOURCE' : ''} · {p.model.toUpperCase()}</span>
+					<strong>{p.aName} {p.kind === 'tag' || p.kind === 'aa' ? '·' : '×'} {p.bLabel}{#if p.kind === 'synergy' || p.kind === 'anti'} ({p.points > 0 ? '+' : '−'}{Math.abs(p.points)}){/if}</strong>
+					<span class="why">{p.why}</span>
+					{#if p.quote}<em class="quote">“{p.quote}”{#if p.url} <a class="zz-lime" href={p.url} rel="noreferrer" target="_blank">source</a>{/if}</em>{/if}
+					{#if editing === p.id}
+						<form method="POST" action="?/approveRule" use:enhance class="row" onsubmit={() => (editing = null)}>
+							<input type="hidden" name="id" value={p.id} />
+							{#if p.kind === 'synergy' || p.kind === 'anti'}<label class="row dim">Points <input class="zz-input num" name="points" type="number" min="-20" max="20" value={p.points} /></label>{/if}
+							<input class="zz-input grow" name="why" value={p.why} aria-label="Reason" />
+							<button class="zz-btn ok">Approve</button>
+							<button class="zz-btn" type="button" onclick={() => (editing = null)}>Cancel</button>
+						</form>
+					{/if}
 				</div>
-				<p class="why">{p.why}</p>
-				{#if p.quote}<blockquote>“{p.quote}”{#if p.url} <a class="link small" href={p.url} rel="noreferrer" target="_blank">source</a>{/if}</blockquote>{/if}
-				{#if editing === p.id}
-					<form method="POST" action="?/approveRule" use:enhance class="row" onsubmit={() => (editing = null)}>
-						<input type="hidden" name="id" value={p.id} />
-						{#if p.kind === 'synergy' || p.kind === 'anti'}<label class="row small">Points <input class="input num" name="points" type="number" min="-20" max="20" value={p.points} /></label>{/if}
-						<input class="input grow" name="why" value={p.why} aria-label="Reason" />
-						<button class="btn">Approve</button>
-						<button class="btn btn-ghost" type="button" onclick={() => (editing = null)}>Cancel</button>
-					</form>
-				{:else}
-					<div class="row">
-						<form method="POST" action="?/approveRule" use:enhance><input type="hidden" name="id" value={p.id} /><button class="btn">Approve</button></form>
-						<button class="btn btn-ghost" type="button" onclick={() => (editing = p.id)}>Edit</button>
-						<form method="POST" action="?/rejectRule" use:enhance><input type="hidden" name="id" value={p.id} /><button class="btn btn-ghost">Reject</button></form>
-						<span class="grow"></span><span class="small muted">{p.model}</span>
+				{#if editing !== p.id}
+					<div class="row acts">
+						<form method="POST" action="?/approveRule" use:enhance><input type="hidden" name="id" value={p.id} /><button class="zz-btn ok">Approve</button></form>
+						<button class="zz-btn" type="button" onclick={() => (editing = p.id)}>Edit</button>
+						<form method="POST" action="?/rejectRule" use:enhance><input type="hidden" name="id" value={p.id} /><button class="zz-btn no">Reject</button></form>
 					</div>
 				{/if}
 			</article>
 		{:else}
-			<p class="muted">Nothing to review. New agents' kits are read automatically when AI assist is on.</p>
+			<p class="dim">Nothing to review. New agents' kits are read automatically when AI assist is on.</p>
 		{/each}
+		{#if last}<form method="POST" action="?/undoRule" use:enhance><button class="zz-btn undo">{last.status === 'approved' ? 'Approved ✓' : 'Rejected'} · Undo</button></form>{/if}
 	{/if}
 </section>
 
 <style>
-	.review { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-	.h2 { font-size: 1.3rem; margin: 0; }
-	.p { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-	.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-	.grow { flex: 1; }
-	.why { margin: 0; font-size: 0.9rem; }
-	blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--accent); font-size: 0.85rem; color: var(--muted); font-style: italic; }
-	.small { font-size: 0.78rem; }
-	.muted { color: var(--muted); }
-	.bad { color: var(--bad); }
+	.review { display: flex; flex-direction: column; gap: 12px; }
+	.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0; }
+	.col { display: flex; flex-direction: column; gap: 4px; }
+	.grow { flex: 1; min-width: 0; }
+	.p { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #2c2c2c; flex-wrap: wrap; color: #f1f1ec; }
+	.why { font-size: 14px; }
+	.quote { font-size: 13px; color: #c9c9c2; }
+	.dim { color: #a3a39c; font-size: 13px; margin: 0; }
 	.num { width: 70px; }
-	.ai-tag { font-family: var(--font-mono, monospace); font-size: 0.7rem; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; vertical-align: middle; }
+	.zz-btn.sm { min-height: 30px; font-size: 11px; }
+	/* The mockup's decision buttons: green Approve, orange-outlined Reject, green-outlined Undo. */
+	.zz-btn.ok { background: #5ee0a6; border-color: #5ee0a6; color: #0a0a0a; font-weight: 700; }
+	.zz-btn.no { border-color: #ff8a3d; color: #ff8a3d; }
+	.zz-btn.undo { border-color: #5ee0a6; color: #5ee0a6; font-family: 'JetBrains Mono', monospace; }
 </style>

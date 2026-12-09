@@ -267,11 +267,14 @@ export function redeemJob(db: Db) {
 export function mimoJob(db: Db) {
 	return forEachAccount(db, 'zzz', async (a, cookies) => {
 		if (!profileSetting(db, a.profileId, 'mimo', false)) return 'off';
-		return call<{ finished: number[]; claimed: number[]; points: number }>(
+		const r = await call<{ finished: number[]; claimed: number[]; points: number }>(
 			'/mimo',
 			{ ...body(a, cookies), game: 'zzz' },
 			120_000,
 		);
+		// Kept for the Today page's Traveling Mimo card: tasks finished today and the points balance.
+		saveState(db, a.id, 'mimo', { finished: r.finished.length, claimed: r.claimed.length, points: r.points });
+		return r;
 	});
 }
 

@@ -56,6 +56,10 @@ export const actions: Actions = {
 				members,
 				buddy: String(f.get('buddy') ?? '') || null,
 				score: Number(f.get('score')) || null,
+				// The mockup's "Assign to" sits beside Save team, so a new team can be assigned in the same step.
+				assignedTo: ASSIGN.test(String(f.get('assignedTo') ?? ''))
+					? String(f.get('assignedTo') ?? '') || null
+					: null,
 			})
 			.run();
 		return { ok: true };

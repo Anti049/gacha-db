@@ -1,90 +1,164 @@
-<!-- Database (6.11): items of one kind with search and filters on the left, the selected item on the right
-     (refinement selector for W-Engines, set pieces for discs) and the agents recommended for it. -->
+<!--
+  Database, as the mockup (ZZZ-Database.dc.html): kind tabs (plus a link to Agents), a filter panel (search,
+  rank, type) with the item list, and the selected item: a header card, its effect (R1–R5 for W-Engines,
+  2- and 4-piece for discs, skills for Bangboo, sources for materials), its stats, and the agents it is
+  recommended for, ranked the same way as on each agent's page. Story, missions and terms join in 9C.
+-->
 <script lang="ts">
-	import Icon from '../components/Icon.svelte';
+	import MetaLine from '../components/MetaLine.svelte';
+	import Tile from '../components/Tile.svelte';
+	import { monogram } from '../data/colors';
 	import type { databaseView } from '../data/views';
 	type View = Awaited<ReturnType<typeof databaseView>>;
-	let { v, base }: { v: View; base: string } = $props();
+	let { v, base, meta = null }: { v: View; base: string; meta?: { version: string | null; syncedAt: string } | null } = $props();
 
 	const KINDS = [['weapons', 'W-Engines'], ['discs', 'Drive Discs'], ['bangboo', 'Bangboo'], ['materials', 'Materials']] as const;
+	const KIND_LABEL: Record<string, string> = { weapons: 'W-Engine', discs: 'Drive Disc set', bangboo: 'Bangboo', materials: 'Material' };
 	let search = $state('');
 	let rarity = $state('');
 	let type = $state('');
 	let refinement = $state(0);
 	const types = $derived([...new Set(v.items.map((i) => i.type).filter(Boolean) as string[])].sort());
-	const list = $derived(v.items.filter((i) => (!search || i.name.toLowerCase().includes(search.toLowerCase())) && (!rarity || i.rarity === rarity) && (!type || i.type === type)));
+	const ranks = $derived([...new Set(v.items.map((i) => i.rarity).filter(Boolean) as string[])].sort());
+	const list = $derived(
+		v.items.filter(
+			(i) =>
+				(!search || i.name.toLowerCase().includes(search.toLowerCase()) || JSON.stringify(i.detail ?? {}).toLowerCase().includes(search.toLowerCase())) &&
+				(!rarity || i.rarity === rarity) &&
+				(!type || i.type === type),
+		),
+	);
 	const s = $derived(v.selected);
 	const d = $derived((s?.detail ?? {}) as Record<string, unknown>);
 	const refinements = $derived((d.refinements as string[] | undefined) ?? []);
-	const effect = $derived(refinements[refinement] ?? (d.effect as string | undefined) ?? '');
+	const effectText = $derived(refinements[refinement] ?? (d.effect as string | undefined) ?? '');
+	const stats = $derived(((d.stats as { label: string; value: string }[] | undefined) ?? []).filter((x) => x.value));
+	const rankBg = (r: string | null) => (r === 'S' ? '#F5C518' : r === 'A' ? '#B57BFF' : '#8EC5FF');
+	const toggle = (cur: string, val: string) => (cur === val ? '' : val);
+	$effect(() => {
+		// A new item starts at R1.
+		void s?.id;
+		refinement = 0;
+	});
 </script>
 
-<h1 class="display">Database</h1>
-<nav class="kinds" aria-label="Kinds">{#each KINDS as [k, label] (k)}<a class="chip" aria-current={(v.kind === k) ? 'true' : undefined} href="{base}/database/{k}">{label}</a>{/each}</nav>
+<header>
+	<MetaLine {meta} />
+	<h1 class="zz-h1" style="margin-top: 4px">Database</h1>
+	<p class="zz-lead" style="max-width: 820px">Every W-Engine, Drive Disc set, Bangboo and material, synced each patch and searchable. Each item lists the agents it is recommended for, ranked the same way as on that agent's page.</p>
+</header>
 
-<div class="cols">
-	<aside class="card side">
-		<input class="input" type="search" placeholder="Search" aria-label="Search" bind:value={search} />
-		<div class="row">
-			<select class="input" bind:value={rarity} aria-label="Rank"><option value="">All ranks</option><option>S</option><option>A</option><option>B</option></select>
-			{#if types.length}<select class="input" bind:value={type} aria-label="Type"><option value="">All types</option>{#each types as t (t)}<option>{t}</option>{/each}</select>{/if}
-		</div>
+<nav class="zz-row" style="gap: 6px; flex-wrap: wrap" aria-label="Kinds">
+	{#each KINDS as [k, label] (k)}<a class="zz-btn" class:on={v.kind === k} aria-current={v.kind === k ? 'page' : undefined} href="{base}/database/{k}">{label}</a>{/each}
+	<a class="zz-btn" href="{base}/roster" style="margin-left: 8px">Agents →</a>
+</nav>
+
+<div class="zz-cols" style="gap: 16px; align-items: flex-start">
+	<aside class="zz-card side" style="flex: 0 1 340px">
+		<label class="lbl" for="db-q">SEARCH</label>
+		<input id="db-q" class="zz-input" type="search" placeholder="Name or effect…" bind:value={search} />
+		{#if ranks.length > 1}
+			<span class="lbl">RANK</span>
+			<div class="btns">{#each ranks as r (r)}<button class="zz-btn" class:on={rarity === r} type="button" onclick={() => (rarity = toggle(rarity, r))}>{r}-rank</button>{/each}</div>
+		{/if}
+		{#if types.length}
+			<span class="lbl">TYPE</span>
+			<div class="btns">{#each types as t (t)}<button class="zz-btn" class:on={type === t} type="button" onclick={() => (type = toggle(type, t))}>{t}</button>{/each}</div>
+		{/if}
+		<span class="zz-monob zz-lime">{list.length} of {v.items.length}</span>
 		<ul>
 			{#each list as i (i.id)}
-				<li><a href="{base}/database/{v.kind}/{i.id}" class="item" aria-current={s?.id === i.id ? 'page' : undefined}><Icon src={i.iconUrl} name={i.name} rarity={i.rarity} size={32} /><span>{i.name}</span></a></li>
-			{:else}<li class="muted">Nothing here yet: the catalog syncs weekly.</li>{/each}
+				<li>
+					<a href="{base}/database/{v.kind}/{i.id}" class="item" class:on={s?.id === i.id} aria-current={s?.id === i.id ? 'page' : undefined}>
+						<span class="ic" style="border-color: {rankBg(i.rarity)}">{#if i.iconUrl}<img src={i.iconUrl} alt="" loading="lazy" />{:else}{monogram(i.name)}{/if}</span>
+						<span><b>{i.name}</b><span class="zz-monos" style="display: block">{[i.rarity ? `${i.rarity}-rank` : null, i.type].filter(Boolean).join(' · ')}</span></span>
+					</a>
+				</li>
+			{:else}<li class="zz-sub">Nothing here yet: the catalog syncs weekly.</li>{/each}
 		</ul>
 	</aside>
 
 	{#if s}
-		<section class="card main">
-			<header class="row">
-				<Icon src={s.iconUrl} name={s.name} rarity={s.rarity} size={96} />
-				<div>
-					<h2 class="display h2">{s.name}</h2>
-					<p class="muted">{s.rarity ? `${s.rarity}-rank` : ''}{s.type ? ` · ${s.type}` : ''}{v.ownedSelected ? ' · You own this' : ''}</p>
+		<div class="col" style="flex: 1 1 560px">
+			<section class="zz-card head">
+				<span class="big" style="border-color: {rankBg(s.rarity)}">{#if s.iconUrl}<img src={s.iconUrl} alt="" />{:else}{monogram(s.name)}{/if}</span>
+				<div class="col" style="gap: 10px">
+					<h2 class="nm">{s.name}</h2>
+					<div class="zz-row" style="gap: 8px; flex-wrap: wrap">
+						{#if s.rarity}<span class="rk" style="background: {rankBg(s.rarity)}">{s.rarity}</span>{/if}
+						<span class="ch b">{s.type ?? KIND_LABEL[v.kind]}</span>
+						{#if d.signatureFor}<a class="ch" href="{base}/agent/{d.signatureFor}">Signature W-Engine</a>{/if}
+					</div>
+					{#if v.ownedSelected}<span class="zz-monob zz-good">YOU OWN THIS</span>{/if}
 				</div>
-			</header>
-			{#if v.kind === 'weapons'}
-				{#if d.effectName}<h3 class="label">{d.effectName as string}</h3>{/if}
-				{#if refinements.length}<div class="row">{#each refinements as _, r (r)}<button class="chip" aria-pressed={refinement === r} onclick={() => (refinement = r)}>R{r + 1}</button>{/each}</div>{/if}
-				<p class="prose-kit">{effect || 'No effect text yet.'}</p>
-				{#if !refinements.length && effect}<p class="small muted">Shown at R1.</p>{/if}
-				{#if (d.stats as unknown[] | undefined)?.length}<table><tbody>{#each d.stats as { label: string; value: string }[] as st (st.label)}<tr><th scope="row">{st.label}</th><td class="mono">{st.value}</td></tr>{/each}</tbody></table>{/if}
-			{:else if v.kind === 'discs'}
-				<p class="label">2-piece</p><p class="prose-kit">{d.twoPiece as string}</p>
-				<p class="label">4-piece</p><p class="prose-kit">{d.fourPiece as string}</p>
-			{:else if v.kind === 'bangboo'}
-				{#each (d.skills as { name: string; text: string }[] | undefined) ?? [] as sk (sk.name)}<p class="label">{sk.name}</p><p class="prose-kit">{sk.text}</p>{/each}
-			{:else}
-				<p class="label">Where to get it</p><ul>{#each (d.obtain as string[] | undefined) ?? [] as o (o)}<li>{o}</li>{/each}</ul>
-			{/if}
-			<h3 class="display h3">{v.kind === 'materials' ? 'Needed by' : 'Recommended for'}</h3>
-			<div class="recs">
-				{#each v.recommended as r (r.id + r.position)}<a class="card-2 rec" href="{base}/agent/{r.id}"><Icon src={r.iconUrl} name={r.name} size={32} /><span>{r.name}</span><span class="mono">{r.position}</span></a>{:else}<p class="muted">No build recommends it.</p>{/each}
+			</section>
+
+			<div class="zz-cols" style="gap: 16px; align-items: flex-start">
+				<div class="col" style="flex: 1.3 1 420px">
+					<section class="zz-card" aria-labelledby="eff-h">
+						<h3 id="eff-h" class="zz-h3">{v.kind === 'materials' ? 'Where to get it' : v.kind === 'bangboo' ? 'Skills' : 'Effect'}</h3>
+						{#if v.kind === 'weapons'}
+							{#if refinements.length}<div class="zz-row" style="gap: 6px; margin: 12px 0">{#each refinements as _, r (r)}<button class="zz-btn" class:on={refinement === r} type="button" onclick={() => (refinement = r)}>R{r + 1}</button>{/each}</div>{/if}
+							{#if d.effectName}<span class="zz-monob" style="display: block; margin-top: 8px">{(d.effectName as string).toUpperCase()}</span>{/if}
+							<p class="prose">{effectText || 'No effect text yet.'}</p>
+							{#if !refinements.length && effectText}<p class="zz-sub" style="font-size: 12px; margin: 0">Shown at R1.</p>{/if}
+						{:else if v.kind === 'discs'}
+							<span class="zz-monob" style="display: block; margin-top: 10px">2-PIECE</span><p class="prose">{d.twoPiece as string}</p>
+							<span class="zz-monob" style="display: block">4-PIECE</span><p class="prose">{d.fourPiece as string}</p>
+						{:else if v.kind === 'bangboo'}
+							{#each (d.skills as { name: string; text: string }[] | undefined) ?? [] as sk (sk.name)}<span class="zz-monob" style="display: block; margin-top: 10px">{sk.name.toUpperCase()}</span><p class="prose">{sk.text}</p>{/each}
+						{:else}
+							<ul class="prose">{#each (d.obtain as string[] | undefined) ?? [] as o (o)}<li>{o}</li>{:else}<li>Not on the wiki yet.</li>{/each}</ul>
+						{/if}
+					</section>
+					{#if stats.length}
+						<section class="zz-card" aria-labelledby="det-h">
+							<h3 id="det-h" class="zz-h3">Details</h3>
+							<div class="boxes">{#each stats as st (st.label)}<div class="box"><span>{st.label.toUpperCase()}</span><b>{st.value}</b></div>{/each}</div>
+						</section>
+					{/if}
+				</div>
+				<section class="zz-card" style="flex: 1 1 340px" aria-labelledby="rec-h">
+					<h3 id="rec-h" class="zz-h3">{v.kind === 'materials' ? 'Needed by' : 'Recommended for'}</h3>
+					<span class="zz-monos">{v.kind === 'materials' ? 'FROM EACH AGENT’S FULL BUILD' : 'FROM EACH AGENT’S BUILD GUIDE'}</span>
+					{#each v.recommended as r (r.id + r.position)}
+						<a class="rec" href="{base}/agent/{r.id}">
+							<Tile name={r.name} src={r.iconUrl} attribute={r.attribute ?? null} size={40} />
+							<span class="grow"><b>{r.name}</b>{#if r.note}<span class="zz-monos" style="display: block">{r.note.toUpperCase()}</span>{/if}</span>
+							<span class="pos">{r.position}</span>
+						</a>
+					{:else}<p class="zz-sub" style="margin: 12px 0 0">Not part of any agent's build.</p>{/each}
+				</section>
 			</div>
-		</section>
+		</div>
 	{/if}
 </div>
 
 <style>
-	h1 { font-size: 2.6rem; margin: 0 0 8px; }
-	.kinds { display: flex; gap: 6px; margin-bottom: 12px; }
-	.kinds .chip { text-decoration: none; }
-	.cols { display: grid; grid-template-columns: 320px 1fr; gap: 12px; align-items: start; }
-	@media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
-	.side { padding: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 80vh; overflow: auto; }
-	.side ul { list-style: none; padding: 0; margin: 0; }
-	.item { display: flex; gap: 8px; align-items: center; padding: 4px; border-radius: 6px; color: inherit; text-decoration: none; font-size: 0.88rem; }
-	.item[aria-current='page'], .item:hover { background: var(--surface-2); outline: 1px solid var(--accent); }
-	.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-	.main { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-	.h2 { font-size: 2rem; margin: 0; }
-	.h3 { font-size: 1.2rem; margin: 12px 0 0; }
-	.recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
-	.rec { display: flex; gap: 8px; align-items: center; padding: 6px; text-decoration: none; color: inherit; }
-	.rec .mono { margin-left: auto; color: var(--accent); }
-	.muted { color: var(--muted); }
-	.small { font-size: 0.8rem; }
-	th { text-align: left; color: var(--muted); font-weight: 500; padding: 4px 16px 4px 0; }
+	.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+	.grow { flex: 1; min-width: 0; }
+	.side { display: flex; flex-direction: column; gap: 10px; max-height: 80vh; overflow: auto; }
+	.lbl { font: 700 11px 'JetBrains Mono', monospace; color: #a3a39c; }
+	.btns { display: flex; gap: 6px; flex-wrap: wrap; }
+	.side ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+	.item { display: flex; gap: 10px; align-items: center; padding: 6px 8px; color: #f1f1ec !important; text-decoration: none; font-size: 14px; border-left: 3px solid transparent; }
+	.item.on { border-left-color: #d4f34a; background: #232323; }
+	.item:hover { background: #1f1f1f; }
+	.ic { width: 36px; height: 36px; flex: none; border: 1px solid; display: flex; align-items: center; justify-content: center; font: 400 13px Anton, sans-serif; overflow: hidden; background: #0f0f0f; }
+	.ic img { width: 100%; height: 100%; object-fit: cover; }
+	.head { display: flex; flex-direction: row; gap: 22px; align-items: center; }
+	.head .col { align-items: flex-start; }
+	.big { width: 120px; height: 120px; flex: none; border: 2px solid; display: flex; align-items: center; justify-content: center; font: 400 48px Anton, sans-serif; overflow: hidden; background: #0f0f0f; }
+	.big img { width: 100%; height: 100%; object-fit: cover; }
+	.nm { margin: 0; font: 400 44px/1 Anton, sans-serif; text-transform: uppercase; color: #f1f1ec; }
+	.rk { width: 30px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font: 400 18px Anton, sans-serif; color: #0a0a0a; }
+	.ch { min-height: 34px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid #3a3a3a; font: 500 13px Archivo, sans-serif; color: #c9c9c2 !important; text-decoration: none; }
+	.ch.b { font-weight: 700; color: #f1f1ec !important; }
+	.prose { margin: 10px 0; line-height: 1.55; color: #f1f1ec; white-space: pre-line; font-size: 14px; }
+	.boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+	.box { border: 1px solid #2c2c2c; background: #0f0f0f; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+	.box span { font: 600 10px 'JetBrains Mono', monospace; color: #a3a39c; }
+	.box b { font: 700 15px Archivo, sans-serif; color: #f1f1ec; }
+	.rec { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #2c2c2c; color: #f1f1ec !important; text-decoration: none; margin-top: 4px; }
+	.pos { font: 400 26px Anton, sans-serif; color: #d4f34a; }
 </style>

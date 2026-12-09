@@ -10,12 +10,13 @@
 	let { data }: PageProps = $props();
 </script>
 
-<TeamPage v={data.v} saved={data.saved} bangboo={data.bangboo} base={data.base} initial={data.initial} {enhance}>
+<TeamPage v={data.v} saved={data.saved} bangboo={data.bangboo} base={data.base} initial={data.initial} meta={data.meta} {enhance}>
 	{#snippet teamExtra(team)}
 		{#if data.ai}<TeamSummary ids={team.ids} game={data.game} />{/if}
 	{/snippet}
 	{#snippet after()}
+		<!-- The mockup puts Ask your roster first, Rule review beside it. -->
+		{#if data.ai}<AskBox game={data.game} placeholder="e.g. What should I run on Shiyu 5-3 next phase?" />{/if}
 		{#if data.review && (data.ai || data.review.proposals.length)}<RuleReview proposals={data.review.proposals} last={data.review.last} {enhance} />{/if}
-		{#if data.ai}<AskBox game={data.game} />{/if}
 	{/snippet}
 </TeamPage>

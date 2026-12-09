@@ -13,6 +13,11 @@ export interface CalendarItem {
 	manual?: boolean;
 	/** Banner art (an admin upload until a source has art). */
 	art?: string;
+	/** Banners: the featured ids and whether it is a rerun (the Calendar page colours and tags bars by them). */
+	featured?: string[];
+	rerun?: boolean;
+	/** Events: the currency reward and how sure it is (official / ocr / estimate). */
+	reward?: { amount: number; confidence: string | null };
 }
 
 /** True when any field of the record came from a manual entry. */
@@ -51,6 +56,8 @@ export function calendarItems(game: string): CalendarItem[] {
 				...(b.provenance.url ? { url: b.provenance.url } : {}),
 				...(isManual(b.provenance) ? { manual: true } : {}),
 				...(b.artUrl ? { art: b.artUrl } : {}),
+				featured: b.featuredIds,
+				rerun: b.isRerun,
 			}),
 		);
 	const events = db
@@ -67,6 +74,9 @@ export function calendarItems(game: string): CalendarItem[] {
 				end: e.endAt,
 				...(e.provenance.url ? { url: e.provenance.url } : {}),
 				...(isManual(e.provenance) ? { manual: true } : {}),
+				...(e.currencyAmount
+					? { reward: { amount: e.currencyAmount, confidence: e.currencyConfidence } }
+					: {}),
 			}),
 		);
 	return [...banners, ...events].sort((a, b) => (a.start ?? a.end).localeCompare(b.start ?? b.end));

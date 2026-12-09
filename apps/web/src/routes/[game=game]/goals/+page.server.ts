@@ -1,4 +1,6 @@
-// Goals & Farming: your build goals, what they still need after your inventory, and the Battery plan.
+// Goals & Farming (mockup ZZZ-Goals-Farming.dc.html): your build goals with how much of each is in hand,
+// one shopping list for all of them (need / have / short / where / Battery), what to spend today's
+// Battery on, and when everything is farmed. "Have" counts are typed in here (HoYoLAB has no bag API).
 // A goal's cost is the agent's full-build material list (level 60, skills, core) from the builds table.
 
 import { getDb, t } from '@gp/db';
@@ -13,13 +15,64 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	// Shared with the gacha-dailies stamina target (Phase 9B.7), so both read the same plan.
 	const { goals, costs, inventory, materials, plan } = goalsPlan(db, locals.profileId, params.game);
 	const needed = [...new Set(costs.flat().map((m) => m.name))].sort();
+	// Shopping list: every goal's materials combined, with what you hold and the Battery to farm the rest.
+	const totals = new Map<string, number>();
+	for (const m of costs.flat()) totals.set(m.name, (totals.get(m.name) ?? 0) + m.count);
+	const shopping = [...totals].map(([name, need]) => {
+		const have = inventory.get(name) ?? 0;
+		const info = materials.get(name);
+		const short = Math.max(0, need - have);
+		return {
+			name,
+			need,
+			have,
+			short,
+			where: info?.activity ?? null,
+			battery:
+				info && info.dropsPerRun > 0 && short > 0
+					? Math.ceil(short / info.dropsPerRun) * info.batteryPerRun
+					: null,
+		};
+	});
+	shopping.sort((a, b) => (b.battery ?? -1) - (a.battery ?? -1) || a.name.localeCompare(b.name));
+	// Owned agents (a goal's status) and today's Battery from the live notes.
+	const owned = new Set(
+		db
+			.select({ id: t.roster.characterId })
+			.from(t.roster)
+			.where(and(eq(t.roster.profileId, locals.profileId), eq(t.roster.game, params.game)))
+			.all()
+			.map((r) => r.id),
+	);
+	const account = db
+		.select({ id: t.accounts.id })
+		.from(t.accounts)
+		.where(and(eq(t.accounts.profileId, locals.profileId), eq(t.accounts.game, params.game)))
+		.get();
+	const notes = account
+		? (db
+				.select()
+				.from(t.accountState)
+				.where(and(eq(t.accountState.accountId, account.id), eq(t.accountState.kind, 'notes')))
+				.get()?.data as { battery?: { current: number; max: number } } | undefined)
+		: undefined;
 	return {
+		shopping,
+		battery: notes?.battery ?? null,
 		title: 'Goals & Farming',
 		goals: goals.map((g, i) => ({
 			id: g.id,
 			characterId: String((g.target as { id?: string }).id),
 			dueAt: g.dueAt,
 			cost: costs[i] ?? [],
+			owned: owned.has(String((g.target as { id?: string }).id)),
+			// Share of the goal's materials in hand: the average over materials, so Dennies don't swamp it.
+			inHand: (() => {
+				const c = costs[i] ?? [];
+				return c.length
+					? c.reduce((s2, m) => s2 + Math.min(1, (inventory.get(m.name) ?? 0) / m.count), 0) / c.length
+					: 1;
+			})(),
 		})),
 		plan,
 		inventory: needed.map((name) => ({

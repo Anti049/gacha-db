@@ -33,4 +33,10 @@ export interface GameReader {
 	catalog?(kind: CatalogKind): Promise<CatalogItem[]>;
 	builds?(): Promise<Build[]>;
 	syncedAt(): Promise<string>; // shown as "data from …" when offline
+	/** The newest game version ("3.4"), for the dashboard's header line. */
+	version?(): Promise<string | null>;
+	/** Active redemption codes and whether auto-redeem used each on this profile's accounts. */
+	codes?(): Promise<{ code: string; rewards: string; firstSeen: string; redeemed: boolean }[]>;
+	/** Agents announced lately (Agent Record posts), for the dashboard's "Announced" row. */
+	announced?(): Promise<{ name: string; subject: string; postedAt: string }[]>;
 }

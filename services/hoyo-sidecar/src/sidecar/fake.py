@@ -36,6 +36,8 @@ NOTES = {
     "ridusWeekly": {"current": 600, "max": 1300},
     "scratchCardDone": True,
     "videoStore": "REVENUE_AVAILABLE",
+    "bounty": {"current": 6, "max": 8, "secondsToReset": 302400},
+    "membership": {"open": True, "secondsLeft": 1987200},
 }
 SHIYU = {
     "current": {"scheduleId": 1, "start": None, "end": None, "cleared": False, "detail": {}},

@@ -33,35 +33,35 @@
 	}
 </script>
 
-<section class="card ask" aria-labelledby="ask-h">
-	<h2 id="ask-h" class="display h2">Ask your roster <span class="ai-tag">AI</span></h2>
+<section class="zz-card ask" aria-labelledby="ask-h">
+	<h2 id="ask-h" class="zz-h2s">Ask your roster</h2>
+	<form class="col" onsubmit={ask}>
+		<label class="zz-monos" for="ask-q">QUESTION</label>
+		<div class="row"><input id="ask-q" class="zz-input grow" bind:value={question} {placeholder} maxlength="2000" /><button class="zz-btn on" disabled={busy}>Ask</button></div>
+	</form>
 	{#each turns as t, i (i)}
 		<div class="turn">
 			<p class="q">{t.q}</p>
 			{#if t.error}<p class="err" role="alert">{t.error}</p>
 			{:else if t.a}
 				<p class="a">{t.a}</p>
-				<p class="small muted">Tools used: {t.tools?.length ? t.tools.map((x) => x.name + (x.error ? ' (failed)' : '')).join(', ') : 'none (so no numbers above come from your data)'} · {t.model}</p>
-			{:else}<p class="small muted" aria-live="polite">Thinking…</p>{/if}
+				<p class="zz-monos">ENGINE TOOLS CALLED · {t.tools?.length ? t.tools.map((x) => x.name + (x.error ? ' (failed)' : '')).join(', ') : 'none (no numbers above come from your data)'} · {t.model}</p>
+			{:else}<p class="dim" aria-live="polite">Thinking…</p>{/if}
 		</div>
 	{/each}
-	<form class="row" onsubmit={ask}>
-		<input class="input grow" bind:value={question} {placeholder} aria-label="Question about your roster" maxlength="2000" />
-		<button class="btn" disabled={busy}>Ask</button>
-	</form>
-	<p class="small muted">Answers come from the planner's own numbers; the model only explains them.</p>
+	<p class="dim small">Answers come from the planner's own numbers; the model only explains them.</p>
 </section>
 
 <style>
-	.ask { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-	.h2 { font-size: 1.3rem; margin: 0; }
-	.turn { border-left: 2px solid var(--line); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
-	.q { font-weight: 600; margin: 0; }
-	.a { white-space: pre-wrap; margin: 0; line-height: 1.5; }
+	.ask { display: flex; flex-direction: column; gap: 12px; }
+	.col { display: flex; flex-direction: column; gap: 6px; margin: 0; }
 	.row { display: flex; gap: 8px; }
 	.grow { flex: 1; }
-	.small { font-size: 0.78rem; margin: 0; }
-	.muted { color: var(--muted); }
-	.err { color: var(--bad); margin: 0; }
-	.ai-tag { font-family: var(--font-mono, monospace); font-size: 0.7rem; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; vertical-align: middle; }
+	.turn { border-left: 3px solid #d4f34a; background: #0f0f0f; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+	.q { font-weight: 700; margin: 0; color: #f1f1ec; }
+	.a { white-space: pre-wrap; margin: 0; line-height: 1.5; color: #f1f1ec; }
+	.zz-monos { margin: 0; }
+	.dim { color: #a3a39c; margin: 0; }
+	.small { font-size: 12px; }
+	.err { color: #ff8a3d; margin: 0; }
 </style>

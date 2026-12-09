@@ -21,14 +21,15 @@
 	});
 </script>
 
-<div class="summary card-2" aria-live="polite">
-	<span class="ai-tag">AI</span>
-	{#if loading}<span class="muted">Summarising…</span>{:else if err}<span class="err">{err}</span>{:else}<span>{text}</span>{/if}
+<div class="summary" aria-live="polite">
+	<span class="hd">AI SUMMARY · EXPLAINS THE SCORE, NEVER CHANGES IT</span>
+	{#if loading}<span class="dim">Summarising…</span>{:else if err}<span class="err">{err}</span>{:else}<span>{text}</span>{/if}
 </div>
 
 <style>
-	.summary { padding: 10px; display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; line-height: 1.5; margin-top: 8px; }
-	.muted { color: var(--muted); }
-	.err { color: var(--bad); }
-	.ai-tag { flex: none; font-family: var(--font-mono, monospace); font-size: 0.7rem; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+	/* As the Team Builder mockup: a dark lime-tinted box under the score. */
+	.summary { margin-top: 12px; padding: 12px 14px; border: 1px solid #3c4a12; background: #1b2108; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #f1f1ec; }
+	.hd { font: 700 10px 'JetBrains Mono', monospace; color: #d4f34a; letter-spacing: 0.04em; }
+	.dim { color: #a3a39c; }
+	.err { color: #ff8a3d; }
 </style>

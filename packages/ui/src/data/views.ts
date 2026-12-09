@@ -103,7 +103,15 @@ export async function agentView(r: GameReader, id: string) {
 	const buildScore = owned
 		? (((await r.engine?.('builds', id)) as BuildScoreView | undefined) ?? null)
 		: null;
+	// What pulling this agent (or its next Mindscape) adds to your endgame picks, from the priority list.
+	const priority = (
+		((await r.engine?.('priority', 'agents')) ?? []) as { id: string; gain: number; duplicate: boolean }[]
+	).find((p) => p.id === id);
 	return {
+		gain: priority ? { points: priority.gain, duplicate: priority.duplicate } : null,
+		weaponByName: Object.fromEntries(
+			weapons.map((w) => [w.name, { id: w.id, rarity: w.rarity, iconUrl: w.iconUrl ?? null }]),
+		),
 		character: c,
 		tier: tiers[id] ?? null,
 		owned,
@@ -136,8 +144,10 @@ export async function teamView(r: GameReader, pool: 'owned' | 'projected') {
 			name: c.name,
 			role: c.role,
 			attribute: c.attribute,
+			attributeVariant: c.attributeVariant ?? null,
 			rarity: c.rarity,
 			iconUrl: c.iconUrl ?? null,
+			released: c.released,
 			owned: owned.has(c.id),
 			tier: tiers[c.id] ?? null,
 		})),
@@ -196,29 +206,110 @@ export async function pullsView(r: GameReader) {
 	};
 }
 
-export async function dashboardView(r: GameReader) {
-	const [pulls, teams, chars, tiers, synced] = await Promise.all([
-		pullsView(r),
-		r.teams('owned'),
-		r.characters(),
-		r.tiers(),
-		r.syncedAt(),
-	]);
-	const best: TeamListEntry | null = teams[0] ?? null;
+/**
+ * The Dashboard (mockup ZZZ-Dashboard.dc.html): banners now showing and next, agents announced without a
+ * banner yet, the best squads for the current roster (or with planned agents), the endgame picks, pull
+ * priority and redemption codes.
+ */
+export async function dashboardView(r: GameReader, pool: 'owned' | 'projected' = 'owned') {
+	const [pulls, owned, projected, chars, tiers, synced, usage, wish, version, codes, announced] =
+		await Promise.all([
+			pullsView(r),
+			r.teams('owned'),
+			r.teams('projected'),
+			r.characters(),
+			r.tiers(),
+			r.syncedAt(),
+			r.usage(),
+			r.wishlist(),
+			r.version?.() ?? Promise.resolve(null),
+			r.codes?.() ?? Promise.resolve([]),
+			r.announced?.() ?? Promise.resolve([]),
+		]);
+	const wanted = new Set(wish.filter((w) => w.wanted).map((w) => w.characterId));
 	const card = (id: string) => {
 		const c = chars.find((x) => x.id === id);
-		return { id, name: c?.name ?? id, iconUrl: c?.iconUrl ?? null, tier: tiers[id] ?? null };
+		return {
+			id,
+			name: c?.name ?? id.replace(/^name:/, ''),
+			iconUrl: c?.iconUrl ?? null,
+			attribute: c?.attribute ?? null,
+			role: c?.role ?? null,
+			variant: c?.attributeVariant ?? null,
+			faction: c?.faction ?? null,
+			tier: tiers[id] ?? null,
+			wanted: wanted.has(id),
+		};
 	};
-	const onAir = pulls.banners.filter(
-		(b) => b.kind === 'character' && (!b.startAt || b.startAt <= new Date().toISOString()),
-	);
+	const now = new Date().toISOString();
+	const agentBanners = pulls.banners.filter((b) => b.kind === 'character');
+	const onAir = agentBanners.filter((b) => !b.startAt || b.startAt <= now);
+	const next = agentBanners.filter((b) => b.startAt && b.startAt > now);
+	const withBanner = new Set(agentBanners.flatMap((b) => b.featuredIds.map((id) => card(id).name)));
+	/** A team's usage line: its share of clears in the newest stats, the busiest stage first. */
+	const usageOf = (ids: string[]) => {
+		const key = [...ids].sort().join('+');
+		return (
+			usage
+				.filter((u) => [...u.members].sort().join('+') === key)
+				.sort((a, b) => b.appearance - a.appearance)[0] ?? null
+		);
+	};
+	const team = (t: TeamListEntry) => {
+		const u = usageOf(t.ids);
+		return {
+			...t,
+			members: t.ids.map(card),
+			usage: u ? { appearance: u.appearance, stage: u.stage, mode: u.mode } : null,
+		};
+	};
+	const bestOwned = owned[0]?.total ?? 0;
+	const projectedTop = projected.find((t) => t.projected) ?? null;
+	const endgame = async (key: string) =>
+		(await r.engine?.('endgame', key)) as { teams: TeamListEntry[]; total: number } | undefined;
+	const [shiyu, assault] = await Promise.all([endgame('shiyu'), endgame('deadly-assault')]);
 	return {
+		version,
+		syncedAt: synced,
+		pool,
 		onAir: onAir.map((b) => ({ ...b, featured: b.featuredIds.map(card) })),
-		best: best ? { ...best, members: best.ids.map(card) } : null,
-		priority: pulls.priority.slice(0, 3).map((p) => ({ ...p, card: card(p.id) })),
+		next: next.slice(0, 2).map((b) => ({ ...b, featured: b.featuredIds.map(card) })),
+		announced: announced
+			.filter((a) => ![...withBanner].some((n) => a.name.includes(n)))
+			.slice(0, 4)
+			.map((a) => ({
+				...a,
+				card: chars.find((c) => c.name === a.name)
+					? card((chars.find((c) => c.name === a.name) as Character).id)
+					: null,
+			})),
+		teams: owned.slice(0, 4).map(team),
+		projected: projectedTop ? { ...team(projectedTop), gain: projectedTop.total - bestOwned } : null,
+		best: owned[0] ? { ...owned[0], members: owned[0].ids.map(card) } : null,
+		endgame: {
+			shiyu: shiyu
+				? { total: shiyu.total, teams: shiyu.teams.map((t) => t.ids.map((id) => card(id).name)) }
+				: null,
+			assault: assault
+				? { total: assault.total, teams: assault.teams.map((t) => t.ids.map((id) => card(id).name)) }
+				: null,
+		},
+		priority: pulls.priority.slice(0, 4).map((p) => {
+			const b = pulls.banners.find((x) => x.id === p.banner);
+			const tag = b
+				? b.startAt && b.startAt > now
+					? new Date(b.startAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase()
+					: b.isRerun
+						? 'RERUN'
+						: 'LIVE'
+				: 'ANNOUNCED';
+			return { ...p, card: card(p.id), tag };
+		}),
+		pity: pulls.odds?.pity?.agent?.pity ?? null,
+		onHand: pulls.plan?.startPulls ?? null,
 		plan: pulls.plan,
 		account: pulls.account,
-		syncedAt: synced,
+		codes: codes.slice(0, 3),
 	};
 }
 
@@ -282,13 +373,32 @@ export async function databaseView(r: GameReader, kind: DatabaseKind, id: string
 	const selected = items.find((i) => i.id === id) ?? items[0] ?? null;
 	const owned = new Set(roster.map((x) => x.weaponId).filter(Boolean));
 	const name = (cid: string) => chars.find((c) => c.id === cid);
-	let recommended: { id: string; name: string; iconUrl: string | null; position: string }[] = [];
+	let recommended: {
+		id: string;
+		name: string;
+		iconUrl: string | null;
+		position: string;
+		attribute?: string;
+		note?: string;
+	}[] = [];
 	if (selected && kind === 'weapons')
 		recommended = builds.flatMap((b) => {
 			const i = b.weapons.indexOf(selected.name);
 			const c = name(b.characterId);
 			return i >= 0 && c
-				? [{ id: c.id, name: c.name, iconUrl: c.iconUrl ?? null, position: `#${i + 1}` }]
+				? [
+						{
+							id: c.id,
+							name: c.name,
+							iconUrl: c.iconUrl ?? null,
+							attribute: c.attribute,
+							position: `#${i + 1}`,
+							note:
+								selected.detail && (selected.detail as { signatureFor?: string }).signatureFor === c.id
+									? 'Signature'
+									: `of ${b.weapons.length} W-Engines in the guide`,
+						},
+					]
 				: [];
 		});
 	if (selected && kind === 'discs')
@@ -317,6 +427,10 @@ export async function databaseView(r: GameReader, kind: DatabaseKind, id: string
 				: [];
 		});
 	recommended.sort((a, b) => a.position.localeCompare(b.position, undefined, { numeric: true }));
+	for (const r of recommended) {
+		const attr = name(r.id)?.attribute;
+		if (!r.attribute && attr) r.attribute = attr;
+	}
 	return { kind, items, selected, ownedSelected: !!selected && owned.has(selected.id), recommended };
 }
 

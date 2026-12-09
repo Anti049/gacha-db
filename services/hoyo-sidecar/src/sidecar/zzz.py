@@ -89,7 +89,26 @@ def map_notes(n: Any) -> dict:
         "ridusWeekly": {"current": weekly.cur_point, "max": weekly.max_point} if weekly else None,
         "scratchCardDone": bool(n.scratch_card_completed),
         "videoStore": str(value(n.video_store_state)),
+        # Hollow Zero bounty commissions (weekly) and the Inter-Knot membership, for the Today page.
+        "bounty": _bounty(n),
+        "membership": _membership(n),
     }
+
+
+def _bounty(n: Any) -> dict | None:
+    """Weekly Hollow Zero bounty progress, or None when the account has not unlocked it."""
+    b = getattr(getattr(n, "hollow_zero", None), "bounty_commission", None)
+    if b is None:
+        return None
+    return {"current": b.cur_completed, "max": b.total, "secondsToReset": int(b.refresh_time.total_seconds())}
+
+
+def _membership(n: Any) -> dict | None:
+    """The Inter-Knot membership: whether it is active and how long is left on it."""
+    m = getattr(n, "member_card", None)
+    if m is None:
+        return None
+    return {"open": bool(m.is_open), "secondsLeft": int(m.exp_time.total_seconds())}
 
 
 def _dump(model: Any) -> Any:

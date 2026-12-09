@@ -1,6 +1,6 @@
 """Routes with genshin.py's client methods replaced by stand-ins shaped like 1.7.32's models. No network."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace as NS
 
 import genshin
@@ -113,6 +113,8 @@ def test_notes(api, monkeypatch):
             weekly_task=NS(cur_point=600, max_point=1300),
             scratch_card_completed=True,
             video_store_state=NS(value="REVENUE_AVAILABLE"),
+            hollow_zero=NS(bounty_commission=NS(cur_completed=6, total=8, refresh_time=timedelta(days=3))),
+            member_card=NS(is_open=True, exp_time=timedelta(days=23)),
         )
 
     monkeypatch.setattr(genshin.Client, "get_zzz_notes", notes)
@@ -122,6 +124,8 @@ def test_notes(api, monkeypatch):
         "ridusWeekly": {"current": 600, "max": 1300},
         "scratchCardDone": True,
         "videoStore": "REVENUE_AVAILABLE",
+        "bounty": {"current": 6, "max": 8, "secondsToReset": 259200},
+        "membership": {"open": True, "secondsLeft": 1987200},
     }
 
 

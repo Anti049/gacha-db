@@ -1,55 +1,65 @@
-<!-- Agents page (6.4 #1, 6.11): every agent with Show / Sort / Filter controls kept in the URL query, and
-     wanted / planned / with-W-Engine toggles. Toggles are plain form posts (progressively enhanced). -->
+<!--
+  Agents, as the mockup (ZZZ-Agents.dc.html): a filter panel (search, show, sort with direction, attribute,
+  specialty, rank, faction) kept in the URL query, then a grid of cut-corner agent cards. Each filter is a
+  single choice: picking the active one again clears it. Every card opens that agent's page, where the
+  wanted / planned toggles live.
+-->
 <script lang="ts">
-	import type { Action } from 'svelte/action';
-	import CharacterTile from '../components/CharacterTile.svelte';
+	import MetaLine from '../components/MetaLine.svelte';
+	import { attributeColor, monogram as mono } from '../data/colors';
 	import type { CharacterCard } from '../data/views';
 
 	let {
 		cards,
 		query,
 		base,
-		enhance = () => {}
-	}: { cards: CharacterCard[]; query: URLSearchParams; base: string; enhance?: Action<HTMLFormElement> } = $props();
+		meta = null,
+	}: { cards: CharacterCard[]; query: URLSearchParams; base: string; meta?: { version: string | null; syncedAt: string } | null } = $props();
 
-	const SHOW = ['all', 'owned', 'not-owned', 'wanted'] as const;
-	const SORT = ['newest', 'name', 'rank', 'tier', 'mindscape', 'attribute', 'specialty'] as const;
+	const SHOW = [['all', 'All'], ['owned', 'Owned'], ['not-owned', 'Not owned'], ['wanted', 'Wanted']] as const;
+	const SORT = [['newest', 'Newest'], ['name', 'Name'], ['rank', 'Rank'], ['tier', 'Tier'], ['mindscape', 'Mindscape'], ['attribute', 'Attribute'], ['specialty', 'Specialty']] as const;
 	const TIER_ORDER = ['T0', 'T0.5', 'T1', 'T1.5', 'T2', 'T3'];
+	const SPEC_ORDER = ['Attack', 'Stun', 'Anomaly', 'Support', 'Defense', 'Rupture', 'Armorer'];
 
-	const show = $derived((query.get('show') ?? 'all') as (typeof SHOW)[number]);
-	const sort = $derived((query.get('sort') ?? 'newest') as (typeof SORT)[number]);
+	const show = $derived(query.get('show') ?? 'all');
+	const sort = $derived(query.get('sort') ?? 'newest');
 	const reverse = $derived(query.get('rev') === '1');
-	const attr = $derived(query.getAll('attr'));
-	const spec = $derived(query.getAll('spec'));
-	const rank = $derived(query.getAll('rank'));
-	const faction = $derived(query.getAll('faction'));
+	const q = $derived((query.get('q') ?? '').trim().toLowerCase());
+	const attr = $derived(query.get('attr'));
+	const spec = $derived(query.get('spec'));
+	const rank = $derived(query.get('rank'));
+	const faction = $derived(query.get('faction'));
 
-	const attributes = $derived([...new Set(cards.map((c) => c.attributeVariant ?? c.attribute))].sort());
-	const specialties = $derived([...new Set(cards.map((c) => c.role))].sort());
+	const attrOf = (c: CharacterCard) => c.attributeVariant ?? c.attribute;
+	const attributes = $derived([...new Set(cards.map(attrOf))].sort());
+	const specialties = $derived([...new Set(cards.map((c) => c.role))].sort((a, b) => SPEC_ORDER.indexOf(a) - SPEC_ORDER.indexOf(b)));
 	const factions = $derived([...new Set(cards.map((c) => c.faction).filter(Boolean) as string[])].sort());
 
-	/** A link to this page with one query value changed (or toggled, for multi-value filters). */
-	function withQuery(key: string, value: string | null, multi = false) {
-		const q = new URLSearchParams(query);
-		if (multi) {
-			const cur = q.getAll(key);
-			q.delete(key);
-			for (const v of cur.includes(value ?? '') ? cur.filter((x) => x !== value) : [...cur, value ?? '']) q.append(key, v);
-		} else if (value === null) q.delete(key);
-		else q.set(key, value);
-		const s = q.toString();
+	/** A link to this page with one query value set, or cleared when it is already the value (or null). */
+	function withQuery(key: string, value: string | null, toggle = false) {
+		const next = new URLSearchParams(query);
+		if (value === null || (toggle && next.get(key) === value)) next.delete(key);
+		else next.set(key, value);
+		const s = next.toString();
 		return s ? `?${s}` : '?';
 	}
-	const clearHref = $derived(withQuery('x', null).replace(/(attr|spec|rank|faction)=[^&]*&?/g, ''));
+	const active = $derived([attr, spec, rank, faction].filter(Boolean).length + (show !== 'all' ? 1 : 0));
+	const clearHref = $derived.by(() => {
+		const next = new URLSearchParams(query);
+		for (const k of ['show', 'attr', 'spec', 'rank', 'faction']) next.delete(k);
+		const s = next.toString();
+		return s ? `?${s}` : '?';
+	});
 
 	const visible = $derived.by(() => {
 		const out = cards.filter(
 			(c) =>
 				(show === 'all' || (show === 'owned' && c.owned) || (show === 'not-owned' && !c.owned) || (show === 'wanted' && c.wanted)) &&
-				(!attr.length || attr.includes(c.attributeVariant ?? c.attribute)) &&
-				(!spec.length || spec.includes(c.role)) &&
-				(!rank.length || rank.includes(c.rarity)) &&
-				(!faction.length || (c.faction !== null && faction.includes(c.faction)))
+				(!q || c.name.toLowerCase().includes(q)) &&
+				(!attr || attrOf(c) === attr) &&
+				(!spec || c.role === spec) &&
+				(!rank || c.rarity === rank) &&
+				(!faction || c.faction === faction),
 		);
 		const tierIdx = (t: string | null) => (t ? TIER_ORDER.indexOf(t) : 99);
 		const by: Record<string, (a: CharacterCard, b: CharacterCard) => number> = {
@@ -58,8 +68,8 @@
 			rank: (a, b) => a.rarity.localeCompare(b.rarity),
 			tier: (a, b) => tierIdx(a.tier) - tierIdx(b.tier),
 			mindscape: (a, b) => (b.rank ?? -1) - (a.rank ?? -1),
-			attribute: (a, b) => a.attribute.localeCompare(b.attribute),
-			specialty: (a, b) => a.role.localeCompare(b.role)
+			attribute: (a, b) => attrOf(a).localeCompare(attrOf(b)),
+			specialty: (a, b) => SPEC_ORDER.indexOf(a.role) - SPEC_ORDER.indexOf(b.role),
 		};
 		const cmp = by[sort] ?? by.newest;
 		// Ties break by name so the order is stable.
@@ -67,67 +77,101 @@
 		return reverse ? sorted.reverse() : sorted;
 	});
 	const ownedCount = $derived(cards.filter((c) => c.owned).length);
+	const wantedCount = $derived(cards.filter((c) => c.wanted).length);
 </script>
 
-<header class="head">
-	<h1 class="display">Agents</h1>
-	<p class="muted">{ownedCount} owned of {cards.length}</p>
+<header class="zz-between" style="align-items: flex-end; gap: 12px">
+	<div><MetaLine {meta} /><h1 class="zz-h1" style="margin-top: 4px">Agents</h1></div>
+	<span class="zz-tag solid" style="font-size: 12px; padding: 5px 10px">{ownedCount} OF {cards.length} OWNED · {wantedCount} WANTED</span>
 </header>
 
-<nav class="controls card" aria-label="Show, sort and filter">
-	<div class="group">
-		<span class="label">Show</span>
-		{#each SHOW as s (s)}<a class="chip" aria-current={(show === s) ? 'true' : undefined} href={withQuery('show', s === 'all' ? null : s)}>{s.replace('-', ' ')}</a>{/each}
+<section aria-label="Sort and filter" class="panel">
+	<div class="row">
+		<form method="GET" class="grp">
+			<label class="lbl" for="agent-q">SEARCH</label>
+			{#each [...query.entries()].filter(([k]) => k !== 'q') as [k, v] (k + v)}<input type="hidden" name={k} value={v} />{/each}
+			<input id="agent-q" class="zz-input" type="search" name="q" placeholder="Agent name…" value={query.get('q') ?? ''} style="width: 220px" />
+		</form>
+		<div class="grp"><span class="lbl">SHOW</span><div role="group" aria-label="Show" class="btns">
+			{#each SHOW as [v, l] (v)}<a class="fb" aria-current={show === v ? 'true' : undefined} href={withQuery('show', v === 'all' ? null : v)}>{l}</a>{/each}
+		</div></div>
+		<div class="grp"><span class="lbl">SORT BY</span><div role="group" aria-label="Sort by" class="btns">
+			{#each SORT as [v, l] (v)}<a class="fb" aria-current={sort === v ? 'true' : undefined} href={withQuery('sort', v === 'newest' ? null : v)}>{l}</a>{/each}
+			<a class="fb" href={withQuery('rev', reverse ? null : '1')}>{reverse ? 'Reversed ↑' : 'Normal ↓'}</a>
+		</div></div>
 	</div>
-	<div class="group">
-		<span class="label">Sort</span>
-		{#each SORT as s (s)}<a class="chip" aria-current={(sort === s) ? 'true' : undefined} href={withQuery('sort', s === 'newest' ? null : s)}>{s}</a>{/each}
-		<a class="chip" aria-current={(reverse) ? 'true' : undefined} href={withQuery('rev', reverse ? null : '1')} aria-label="Reverse order">⇅</a>
-	</div>
-	<div class="group">
-		<span class="label">Attribute</span>
-		{#each attributes as a (a)}<a class="chip" aria-current={(attr.includes(a)) ? 'true' : undefined} href={withQuery('attr', a, true)}>{a}</a>{/each}
-	</div>
-	<div class="group">
-		<span class="label">Specialty</span>
-		{#each specialties as s (s)}<a class="chip" aria-current={(spec.includes(s)) ? 'true' : undefined} href={withQuery('spec', s, true)}>{s}</a>{/each}
-		<span class="label" style="margin-left:12px">Rank</span>
-		{#each ['S', 'A'] as r (r)}<a class="chip" aria-current={(rank.includes(r)) ? 'true' : undefined} href={withQuery('rank', r, true)}>{r}</a>{/each}
+	<div class="grp"><span class="lbl">ATTRIBUTE</span><div role="group" aria-label="Attribute" class="btns">
+		{#each attributes as a (a)}<a class="fb attr" aria-current={attr === a ? 'true' : undefined} href={withQuery('attr', a, true)} title={a}><span class="dot" style="background: {attributeColor(a)}"></span>{a}</a>{/each}
+	</div></div>
+	<div class="row">
+		<div class="grp"><span class="lbl">SPECIALTY</span><div role="group" aria-label="Specialty" class="btns">
+			{#each specialties as s (s)}<a class="fb" aria-current={spec === s ? 'true' : undefined} href={withQuery('spec', s, true)}>{s}</a>{/each}
+		</div></div>
+		<div class="grp"><span class="lbl">RANK</span><div role="group" aria-label="Rank" class="btns">
+			{#each ['S', 'A'] as r (r)}<a class="fb" aria-current={rank === r ? 'true' : undefined} href={withQuery('rank', r, true)}>{r}</a>{/each}
+		</div></div>
 	</div>
 	{#if factions.length}
-		<details class="group">
-			<summary class="label">Faction {faction.length ? `(${faction.length})` : ''}</summary>
-			{#each factions as f (f)}<a class="chip" aria-current={(faction.includes(f)) ? 'true' : undefined} href={withQuery('faction', f, true)}>{f}</a>{/each}
-		</details>
+		<div class="grp"><span class="lbl">FACTION</span><div role="group" aria-label="Faction" class="btns">
+			{#each factions as f (f)}<a class="fb" aria-current={faction === f ? 'true' : undefined} href={withQuery('faction', f, true)}>{f}</a>{/each}
+		</div></div>
 	{/if}
-	{#if attr.length || spec.length || rank.length || faction.length}<a class="link" href={clearHref}>Clear filters</a>{/if}
-</nav>
+	<div class="foot">
+		<span class="zz-monob zz-lime">{visible.length} of {cards.length} agents</span>
+		{#if active}<span class="zz-row" style="gap: 10px"><span class="zz-monos">{active} filter{active === 1 ? '' : 's'} on</span><a class="fb" href={clearHref}>Clear filters</a></span>{/if}
+	</div>
+</section>
 
-<ul class="grid">
+<section aria-label="Agents" class="grid">
 	{#each visible as c (c.id)}
-		<li>
-			<CharacterTile {c} href="{base}/agent/{c.id}" />
-			<form method="POST" action="{base}/roster?/wish" use:enhance class="toggles">
-				<input type="hidden" name="id" value={c.id} />
-				<button class="chip" name="field" value="wanted" aria-pressed={c.wanted}>Wanted</button>
-				<button class="chip" name="field" value="planned" aria-pressed={c.planned}>Planned</button>
-				<button class="chip" name="field" value="withWeapon" aria-pressed={c.withWeapon} title="Also plan the signature W-Engine">+W</button>
-			</form>
-		</li>
+		{@const color = attributeColor(c.attributeVariant, c.attribute)}
+		<a href="{base}/agent/{c.id}" class="cardlink">
+			<article class="agent" style="opacity: {c.owned ? 1 : 0.5}">
+				<div class="art" style="background: linear-gradient(160deg, #262626 30%, {color} 160%); border-bottom: 3px solid {color}">
+					{#if c.iconUrl}<img src={c.iconUrl} alt="" loading="lazy" />{:else}<span aria-hidden="true">{mono(c.name)}</span>{/if}
+				</div>
+				<span class="rank" style="background: {c.rarity === 'S' ? '#F5C518' : '#B57BFF'}">{c.rarity}</span>
+				{#if c.tier}<span class="tier">{c.tier}</span>{/if}
+				{#if c.wanted}<span class="wanted">★ WANTED</span>{/if}
+				{#if !c.released}<span class="new">SOON</span>{/if}
+				<div class="txt">
+					<span class="nm">{c.name}</span>
+					<span class="sub">{c.role}{c.faction ? ` · ${c.faction}` : ''}</span>
+					<span class="lvl" style="color: {c.owned ? '#D4F34A' : '#8A8A84'}">{c.owned ? `M${c.rank ?? 0} · LV ${c.level ?? '—'}` : 'NOT OWNED'}</span>
+				</div>
+			</article>
+		</a>
 	{:else}
-		<li class="muted">No agents match these filters.</li>
+		<p class="zz-dim">No agents match these filters.</p>
 	{/each}
-</ul>
+</section>
+<div style="font-size: 12px; color: #a3a39c">Tier badges come from the synced tier list. Every card opens that agent's page.</div>
 
 <style>
-	.head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
-	h1 { font-size: 2.6rem; margin: 0; }
-	.muted { color: var(--muted); }
-	.controls { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin-bottom: 16px; }
-	.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-	.group .label { min-width: 72px; }
-	.chip { text-decoration: none; text-transform: capitalize; }
-	.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-	.toggles { display: flex; gap: 4px; margin-top: 4px; }
-	.toggles .chip { cursor: pointer; font-size: 0.7rem; }
+	.panel { background: #161616; border: 1px solid #2c2c2c; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+	.row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; }
+	.grp { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+	.lbl { font: 700 11px 'JetBrains Mono', monospace; color: #a3a39c; }
+	.btns { display: flex; gap: 6px; flex-wrap: wrap; }
+	/* Filter buttons: outlined when off, lime when on (attribute buttons keep a dark fill with a lime ring). */
+	.fb { min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #3a3a3a; background: transparent; color: #f1f1ec !important; font: 600 12px Archivo, sans-serif; text-transform: uppercase; text-decoration: none; }
+	.fb[aria-current='true'] { border-color: #d4f34a; background: #d4f34a; color: #0a0a0a !important; font-weight: 700; }
+	.fb.attr { padding: 0 10px; background: #0f0f0f; color: #c9c9c2 !important; font-weight: 500; text-transform: none; }
+	.fb.attr[aria-current='true'] { border: 2px solid #d4f34a; background: #0f0f0f; color: #f1f1ec !important; font-weight: 600; }
+	.dot { width: 12px; height: 12px; border-radius: 50%; }
+	.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid #2c2c2c; padding-top: 12px; }
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+	.cardlink { display: block; color: inherit !important; text-decoration: none; }
+	/* The mockup's agent card: a cut top-right corner, the art on an attribute gradient, badges over it. */
+	.agent { position: relative; background: #1e1e1e; clip-path: polygon(0 0, 86% 0, 100% 9%, 100% 100%, 0 100%); display: flex; flex-direction: column; }
+	.art { height: 150px; display: flex; align-items: center; justify-content: center; font: 400 54px Anton, sans-serif; color: #f1f1ec; overflow: hidden; }
+	.art img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+	.rank { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font: 400 20px Anton, sans-serif; color: #0a0a0a; }
+	.tier { position: absolute; top: 118px; left: 8px; font: 700 10px 'JetBrains Mono', monospace; background: #0a0a0a; color: #d4f34a; padding: 2px 5px; }
+	.wanted { position: absolute; top: 40px; left: 8px; font: 700 10px 'JetBrains Mono', monospace; background: #ff8a3d; color: #0a0a0a; padding: 2px 5px; }
+	.new { position: absolute; top: 8px; right: 12px; font: 700 10px 'JetBrains Mono', monospace; background: #8ec5ff; color: #0a0a0a; padding: 2px 5px; }
+	.txt { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 3px; }
+	.nm { font: 400 17px Anton, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; color: #f1f1ec; }
+	.sub { font: 500 11px 'JetBrains Mono', monospace; color: #b9b9b2; }
+	.lvl { font: 700 11px 'JetBrains Mono', monospace; }
 </style>

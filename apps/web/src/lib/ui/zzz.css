@@ -1,0 +1,539 @@
+/*
+  The ZZZ pages' look, copied from the mockups' inline styles (ZZZ-*.dc.html): the rail, the search bar,
+  the "ZENLESS ZONE ZERO" watermark, Anton headings, JetBrains Mono labels, square cards and lime accents.
+  Every value is the mockup's own; change them there first. Scoped under .zz.
+*/
+.zz {
+	position: relative;
+	overflow: hidden;
+	min-height: 100vh;
+	background: #141414;
+	color: #f1f1ec;
+	font-family: "Archivo Variable", Archivo, system-ui, sans-serif;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	line-height: normal;
+}
+.zz a {
+	color: #d4f34a;
+	text-decoration: none;
+}
+.zz a:hover {
+	color: #f2ff9c;
+}
+.zz-water {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+.zz-water div {
+	position: absolute;
+	top: -260px;
+	left: -320px;
+	width: 2600px;
+	transform: rotate(-22deg);
+	font:
+		400 230px / 0.86 Anton,
+		sans-serif;
+	color: #1b1b1b;
+	letter-spacing: 0.02em;
+	white-space: pre-line;
+}
+
+/* Rail */
+.zz-railwrap {
+	position: relative;
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	padding: 16px 0 16px 16px;
+}
+.zz-rail {
+	width: 72px;
+	box-sizing: border-box;
+	background: #0b0b0b;
+	border: 1px solid #2a2a2a;
+	border-radius: 14px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 0;
+}
+.zz-emblem {
+	width: 48px;
+	height: 48px;
+	border-radius: 6px;
+	background: #d4f34a;
+	color: #0a0a0a;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font:
+		700 22px Anton,
+		sans-serif;
+}
+.zz .zz-switch {
+	width: 56px;
+	height: 56px;
+	border-radius: 6px;
+	border: 1px dashed #2a2a2a;
+	color: #f1f1ec;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.zz-sep {
+	width: 40px;
+	height: 1px;
+	background: #2a2a2a;
+	margin: 4px 0;
+}
+.zz .zz-navlink {
+	position: relative;
+	width: 48px;
+	height: 48px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #f1f1ec;
+}
+.zz .zz-navlink:hover {
+	background: #1b1b1b;
+	color: #f1f1ec;
+}
+.zz .zz-navlink[aria-current="page"] {
+	background: #d4f34a;
+	color: #0a0a0a;
+}
+.zz-navbadge {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 8px;
+	background: #ff8a3d;
+	color: #0a0a0a;
+	font:
+		700 10px "JetBrains Mono Variable",
+		monospace;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.zz-lang {
+	font:
+		600 12px "Archivo Variable",
+		Archivo,
+		system-ui,
+		sans-serif;
+	color: #d4f34a;
+	padding: 4px 0;
+}
+
+/* Page */
+.zz-main {
+	position: relative;
+	flex: 999 1 560px;
+	min-width: 0;
+	max-width: 1360px;
+	margin: 0 auto;
+	box-sizing: border-box;
+	padding: 28px 32px 56px;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+.zz .zz-search {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 46px;
+	padding: 0 14px;
+	border: 1px solid #2c2c2c;
+	border-radius: 6px;
+	background: #0f0f0f;
+	color: #b9b9b2;
+	font:
+		14px "Archivo Variable",
+		Archivo,
+		system-ui,
+		sans-serif;
+}
+.zz-search input {
+	flex: 1;
+	background: transparent;
+	border: 0;
+	color: #f1f1ec;
+	font: inherit;
+	min-height: 44px;
+	outline: none;
+}
+.zz-search input::placeholder {
+	color: #b9b9b2;
+}
+.zz-key {
+	font:
+		600 12px "Archivo Variable",
+		Archivo,
+		system-ui,
+		sans-serif;
+	padding: 2px 8px;
+	border: 1px solid #2c2c2c;
+	border-radius: 6px;
+}
+.zz-meta {
+	font:
+		600 12px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	color: #b9b9b2;
+}
+
+/* Type */
+.zz-h1 {
+	margin: 0;
+	font:
+		400 46px Anton,
+		sans-serif;
+	text-transform: uppercase;
+}
+.zz-h2 {
+	margin: 0;
+	font:
+		400 34px Anton,
+		sans-serif;
+	text-transform: uppercase;
+}
+.zz-h2s {
+	margin: 0;
+	font:
+		400 30px Anton,
+		sans-serif;
+	text-transform: uppercase;
+}
+.zz-h3 {
+	margin: 0;
+	font:
+		400 22px Anton,
+		sans-serif;
+	text-transform: uppercase;
+}
+.zz-lead {
+	margin: 0;
+	font-size: 14px;
+	color: #c9c9c2;
+	max-width: 820px;
+}
+.zz-mono {
+	font:
+		500 11px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	color: #a3a39c;
+}
+.zz-monob {
+	font:
+		700 11px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	color: #a3a39c;
+}
+.zz-monos {
+	font:
+		500 12px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	color: #a3a39c;
+}
+.zz-monol {
+	font:
+		500 13px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	color: #c9c9c2;
+}
+.zz-sub {
+	font-size: 13px;
+	color: #c9c9c2;
+}
+.zz-dim {
+	font-size: 13px;
+	color: #a3a39c;
+}
+.zz-tiny {
+	font-size: 12px;
+	color: #a3a39c;
+}
+.zz-lime {
+	color: #d4f34a;
+}
+.zz-orange {
+	color: #ff8a3d;
+}
+.zz-good {
+	color: #7ee2a8;
+}
+.zz-bad {
+	color: #ff6a6a;
+}
+.zz-row {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+.zz-between {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: baseline;
+}
+.zz-cols {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-start;
+}
+.zz-titlerow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 12px;
+}
+
+/* Cards */
+.zz-card {
+	background: #161616;
+	border: 1px solid #2c2c2c;
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.zz-card.tight {
+	padding: 14px 16px;
+	gap: 6px;
+}
+.zz-article {
+	background: #141414;
+	border: 1px solid #2c2c2c;
+	padding: 16px 18px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	align-items: center;
+}
+.zz-article.hot {
+	border: 2px solid #d4f34a;
+}
+.zz-article.next {
+	border: 1px dashed #555;
+}
+.zz-article.projected {
+	background: #1a1a0e;
+	border: 2px dashed #d4f34a;
+}
+.zz-light {
+	background: #f1f1ec;
+	color: #141414;
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.zz-line {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 10px 0;
+	border-top: 1px solid #2c2c2c;
+}
+.zz-cell {
+	padding: 10px;
+	border-top: 1px solid #262626;
+}
+
+/* Tags */
+.zz-tag {
+	font:
+		800 11px "JetBrains Mono Variable",
+		"JetBrains Mono",
+		monospace;
+	padding: 3px 7px;
+	white-space: nowrap;
+}
+.zz-tag.solid {
+	background: #d4f34a;
+	color: #0a0a0a;
+}
+.zz-tag.out {
+	border: 1px solid currentColor;
+	padding: 2px 7px;
+}
+.zz-chip {
+	border: 1px solid #444;
+	padding: 3px 8px;
+	font-size: 13px;
+}
+
+/* Agent tiles: the mockups' coloured initials squares; a portrait replaces the initials when there is one. */
+.zz-tile {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #0a0a0a;
+	font-family: Anton, sans-serif;
+	font-weight: 400;
+	overflow: hidden;
+}
+.zz-tile img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Buttons */
+.zz-btn {
+	min-height: 40px;
+	padding: 0 12px;
+	border: 1px solid #3a3a3a;
+	background: transparent;
+	color: #f1f1ec;
+	font:
+		600 12px "Archivo Variable",
+		Archivo,
+		sans-serif;
+	text-transform: uppercase;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+.zz .zz-btn:hover {
+	border-color: #d4f34a;
+	color: #f1f1ec;
+}
+/* Link buttons keep the button colours, not the page's lime link colour. */
+.zz a.zz-btn {
+	color: #f1f1ec;
+	text-decoration: none;
+}
+.zz a.zz-btn.on {
+	color: #0a0a0a;
+}
+.zz-btn.on,
+.zz-btn[aria-pressed="true"] {
+	border-color: #d4f34a;
+	background: #d4f34a;
+	color: #0a0a0a;
+	font-weight: 700;
+}
+.zz .zz-btn.on:hover {
+	color: #0a0a0a;
+}
+.zz-btn.big {
+	min-height: 44px;
+	padding: 0 18px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+.zz-btn.wide {
+	width: 100%;
+}
+.zz .zz-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.zz-seg {
+	display: flex;
+	border: 1px solid #444;
+}
+.zz-seg button,
+.zz .zz-seg a {
+	min-height: 44px;
+	padding: 0 14px;
+	border: 0;
+	background: transparent;
+	color: #f1f1ec;
+	font:
+		700 12px "Archivo Variable",
+		Archivo,
+		sans-serif;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+}
+.zz-seg [aria-pressed="true"],
+.zz .zz-seg [aria-current="page"] {
+	background: #d4f34a;
+	color: #0a0a0a;
+	font-weight: 800;
+}
+.zz-input {
+	min-height: 40px;
+	box-sizing: border-box;
+	padding: 0 10px;
+	border: 1px solid #3a3a3a;
+	background: #0f0f0f;
+	color: #f1f1ec;
+	font:
+		14px "Archivo Variable",
+		Archivo,
+		sans-serif;
+}
+.zz .zz-input:focus-visible,
+.zz .zz-btn:focus-visible,
+.zz .zz-navlink:focus-visible,
+.zz a:focus-visible {
+	outline: 2px solid #d4f34a;
+	outline-offset: 2px;
+}
+.zz-bar {
+	height: 8px;
+	background: #2a2a2a;
+}
+.zz-bar > span {
+	display: block;
+	height: 100%;
+	background: #d4f34a;
+}
+
+@media (max-width: 760px) {
+	.zz-railwrap {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 20;
+		padding: 0;
+	}
+	.zz-rail {
+		width: 100%;
+		flex-direction: row;
+		border-radius: 0;
+		overflow-x: auto;
+		padding: 6px 8px;
+	}
+	.zz-sep {
+		width: 1px;
+		height: 32px;
+		margin: 0 4px;
+	}
+	.zz-main {
+		padding: 20px 14px 96px;
+	}
+	.zz-h1 {
+		font-size: 36px;
+	}
+}

@@ -3,9 +3,11 @@
 export { default as CharacterTile } from './components/CharacterTile.svelte';
 export { default as Gantt } from './components/Gantt.svelte';
 export { default as Icon } from './components/Icon.svelte';
+export { default as MetaLine } from './components/MetaLine.svelte';
 export { default as OddsTable } from './components/OddsTable.svelte';
 export { default as ProvenanceBadge } from './components/ProvenanceBadge.svelte';
 export { default as ScoreBreakdown } from './components/ScoreBreakdown.svelte';
+export { default as Tile } from './components/Tile.svelte';
 export * from './data/index';
 export { default as AgentPage } from './pages/AgentPage.svelte';
 export { default as DashboardPage } from './pages/DashboardPage.svelte';

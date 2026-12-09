@@ -16,7 +16,7 @@ import type {
 } from '@gp/core';
 import { getDb, t } from '@gp/db';
 import type { GameReader } from '@gp/ui/data';
-import { and, desc, eq, max } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNull, max } from 'drizzle-orm';
 
 export function serverReader(profileId: number, game: GameId): GameReader {
 	const db = getDb();
@@ -160,5 +160,55 @@ export function serverReader(profileId: number, game: GameId): GameReader {
 				.where(eq(t.jobs.status, 'ok'))
 				.orderBy(desc(t.jobs.id))
 				.get()?.at ?? new Date().toISOString(),
+		version: async () =>
+			db.select().from(t.versions).where(eq(t.versions.game, game)).orderBy(desc(t.versions.updateAt)).get()
+				?.version ?? null,
+		codes: async () => {
+			const accounts = db
+				.select({ id: t.accounts.id })
+				.from(t.accounts)
+				.where(and(eq(t.accounts.profileId, profileId), eq(t.accounts.game, game)))
+				.all()
+				.map((a) => a.id);
+			const used = new Set(
+				accounts.length
+					? db
+							.select()
+							.from(t.redeemed)
+							.where(inArray(t.redeemed.accountId, accounts))
+							.all()
+							.filter((r) => r.status !== 'error')
+							.map((r) => r.code)
+					: [],
+			);
+			return db
+				.select()
+				.from(t.codes)
+				.where(and(eq(t.codes.game, game), isNull(t.codes.expiredAt)))
+				.orderBy(desc(t.codes.firstSeen))
+				.all()
+				.map((c) => ({
+					code: c.code,
+					rewards: c.rewards,
+					firstSeen: c.firstSeen,
+					redeemed: used.has(c.code),
+				}));
+		},
+		announced: async () => {
+			const since = new Date(Date.now() - 45 * 86_400_000).toISOString();
+			return db
+				.select()
+				.from(t.announcements)
+				.where(
+					and(
+						eq(t.announcements.game, game),
+						eq(t.announcements.kind, 'character'),
+						gt(t.announcements.postedAt, since),
+					),
+				)
+				.orderBy(desc(t.announcements.postedAt))
+				.all()
+				.map((a) => ({ name: a.characterName ?? a.subject, subject: a.subject, postedAt: a.postedAt }));
+		},
 	};
 }
